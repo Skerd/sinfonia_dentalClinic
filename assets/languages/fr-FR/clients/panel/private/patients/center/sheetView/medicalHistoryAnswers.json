@@ -1,6 +1,6 @@
 {
   "path": "src/modules/dentalClinic/clients/panel/private/patients/center/sheetView/medicalHistoryAnswers.tsx",
-  "none": "Le patient n'a pas encore rempli ses antécédents médicaux. Demandez-les depuis la demande.",
+  "none": "Le patient n'a pas encore rempli ses antécédents médicaux. Demandez-les depuis sa demande, ou remplissez-les avec lui depuis le menu de ce dossier.",
   "medications": "Médicaments réguliers",
   "question": {
     "allergies": "Allergies (médicaments, latex, anesthésiques)",

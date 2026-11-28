@@ -1,0 +1,23 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/appointments/center/dialogs/correctContactDialog.tsx",
+  "title": "Kontakt korrigieren",
+  "description": "Erinnerungen und Änderungen gehen an diese Angaben. Die Patientenakte wird ebenfalls korrigiert.",
+  "confirm": "Speichern",
+  "cancel": "Abbrechen",
+  "email": "E-Mail",
+  "phone": "Telefon",
+  "axios": {
+    "start": {
+      "title": "Wird gespeichert…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Kontakt korrigiert",
+      "time": 3000
+    },
+    "error": {
+      "title": "Der Kontakt konnte nicht korrigiert werden.",
+      "time": 5000
+    }
+  }
+}

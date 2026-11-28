@@ -1,0 +1,23 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/appointments/center/dialogs/correctContactDialog.tsx",
+  "title": "Korrigjo kontaktin",
+  "description": "Kujtesat dhe ndryshimet do të shkojnë këtu. Korrigjohet edhe dosja e pacientit.",
+  "confirm": "Ruaj",
+  "cancel": "Anulo",
+  "email": "Email",
+  "phone": "Telefoni",
+  "axios": {
+    "start": {
+      "title": "Po ruhet…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Kontakti u korrigjua",
+      "time": 3000
+    },
+    "error": {
+      "title": "Kontakti nuk mund të korrigjohej.",
+      "time": 5000
+    }
+  }
+}

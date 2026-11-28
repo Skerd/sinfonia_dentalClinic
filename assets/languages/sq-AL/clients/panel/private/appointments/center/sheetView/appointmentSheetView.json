@@ -6,6 +6,7 @@
   "lifecycle": "Cikli i jetës",
   "appointmentSubtitle": "Takim",
   "at": "Kur",
+  "by": "Nga",
   "booked": "Siç u rezervua",
   "consentVersion": "Njoftimi i privatësisë u pranua",
   "customer": "Llogaria e pacientit",
@@ -44,13 +45,20 @@
   "statusValues": {
     "pending": "Në pritje të konfirmimit",
     "confirmed": "Konfirmuar",
+    "arrived": "Mbërriti",
     "completed": "Përfunduar",
     "cancelled": "Anuluar",
     "no_show": "Mosparaqitje"
   },
+  "nextStep": {
+    "confirm": "Konfirmo",
+    "arrived": "Pacienti është këtu",
+    "complete": "Shëno si të kryer"
+  },
   "timelineEvent": {
     "created": "Krijuar",
     "confirmed": "Konfirmuar",
+    "arrived": "Pacienti mbërriti",
     "rescheduled": "Zhvendosur",
     "cancelled": "Anuluar",
     "completed": "Përfunduar",

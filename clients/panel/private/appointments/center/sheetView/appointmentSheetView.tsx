@@ -11,6 +11,8 @@ import AppointmentMenu, {type AppointmentAction} from "@dentalClinicModule/clien
 import AppointmentDialogs from "@dentalClinicModule/clients/panel/private/appointments/center/dialogs/appointmentDialogs.tsx";
 import SheetNameTitle from "@coreModule/components/entityPage/sheet/sheetNameTitle.tsx";
 import StatusBadge from "@coreModule/components/entityPage/sheet/statusBadge.tsx";
+import {Button} from "@coreModule/components/ui/button.tsx";
+import {APPOINTMENT_ARRIVAL_WINDOW_MINUTES} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/appointment/appointment.constants.ts";
 
 type AppointmentSheetViewOwnProps = {
     open: boolean;
@@ -52,6 +54,14 @@ function AppointmentSheetView({
     const entityId = appointmentProp?._id ?? fetchId;
     if (!viewConfig || !entityId) return null;
     const appointment = sheetData as Appointment;
+    // The next step as a button beside the status, not two clicks into the menu (LV-03).
+    const start = Date.parse(appointment.startAt ?? "");
+    const now = Date.now();
+    const nextStep: AppointmentAction | null = !access.write?.status || appointment.deletedAt ? null
+        : appointment.status === "pending" ? "confirm"
+        : appointment.status === "confirmed" && now >= start - APPOINTMENT_ARRIVAL_WINDOW_MINUTES * 60_000 && now < start ? "arrived"
+        : appointment.status === "arrived" || (appointment.status === "confirmed" && now >= start) ? "complete"
+        : null;
     const patched = (row: Partial<Appointment>) => {
         setSheetData((current) => ({...current, ...row}));
         onSheetRowPatched?.(row);
@@ -69,12 +79,17 @@ function AppointmentSheetView({
                 onOpenChange={onOpenChange}
                 resolveLanguageKey={resolveLanguageKey}
                 headerTitle={<SheetNameTitle name={`${appointment.patient?.firstName ?? ""} ${appointment.patient?.lastName ?? ""}`.trim()} code={appointment.number} typeLabel={String(resolveLanguageKey("appointmentSubtitle"))} />}
-                headerDescription={<StatusBadge tableConfigKey="appointments" field="status" value={appointment.status} label={String(resolveLanguageKey(`statusValues.${appointment.status}`))} />}
+                headerDescription={(
+                    <span className="flex flex-wrap items-center gap-2">
+                        <StatusBadge tableConfigKey="appointments" field="status" value={appointment.status} label={String(resolveLanguageKey(`statusValues.${appointment.status}`))} />
+                        {nextStep ? <Button type="button" size="sm" onClick={() => setAction(nextStep)}>{resolveLanguageKey(`nextStep.${nextStep}`)}</Button> : null}
+                    </span>
+                )}
                 access={access}
                 hideActions={hideActions}
                 hideEdit
                 // A booking still to happen is cancelled from its menu, never deleted (DS-10).
-                hideDelete={appointment.status === "pending" || appointment.status === "confirmed"}
+                hideDelete={appointment.status === "pending" || appointment.status === "confirmed" || appointment.status === "arrived"}
                 onDelete={onDelete}
                 onRestore={onRestore}
                 editPath=""

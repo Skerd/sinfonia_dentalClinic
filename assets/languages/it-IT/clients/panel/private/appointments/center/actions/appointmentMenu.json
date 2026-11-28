@@ -3,6 +3,8 @@
   "confirm": "Conferma",
   "reschedule": "Sposta",
   "complete": "Segna come completato",
+  "arrived": "Il paziente è qui",
+  "correctContact": "Correggi il contatto",
   "noShow": "Segna non presentato",
   "cancel": "Annulla appuntamento"
 }

@@ -1,0 +1,6 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/dialogs/deskMedicalHistoryDialog.tsx",
+  "title": "Historia mjekësore",
+  "intro": "Kaloni pyetjet me pacientin. Përgjigjet ruhen në dosjen e tij dhe vetëm stafi me leje për të dhënat shëndetësore mund t'i lexojë.",
+  "save": "Ruaj në dosje"
+}

@@ -205,6 +205,8 @@
       "reschedule": "Riprogramma",
       "cancel": "Annulla",
       "complete": "Completa",
+      "arrived": "Segnare il paziente come arrivato",
+      "correctContact": "Correggere il contatto di una prenotazione",
       "noShow": "Segna come non presentato"
     },
     "Patients": {
@@ -247,7 +249,8 @@
       "medicalHistory_medications": "Anamnesi: farmaci",
       "medicalHistory_signedName": "Anamnesi: firmato da (nome)",
       "medicalHistory_submittedAt": "Anamnesi: inviata il",
-      "medicalHistory_version": "Anamnesi: versione"
+      "medicalHistory_version": "Anamnesi: versione",
+      "recordMedicalHistory": "Compilare l'anamnesi in reception"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Richieste di preventivo",

@@ -205,6 +205,8 @@
       "reschedule": "Verschieben",
       "cancel": "Stornieren",
       "complete": "Abschliessen",
+      "arrived": "Patient als eingetroffen markieren",
+      "correctContact": "Kontakt einer Buchung korrigieren",
       "noShow": "Als nicht erschienen markieren"
     },
     "Patients": {
@@ -247,7 +249,8 @@
       "medicalHistory_medications": "Krankengeschichte: Medikamente",
       "medicalHistory_signedName": "Krankengeschichte: Unterschrieben von (Name)",
       "medicalHistory_submittedAt": "Krankengeschichte: Eingereicht am",
-      "medicalHistory_version": "Krankengeschichte: Version"
+      "medicalHistory_version": "Krankengeschichte: Version",
+      "recordMedicalHistory": "Anamnese am Empfang ausfüllen"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Kostenanfragen",

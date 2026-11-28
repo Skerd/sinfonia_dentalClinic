@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/components/custom/booking/freeSlotPicker.tsx",
+  "title": "Orare të lira",
+  "pickFirst": "Zgjidhni trajtimin dhe vendndodhjen për të parë oraret e lira.",
+  "noneThisWeek": "Asnjë orar i lirë këtë javë. Provoni javën tjetër.",
+  "earlier": "Java e mëparshme",
+  "later": "Java tjetër",
+  "more": "Më shumë"
+}

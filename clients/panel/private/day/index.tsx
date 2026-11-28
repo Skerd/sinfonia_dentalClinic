@@ -1,8 +1,9 @@
-import {useCallback, useEffect, useMemo, useState, type DragEvent, type MouseEvent} from "react";
+import {Fragment, useCallback, useEffect, useMemo, useState, type DragEvent, type MouseEvent} from "react";
 import {compose} from "redux";
-import {useNavigate} from "react-router-dom";
+import {useNavigate, useSearchParams} from "react-router-dom";
 import {toast} from "sonner";
-import {IconChevronLeft, IconChevronRight} from "@tabler/icons-react";
+import {IconChevronLeft, IconChevronRight, IconDoorEnter} from "@tabler/icons-react";
+import {APPOINTMENT_ARRIVAL_WINDOW_MINUTES} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/appointment/appointment.constants.ts";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import withDebug from "@coreModule/helpers/hocs/withDebug.tsx";
 import useHttpRequest, {type HttpRequest} from "@coreModule/helpers/hooks/useHttpRequest.ts";
@@ -31,6 +32,7 @@ type Interval = {start: string; end: string};
 const LOCATIONS_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/clinicLocation/select"};
 const DAY_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/clinicDay/view"};
 const RESCHEDULE_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/appointment/reschedule"};
+const ARRIVED_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/appointment/arrived"};
 /** Height of one hour on the grid, in pixels. */
 const HOUR_PX = 64;
 const DEFAULT_START_HOUR = 8;
@@ -76,8 +78,20 @@ function ClinicDayView({resolveLanguageKey}: WithLanguageType) {
     const {read, write, create} = useAccess("appointments");
     const navigate = useNavigate();
     const companyZone = useCompanyTimeZone();
-    const [location, setLocation] = useState("");
-    const [date, setDate] = useState(() => companyToday(companyZone));
+    // The day and location live in the address, so a booking, a refresh or Back returns to the same day (LV-01).
+    const [searchParams, setSearchParams] = useSearchParams();
+    const location = searchParams.get("location") ?? "";
+    const date = searchParams.get("date") ?? companyToday(companyZone);
+    const setParam = useCallback((key: "date" | "location", value: string) => {
+        setSearchParams((current) => {
+            const next = new URLSearchParams(current);
+            if (value) next.set(key, value);
+            else next.delete(key);
+            return next;
+        }, {replace: true});
+    }, [setSearchParams]);
+    const setDate = useCallback((next: string | ((current: string) => string)) => setParam("date", typeof next === "function" ? next(date) : next), [setParam, date]);
+    const setLocation = useCallback((next: string) => setParam("location", next), [setParam]);
     const [openId, setOpenId] = useState<string | null>(null);
     const [dragging, setDragging] = useState<Dragging | null>(null);
     const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
@@ -113,6 +127,18 @@ function ClinicDayView({resolveLanguageKey}: WithLanguageType) {
             load();
         },
     });
+
+    // "Patient is here" straight from the block (D203).
+    const [arrival, setArrival] = useState<{id: string; count: number}>({id: "", count: 0});
+    useHttpRequest(ARRIVED_REQUEST, {_id: arrival.id}, arrival.count, true, {
+        success: () => {
+            toast.success(String(resolveLanguageKey("arrivedDone")));
+            load();
+        },
+        error: (failure) => handleError(failure, {context: "ClinicDayArrived"}),
+    });
+    const canArrive = (appointment: ClinicDayAppointment) => !!write?.status && (appointment.status === "pending" || appointment.status === "confirmed")
+        && Date.now() >= Date.parse(appointment.startAt) - APPOINTMENT_ARRIVAL_WINDOW_MINUTES * MINUTE_MS;
 
     const range = useMemo(() => {
         if (!day) return {start: DEFAULT_START_HOUR * 60, end: DEFAULT_END_HOUR * 60};
@@ -284,6 +310,17 @@ function ClinicDayView({resolveLanguageKey}: WithLanguageType) {
                     {Object.entries(counts).map(([status, count]) => ` · ${count} ${String(resolveLanguageKey(`status.${status}`)).toLowerCase()}`).join("")}
                 </p>
             ) : null}
+            {day && day.locations.some((entry) => entry.practitioners.length) ? (
+                // What the shades mean (LV-02).
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1.5"><span className="size-3 rounded-sm border bg-background" aria-hidden />{resolveLanguageKey("legendWorking")}</span>
+                    <span className="flex items-center gap-1.5"><span className="size-3 rounded-sm bg-muted/40" aria-hidden />{resolveLanguageKey("legendNotWorking")}</span>
+                    <span className="flex items-center gap-1.5"><span className="size-3 rounded-sm bg-muted" aria-hidden />{resolveLanguageKey("timeOff")}</span>
+                </p>
+            ) : null}
+            {day && !day.appointments.length && day.locations.length && day.locations.every((entry) => !entry.opening.length) ? (
+                <p className="rounded-md border border-dashed p-6 text-center text-muted-foreground">{resolveLanguageKey("closedDay")}</p>
+            ) : null}
             {error ? <p className="text-destructive" role="alert">{error}</p> : null}
             {locationsRequest.data && !locations.length && !error ? <p className="text-muted-foreground">{resolveLanguageKey("noLocations")}</p> : null}
             {loading && !day ? <Loader /> : null}
@@ -359,10 +396,10 @@ function ClinicDayView({resolveLanguageKey}: WithLanguageType) {
                                                         const to = endMinutes(appointment.endAt, entry.timezone);
                                                         const movable = canMove && MOVABLE.includes(appointment.status);
                                                         return (
+                                                            <Fragment key={appointment._id}>
                                                             <Button
                                                                 type="button"
                                                                 variant="bare"
-                                                                key={appointment._id}
                                                                 draggable={movable}
                                                                 onDragStart={(event) => {
                                                                     if (EMPTY_DRAG_IMAGE) event.dataTransfer.setDragImage(EMPTY_DRAG_IMAGE, 0, 0);
@@ -386,6 +423,21 @@ function ClinicDayView({resolveLanguageKey}: WithLanguageType) {
                                                                 <p className="font-medium">{hhmm(from)}–{hhmm(to)} {appointment.patientName ?? appointment.number}</p>
                                                                 <p className="truncate opacity-80">{appointment.serviceName}</p>
                                                             </Button>
+                                                            {canArrive(appointment) ? (
+                                                                <Button
+                                                                    type="button"
+                                                                    size="icon"
+                                                                    variant="secondary"
+                                                                    className="absolute right-2 z-20 size-6"
+                                                                    style={{top: span({start: appointment.startAt, end: appointment.endAt}, entry.timezone).top + 4}}
+                                                                    title={String(resolveLanguageKey("arrived"))}
+                                                                    aria-label={`${resolveLanguageKey("arrived")}: ${appointment.patientName ?? appointment.number}`}
+                                                                    onClick={() => setArrival((current) => ({id: appointment._id, count: current.count + 1}))}
+                                                                >
+                                                                    <IconDoorEnter className="size-3.5" />
+                                                                </Button>
+                                                            ) : null}
+                                                            </Fragment>
                                                         );
                                                     })}
                                                     {dropPreview(entry, practitioner._id)}

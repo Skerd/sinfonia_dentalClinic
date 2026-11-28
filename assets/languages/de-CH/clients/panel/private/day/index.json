@@ -38,6 +38,7 @@
   "status": {
     "pending": "Wartet auf Bestätigung",
     "confirmed": "Bestätigt",
+    "arrived": "Eingetroffen",
     "completed": "Abgeschlossen",
     "cancelled": "Storniert",
     "no_show": "Nicht erschienen"
@@ -45,6 +46,11 @@
   "allLocations": "Alle Standorte",
   "summary": "{count} Termine",
   "moved": "{number} auf {time} bei {dentist} verschoben",
+  "arrived": "Patient ist da",
+  "arrivedDone": "Als eingetroffen markiert",
+  "legendWorking": "Arbeitszeit: zum Buchen klicken",
+  "legendNotWorking": "Arbeitet hier nicht",
+  "closedDay": "Die Praxis ist an diesem Tag geschlossen.",
   "bookHere": "Hier einen Termin buchen",
   "drop": {
     "free": "Frei, hier ablegen zum Verschieben",

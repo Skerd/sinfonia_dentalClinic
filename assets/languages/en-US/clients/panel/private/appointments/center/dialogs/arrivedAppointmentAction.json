@@ -1,0 +1,17 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/appointments/center/dialogs/arrivedAppointmentAction.tsx",
+  "axios": {
+    "start": {
+      "title": "Marking as arrived…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Patient is here",
+      "time": 3000
+    },
+    "error": {
+      "title": "Could not mark the patient as arrived.",
+      "time": 5000
+    }
+  }
+}

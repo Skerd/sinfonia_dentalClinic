@@ -38,6 +38,7 @@
   "status": {
     "pending": "Awaiting confirmation",
     "confirmed": "Confirmed",
+    "arrived": "Arrived",
     "completed": "Completed",
     "cancelled": "Cancelled",
     "no_show": "No-show"
@@ -45,6 +46,11 @@
   "allLocations": "All locations",
   "summary": "{count} appointments",
   "moved": "{number} moved to {time} with {dentist}",
+  "arrived": "Patient is here",
+  "arrivedDone": "Marked as arrived",
+  "legendWorking": "Working hours: click to book",
+  "legendNotWorking": "Not working here",
+  "closedDay": "The clinic is closed this day.",
   "bookHere": "Book an appointment here",
   "drop": {
     "free": "Free, drop to move here",

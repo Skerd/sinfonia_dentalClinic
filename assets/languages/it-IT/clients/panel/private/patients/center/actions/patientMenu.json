@@ -1,0 +1,7 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/actions/patientMenu.tsx",
+  "book": "Prenota una visita",
+  "quote": "Nuovo preventivo",
+  "trip": "Pianifica un viaggio",
+  "medicalHistory": "Compila l'anamnesi"
+}

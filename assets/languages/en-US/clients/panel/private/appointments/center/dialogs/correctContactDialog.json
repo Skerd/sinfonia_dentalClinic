@@ -1,0 +1,23 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/appointments/center/dialogs/correctContactDialog.tsx",
+  "title": "Correct the contact",
+  "description": "Reminders and changes go to these. The patient's folder is corrected too.",
+  "confirm": "Save",
+  "cancel": "Cancel",
+  "email": "Email",
+  "phone": "Phone",
+  "axios": {
+    "start": {
+      "title": "Saving…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Contact corrected",
+      "time": 3000
+    },
+    "error": {
+      "title": "The contact could not be corrected.",
+      "time": 5000
+    }
+  }
+}

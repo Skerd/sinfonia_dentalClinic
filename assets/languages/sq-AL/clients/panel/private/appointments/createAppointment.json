@@ -28,6 +28,15 @@
     "noteLabel": "Shënim",
     "notePlaceholder": "Vetëm vërejtje praktike",
     "patientSectionTitle": "Pacienti",
+    "patientLanguageLabel": "Gjuha e pacientit",
+    "patientLanguagePlaceholder": "Për email-et e tij; bosh: e juaja",
+    "language": {
+      "it-IT": "Italisht",
+      "en-US": "Anglisht",
+      "de-CH": "Gjermanisht",
+      "fr-FR": "Frëngjisht",
+      "sq-AL": "Shqip"
+    },
     "phoneLabel": "Telefoni",
     "phonePlaceholder": "Shkruani telefonin",
     "practitionerLabel": "Dentist",

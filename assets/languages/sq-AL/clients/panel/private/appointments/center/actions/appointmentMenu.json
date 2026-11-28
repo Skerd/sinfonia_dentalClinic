@@ -3,6 +3,8 @@
   "confirm": "Konfirmo",
   "reschedule": "Zhvendos",
   "complete": "Shëno të përfunduar",
+  "arrived": "Pacienti është këtu",
+  "correctContact": "Korrigjo kontaktin",
   "noShow": "Shëno mosparaqitje",
   "cancel": "Anulo takimin"
 }

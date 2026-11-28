@@ -1,0 +1,6 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/dialogs/deskMedicalHistoryDialog.tsx",
+  "title": "Anamnesi",
+  "intro": "Rivedi le domande con il paziente. Le risposte vengono salvate nella sua cartella e solo il personale autorizzato ai dati sanitari può leggerle.",
+  "save": "Salva nella cartella"
+}

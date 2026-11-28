@@ -8,6 +8,8 @@ import {useViewConfig} from "@coreModule/helpers/hooks/useViewConfig.ts";
 import type {Patient} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/patient/patient.dto.ts";
 import type {DeletedData} from "armonia/src/modules/core/types/shared.types.ts";
 import SheetNameTitle from "@coreModule/components/entityPage/sheet/sheetNameTitle.tsx";
+import PatientMenu from "@dentalClinicModule/clients/panel/private/patients/center/actions/patientMenu.tsx";
+import DeskMedicalHistoryDialog from "@dentalClinicModule/clients/panel/private/patients/center/dialogs/deskMedicalHistoryDialog.tsx";
 
 type PatientSheetViewOwnProps = {
     open: boolean;
@@ -32,6 +34,7 @@ function PatientSheetView({
     fetchId,
 }: PatientSheetViewOwnProps & WithLanguageType) {
     const [sheetData, setSheetData] = useState<Record<string, unknown>>(patientProp || {_id: fetchId});
+    const [fillingHistory, setFillingHistory] = useState(false);
     const access = useAccess("patients");
     const viewConfig = useViewConfig("patients", "sheet");
 
@@ -44,6 +47,7 @@ function PatientSheetView({
     if (!viewConfig || !entityId) return null;
 
     return (
+        <>
         <SheetViewRenderer
             config={viewConfig}
             url="/api/dentalClinic/patient/single"
@@ -63,7 +67,20 @@ function PatientSheetView({
                 setSheetData(row);
                 onSheetRowPatched?.(row as Partial<Patient>);
             }}
+            actionMenuAllowCustomChildren
+            actionMenuChildren={<PatientMenu patientId={String(entityId)} onFillHistory={() => setFillingHistory(true)} />}
         />
+        {fillingHistory ? (
+            <DeskMedicalHistoryDialog
+                patient={sheetData as Patient}
+                onClose={() => setFillingHistory(false)}
+                onSaved={(updated: Patient) => {
+                    setSheetData(updated);
+                    onSheetRowPatched?.(updated);
+                }}
+            />
+        ) : null}
+        </>
     );
 }
 

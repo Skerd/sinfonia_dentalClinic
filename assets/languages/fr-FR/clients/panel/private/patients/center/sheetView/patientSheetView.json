@@ -75,6 +75,7 @@
   "appointmentStatus": {
     "pending": "En attente de confirmation",
     "confirmed": "Confirmé",
+    "arrived": "Arrivé",
     "completed": "Terminé",
     "cancelled": "Annulé",
     "no_show": "Absent"

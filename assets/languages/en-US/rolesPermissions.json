@@ -205,6 +205,8 @@
       "reschedule": "Reschedule",
       "cancel": "Cancel",
       "complete": "Complete",
+      "arrived": "Mark the patient as arrived",
+      "correctContact": "Correct a booking's contact",
       "noShow": "Mark as no-show"
     },
     "Patients": {
@@ -247,7 +249,8 @@
       "medicalHistory_medications": "Medical history: medications",
       "medicalHistory_signedName": "Medical history: signed by (name)",
       "medicalHistory_submittedAt": "Medical history: submitted at",
-      "medicalHistory_version": "Medical history: version"
+      "medicalHistory_version": "Medical history: version",
+      "recordMedicalHistory": "Fill in a medical history at the desk"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Estimate requests",

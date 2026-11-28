@@ -4,6 +4,8 @@ import RescheduleAppointmentDialog from "./rescheduleAppointmentDialog.tsx";
 import CompleteAppointmentDialog from "./completeAppointmentDialog.tsx";
 import NoShowAppointmentDialog from "./noShowAppointmentDialog.tsx";
 import CancelAppointmentDialog from "./cancelAppointmentDialog.tsx";
+import ArrivedAppointmentAction from "./arrivedAppointmentAction.tsx";
+import CorrectContactDialog from "./correctContactDialog.tsx";
 
 /** The dialog for the action picked in an appointment's menu. */
 export default function AppointmentDialogs({
@@ -20,6 +22,8 @@ export default function AppointmentDialogs({
     const props = {appointment, onClose, onUpdated};
     switch (action) {
         case "confirm": return <ConfirmAppointmentDialog {...props} />;
+        case "arrived": return <ArrivedAppointmentAction {...props} />;
+        case "correctContact": return <CorrectContactDialog {...props} />;
         case "reschedule": return <RescheduleAppointmentDialog {...props} />;
         case "complete": return <CompleteAppointmentDialog {...props} />;
         case "noShow": return <NoShowAppointmentDialog {...props} />;

@@ -6,6 +6,7 @@
   "statusValues": {
     "pending": "In attesa di conferma",
     "confirmed": "Confermato",
+    "arrived": "Arrivato",
     "completed": "Completato",
     "cancelled": "Annullato",
     "no_show": "Non presentato"

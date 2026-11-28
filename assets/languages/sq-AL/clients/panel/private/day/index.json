@@ -38,6 +38,7 @@
   "status": {
     "pending": "Në pritje të konfirmimit",
     "confirmed": "Konfirmuar",
+    "arrived": "Mbërriti",
     "completed": "Përfunduar",
     "cancelled": "Anuluar",
     "no_show": "Mosparaqitje"
@@ -45,6 +46,11 @@
   "allLocations": "Të gjitha vendndodhjet",
   "summary": "{count} takime",
   "moved": "{number} u zhvendos në {time} te {dentist}",
+  "arrived": "Pacienti është këtu",
+  "arrivedDone": "U shënua mbërritja",
+  "legendWorking": "Orari i punës: klikoni për të rezervuar",
+  "legendNotWorking": "Nuk punon këtu",
+  "closedDay": "Klinika është e mbyllur këtë ditë.",
   "bookHere": "Rezervo një takim këtu",
   "drop": {
     "free": "E lirë, lëshoje për ta zhvendosur këtu",

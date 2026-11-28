@@ -6,6 +6,7 @@
   "lifecycle": "Cycle de vie",
   "appointmentSubtitle": "Rendez-vous",
   "at": "Quand",
+  "by": "Par",
   "booked": "Tel que réservé",
   "consentVersion": "Politique de confidentialité acceptée",
   "customer": "Compte patient",
@@ -44,13 +45,20 @@
   "statusValues": {
     "pending": "En attente de confirmation",
     "confirmed": "Confirmé",
+    "arrived": "Arrivé",
     "completed": "Terminé",
     "cancelled": "Annulé",
     "no_show": "Absent"
   },
+  "nextStep": {
+    "confirm": "Confirmer",
+    "arrived": "Le patient est là",
+    "complete": "Marquer comme effectué"
+  },
   "timelineEvent": {
     "created": "Créé",
     "confirmed": "Confirmé",
+    "arrived": "Patient arrivé",
     "rescheduled": "Déplacé",
     "cancelled": "Annulé",
     "completed": "Terminé",

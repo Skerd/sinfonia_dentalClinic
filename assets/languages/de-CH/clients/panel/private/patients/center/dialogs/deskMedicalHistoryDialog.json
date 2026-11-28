@@ -1,0 +1,6 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/dialogs/deskMedicalHistoryDialog.tsx",
+  "title": "Anamnese",
+  "intro": "Gehen Sie die Fragen mit dem Patienten durch. Die Antworten werden in der Akte gespeichert; nur Mitarbeitende mit Zugriff auf Gesundheitsdaten können sie lesen.",
+  "save": "In Akte speichern"
+}

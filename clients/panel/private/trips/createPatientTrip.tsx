@@ -9,6 +9,7 @@ export default createGenericCreatePage<CreatePatientTripFormType>({
     accessModel: "patienttrips",
     apiUrl: "/api/dentalClinic/patientTrip",
     schema: createPatientTripFormSchema,
-    defaultValues: {patient: "", plan: "", status: "planned", arrivalAt: "", departureAt: "", transfer: false},
+    // Opened from a patient folder (`?patient=`): that patient is picked.
+    defaultValues: (params) => ({patient: params.get("patient") ?? "", plan: "", status: "planned", arrivalAt: "", departureAt: "", transfer: false}),
     submitIcon: <IconPlus />,
 });

@@ -1,0 +1,6 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/dialogs/deskMedicalHistoryDialog.tsx",
+  "title": "Medical history",
+  "intro": "Go through the questions with the patient. The answers are saved to their folder and only staff allowed to see health data can read them.",
+  "save": "Save to folder"
+}

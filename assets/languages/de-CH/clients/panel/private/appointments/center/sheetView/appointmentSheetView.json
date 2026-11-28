@@ -6,6 +6,7 @@
   "lifecycle": "Lebenszyklus",
   "appointmentSubtitle": "Termin",
   "at": "Wann",
+  "by": "Von",
   "booked": "Wie gebucht",
   "consentVersion": "Datenschutzerklärung akzeptiert",
   "customer": "Patientenkonto",
@@ -44,13 +45,20 @@
   "statusValues": {
     "pending": "Wartet auf Bestätigung",
     "confirmed": "Bestätigt",
+    "arrived": "Eingetroffen",
     "completed": "Abgeschlossen",
     "cancelled": "Storniert",
     "no_show": "Nicht erschienen"
   },
+  "nextStep": {
+    "confirm": "Bestätigen",
+    "arrived": "Patient ist da",
+    "complete": "Als erledigt markieren"
+  },
   "timelineEvent": {
     "created": "Erstellt",
     "confirmed": "Bestätigt",
+    "arrived": "Patient eingetroffen",
     "rescheduled": "Verschoben",
     "cancelled": "Storniert",
     "completed": "Abgeschlossen",

@@ -34,6 +34,7 @@ const RATINGS = ["1", "2", "3", "4", "5"] as const;
 const STATUS_TONE: Record<PublicAppointment["status"], string> = {
     pending: "bg-warning/10 text-warning",
     confirmed: "bg-success/10 text-success",
+    arrived: "bg-success/10 text-success",
     completed: "bg-muted text-foreground",
     cancelled: "bg-destructive/10 text-destructive",
     no_show: "bg-destructive/10 text-destructive",

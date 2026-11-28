@@ -43,7 +43,7 @@ function AppointmentCard({
             onRestore={onRestore}
             hideActions={hideActions}
             // A booking still to happen is cancelled from its menu, never deleted (DS-10).
-            hideDelete={(entity) => entity.status === "pending" || entity.status === "confirmed"}
+            hideDelete={(entity) => entity.status === "pending" || entity.status === "confirmed" || entity.status === "arrived"}
             sheetOnly={sheetOnly}
             hideEdit
             editPath={() => ""}

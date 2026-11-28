@@ -3,6 +3,8 @@
   "confirm": "Confirm",
   "reschedule": "Move",
   "complete": "Mark completed",
+  "arrived": "Patient is here",
+  "correctContact": "Correct contact",
   "noShow": "Mark no-show",
   "cancel": "Cancel appointment"
 }

@@ -1,4 +1,5 @@
 import {IconPlus} from "@tabler/icons-react";
+import FreeSlotPicker, {type PickedSlot} from "@dentalClinicModule/components/custom/booking/freeSlotPicker.tsx";
 import {createGenericCreatePage} from "@coreModule/components/entityPage/pages/createGenericCreatePage.tsx";
 import {createAppointmentFormSchema} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/appointment/appointment.form.validators.ts";
 import type {CreateAppointmentFormType} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/appointment/appointment.forms.ts";
@@ -26,4 +27,19 @@ export default createGenericCreatePage<CreateAppointmentFormType>({
         };
     },
     submitIcon: <IconPlus />,
+    // The next free times of the chosen dentist, or of every dentist; a click fills the date, time and dentist (DS-07).
+    renderChildren: (form) => (
+        <FreeSlotPicker
+            service={form.watch("service")}
+            location={form.watch("location")}
+            practitioner={form.watch("practitioner")}
+            fromDate={form.watch("date")}
+            selected={{date: form.watch("date"), time: form.watch("time")}}
+            onPick={(slot: PickedSlot) => {
+                form.setValue("date", slot.date, {shouldDirty: true, shouldValidate: true});
+                form.setValue("time", slot.time, {shouldDirty: true, shouldValidate: true});
+                form.setValue("practitioner", slot.practitioner, {shouldDirty: true, shouldValidate: true});
+            }}
+        />
+    ),
 });

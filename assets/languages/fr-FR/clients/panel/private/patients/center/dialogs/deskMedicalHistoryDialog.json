@@ -1,0 +1,6 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/dialogs/deskMedicalHistoryDialog.tsx",
+  "title": "Anamnèse",
+  "intro": "Parcourez les questions avec le patient. Les réponses sont enregistrées dans son dossier et seul le personnel autorisé à voir les données de santé peut les lire.",
+  "save": "Enregistrer au dossier"
+}

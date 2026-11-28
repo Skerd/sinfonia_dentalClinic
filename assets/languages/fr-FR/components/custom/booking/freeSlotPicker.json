@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/components/custom/booking/freeSlotPicker.tsx",
+  "title": "Créneaux libres",
+  "pickFirst": "Choisissez le soin et le site pour voir les créneaux libres.",
+  "noneThisWeek": "Aucun créneau libre cette semaine. Essayez la suivante.",
+  "earlier": "Semaine précédente",
+  "later": "Semaine suivante",
+  "more": "Plus"
+}

@@ -6,6 +6,7 @@
   "lifecycle": "Ciclo di vita",
   "appointmentSubtitle": "Appuntamento",
   "at": "Quando",
+  "by": "Da",
   "booked": "Come prenotato",
   "consentVersion": "Informativa sulla privacy accettata",
   "customer": "Account paziente",
@@ -44,13 +45,20 @@
   "statusValues": {
     "pending": "In attesa di conferma",
     "confirmed": "Confermato",
+    "arrived": "Arrivato",
     "completed": "Completato",
     "cancelled": "Annullato",
     "no_show": "Non presentato"
   },
+  "nextStep": {
+    "confirm": "Conferma",
+    "arrived": "Il paziente è qui",
+    "complete": "Segna come completato"
+  },
   "timelineEvent": {
     "created": "Creato",
     "confirmed": "Confermato",
+    "arrived": "Paziente arrivato",
     "rescheduled": "Spostato",
     "cancelled": "Annullato",
     "completed": "Completato",

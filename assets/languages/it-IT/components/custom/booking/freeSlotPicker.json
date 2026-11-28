@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/components/custom/booking/freeSlotPicker.tsx",
+  "title": "Orari liberi",
+  "pickFirst": "Scegli trattamento e sede per vedere gli orari liberi.",
+  "noneThisWeek": "Nessun orario libero questa settimana. Prova la prossima.",
+  "earlier": "Settimana precedente",
+  "later": "Settimana successiva",
+  "more": "Altri"
+}

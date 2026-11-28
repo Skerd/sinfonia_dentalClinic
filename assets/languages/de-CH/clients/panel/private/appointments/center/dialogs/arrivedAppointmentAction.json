@@ -1,0 +1,17 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/appointments/center/dialogs/arrivedAppointmentAction.tsx",
+  "axios": {
+    "start": {
+      "title": "Wird als eingetroffen markiert…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Patient ist da",
+      "time": 3000
+    },
+    "error": {
+      "title": "Der Patient konnte nicht als eingetroffen markiert werden.",
+      "time": 5000
+    }
+  }
+}

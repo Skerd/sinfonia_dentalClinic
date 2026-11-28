@@ -1,6 +1,6 @@
 {
   "path": "src/modules/dentalClinic/clients/panel/private/patients/center/sheetView/medicalHistoryAnswers.tsx",
-  "none": "Pacienti nuk e ka plotësuar ende historinë mjekësore. Kërkojeni nga kërkesa.",
+  "none": "Pacienti nuk e ka plotësuar ende historinë mjekësore. Kërkojeni nga kërkesa e tij, ose plotësojeni me të nga menyja e kësaj dosjeje.",
   "medications": "Ilaçet e rregullta",
   "question": {
     "allergies": "Alergji (ilaçe, lateks, anestetikë)",

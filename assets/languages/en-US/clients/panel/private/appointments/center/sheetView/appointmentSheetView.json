@@ -6,6 +6,7 @@
   "lifecycle": "Lifecycle",
   "appointmentSubtitle": "Appointment",
   "at": "When",
+  "by": "By",
   "booked": "As booked",
   "consentVersion": "Privacy notice accepted",
   "customer": "Patient account",
@@ -44,13 +45,20 @@
   "statusValues": {
     "pending": "Awaiting confirmation",
     "confirmed": "Confirmed",
+    "arrived": "Arrived",
     "completed": "Completed",
     "cancelled": "Cancelled",
     "no_show": "No-show"
   },
+  "nextStep": {
+    "confirm": "Confirm",
+    "arrived": "Patient is here",
+    "complete": "Mark completed"
+  },
   "timelineEvent": {
     "created": "Created",
     "confirmed": "Confirmed",
+    "arrived": "Patient arrived",
     "rescheduled": "Moved",
     "cancelled": "Cancelled",
     "completed": "Completed",

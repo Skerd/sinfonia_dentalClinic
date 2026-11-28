@@ -1,6 +1,6 @@
 {
   "path": "src/modules/dentalClinic/clients/panel/private/patients/center/sheetView/medicalHistoryAnswers.tsx",
-  "none": "The patient has not filled in the medical history yet. Ask for it from the request.",
+  "none": "The patient has not filled in the medical history yet. Ask for it from their request, or fill it in with them from this folder's menu.",
   "medications": "Regular medicines",
   "question": {
     "allergies": "Allergies (medicines, latex, anesthetics)",

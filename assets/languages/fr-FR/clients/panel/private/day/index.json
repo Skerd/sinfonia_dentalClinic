@@ -38,6 +38,7 @@
   "status": {
     "pending": "En attente de confirmation",
     "confirmed": "Confirmé",
+    "arrived": "Arrivé",
     "completed": "Terminé",
     "cancelled": "Annulé",
     "no_show": "Absent"
@@ -45,6 +46,11 @@
   "allLocations": "Tous les sites",
   "summary": "{count} rendez-vous",
   "moved": "{number} déplacé à {time} avec {dentist}",
+  "arrived": "Le patient est là",
+  "arrivedDone": "Arrivée enregistrée",
+  "legendWorking": "Heures de travail : cliquez pour réserver",
+  "legendNotWorking": "Ne travaille pas ici",
+  "closedDay": "La clinique est fermée ce jour-là.",
   "bookHere": "Réserver un rendez-vous ici",
   "drop": {
     "free": "Libre, déposez pour déplacer ici",

@@ -5,6 +5,7 @@
   "status": {
     "pending": "Në pritje të konfirmimit",
     "confirmed": "I konfirmuar",
+    "arrived": "Mbërriti",
     "completed": "I përfunduar",
     "cancelled": "I anuluar",
     "no_show": "Nuk u paraqit"

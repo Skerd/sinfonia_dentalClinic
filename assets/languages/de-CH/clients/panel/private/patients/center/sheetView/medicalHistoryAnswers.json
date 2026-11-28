@@ -1,6 +1,6 @@
 {
   "path": "src/modules/dentalClinic/clients/panel/private/patients/center/sheetView/medicalHistoryAnswers.tsx",
-  "none": "Der Patient hat die Krankengeschichte noch nicht ausgefüllt. Fordern Sie sie über die Anfrage an.",
+  "none": "Der Patient hat die Krankengeschichte noch nicht ausgefüllt. Fordern Sie sie über die Anfrage an oder füllen Sie sie über das Menü dieser Akte mit ihm aus.",
   "medications": "Regelmässige Medikamente",
   "question": {
     "allergies": "Allergien (Medikamente, Latex, Betäubungsmittel)",

@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/components/custom/booking/freeSlotPicker.tsx",
+  "title": "Freie Zeiten",
+  "pickFirst": "Wählen Sie Behandlung und Standort, um freie Zeiten zu sehen.",
+  "noneThisWeek": "Diese Woche ist nichts frei. Versuchen Sie die nächste.",
+  "earlier": "Frühere Woche",
+  "later": "Nächste Woche",
+  "more": "Mehr"
+}

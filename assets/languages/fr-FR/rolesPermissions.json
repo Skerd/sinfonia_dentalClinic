@@ -205,6 +205,8 @@
       "reschedule": "Déplacer",
       "cancel": "Annuler",
       "complete": "Terminer",
+      "arrived": "Marquer le patient comme arrivé",
+      "correctContact": "Corriger le contact d'une réservation",
       "noShow": "Marquer comme absent"
     },
     "Patients": {
@@ -247,7 +249,8 @@
       "medicalHistory_medications": "Antécédents médicaux : médicaments",
       "medicalHistory_signedName": "Antécédents médicaux : signé par (nom)",
       "medicalHistory_submittedAt": "Antécédents médicaux : envoyés le",
-      "medicalHistory_version": "Antécédents médicaux : version"
+      "medicalHistory_version": "Antécédents médicaux : version",
+      "recordMedicalHistory": "Remplir l'anamnèse à l'accueil"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Demandes de devis",

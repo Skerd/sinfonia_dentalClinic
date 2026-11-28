@@ -1,6 +1,6 @@
 {
   "path": "src/modules/dentalClinic/clients/panel/private/patients/center/sheetView/medicalHistoryAnswers.tsx",
-  "none": "Il paziente non ha ancora compilato l'anamnesi. Chiedila dalla richiesta.",
+  "none": "Il paziente non ha ancora compilato l'anamnesi. Chiedila dalla sua richiesta, oppure compilala con lui dal menu di questa cartella.",
   "medications": "Farmaci abituali",
   "question": {
     "allergies": "Allergie (farmaci, lattice, anestetici)",

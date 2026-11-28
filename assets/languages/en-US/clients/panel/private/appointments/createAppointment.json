@@ -28,6 +28,15 @@
     "noteLabel": "Note",
     "notePlaceholder": "Practical remarks only",
     "patientSectionTitle": "Patient",
+    "patientLanguageLabel": "Patient's language",
+    "patientLanguagePlaceholder": "For their emails; empty: yours",
+    "language": {
+      "it-IT": "Italian",
+      "en-US": "English",
+      "de-CH": "German",
+      "fr-FR": "French",
+      "sq-AL": "Albanian"
+    },
     "phoneLabel": "Phone",
     "phonePlaceholder": "Enter phone",
     "practitionerLabel": "Dentist",

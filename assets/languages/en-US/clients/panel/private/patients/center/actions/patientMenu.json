@@ -1,0 +1,7 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/actions/patientMenu.tsx",
+  "book": "Book a visit",
+  "quote": "New quote",
+  "trip": "Plan a trip",
+  "medicalHistory": "Fill in medical history"
+}

@@ -3,6 +3,8 @@
   "confirm": "Bestätigen",
   "reschedule": "Verschieben",
   "complete": "Als abgeschlossen markieren",
+  "arrived": "Patient ist da",
+  "correctContact": "Kontakt korrigieren",
   "noShow": "Als nicht erschienen markieren",
   "cancel": "Termin absagen"
 }

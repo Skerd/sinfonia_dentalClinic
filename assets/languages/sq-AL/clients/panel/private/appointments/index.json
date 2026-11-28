@@ -28,6 +28,7 @@
       "status": {
         "pending": "Në pritje të konfirmimit",
         "confirmed": "Konfirmuar",
+        "arrived": "Mbërriti",
         "completed": "Përfunduar",
         "cancelled": "Anuluar",
         "no_show": "Mosparaqitje"

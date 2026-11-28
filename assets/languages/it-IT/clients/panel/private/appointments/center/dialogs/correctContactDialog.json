@@ -1,0 +1,23 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/appointments/center/dialogs/correctContactDialog.tsx",
+  "title": "Correggi il contatto",
+  "description": "Promemoria e modifiche andranno a questi recapiti. Anche la cartella del paziente viene corretta.",
+  "confirm": "Salva",
+  "cancel": "Annulla",
+  "email": "Email",
+  "phone": "Telefono",
+  "axios": {
+    "start": {
+      "title": "Salvataggio…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Contatto corretto",
+      "time": 3000
+    },
+    "error": {
+      "title": "Impossibile correggere il contatto.",
+      "time": 5000
+    }
+  }
+}

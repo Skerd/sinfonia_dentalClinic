@@ -205,6 +205,8 @@
       "reschedule": "Riplanifiko",
       "cancel": "Anulo",
       "complete": "Përfundo",
+      "arrived": "Shëno pacientin si të mbërritur",
+      "correctContact": "Korrigjo kontaktin e një rezervimi",
       "noShow": "Shëno si mosparaqitje"
     },
     "Patients": {
@@ -247,7 +249,8 @@
       "medicalHistory_medications": "Historia mjekësore: ilaçet",
       "medicalHistory_signedName": "Historia mjekësore: nënshkruar nga (emri)",
       "medicalHistory_submittedAt": "Historia mjekësore: dorëzuar më",
-      "medicalHistory_version": "Historia mjekësore: versioni"
+      "medicalHistory_version": "Historia mjekësore: versioni",
+      "recordMedicalHistory": "Plotëso historinë mjekësore në recepsion"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Kërkesat për ofertë",

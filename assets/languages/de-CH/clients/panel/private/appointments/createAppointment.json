@@ -28,6 +28,15 @@
     "noteLabel": "Notiz",
     "notePlaceholder": "Nur praktische Hinweise",
     "patientSectionTitle": "Patient/in",
+    "patientLanguageLabel": "Sprache des Patienten",
+    "patientLanguagePlaceholder": "Für seine E-Mails; leer: Ihre",
+    "language": {
+      "it-IT": "Italienisch",
+      "en-US": "Englisch",
+      "de-CH": "Deutsch",
+      "fr-FR": "Französisch",
+      "sq-AL": "Albanisch"
+    },
     "phoneLabel": "Telefon",
     "phonePlaceholder": "Telefon eingeben",
     "practitionerLabel": "Zahnärztin/Zahnarzt",

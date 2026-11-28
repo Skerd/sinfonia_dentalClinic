@@ -28,6 +28,7 @@
       "status": {
         "pending": "Awaiting confirmation",
         "confirmed": "Confirmed",
+        "arrived": "Arrived",
         "completed": "Completed",
         "cancelled": "Cancelled",
         "no_show": "No-show"

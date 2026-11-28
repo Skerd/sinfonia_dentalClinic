@@ -5,6 +5,7 @@
   "status": {
     "pending": "Bestätigung ausstehend",
     "confirmed": "Bestätigt",
+    "arrived": "Eingetroffen",
     "completed": "Abgeschlossen",
     "cancelled": "Abgesagt",
     "no_show": "Nicht erschienen"
