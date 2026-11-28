@@ -55,7 +55,8 @@
     "cancelled": "Anuluar",
     "completed": "Përfunduar",
     "no_show": "Mosparaqitje",
-    "anonymized": "Të dhënat e pacientit u hoqën"
+    "anonymized": "Të dhënat e pacientit u hoqën",
+    "confirmation_reminded": "Stafi u kujtua të konfirmojë"
   },
   "createdAt": "Krijuar më",
   "updatedAt": "Përditësuar më",

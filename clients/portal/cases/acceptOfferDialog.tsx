@@ -15,6 +15,8 @@ const ACCEPT_PLAN_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClini
 
 type Props = WithLanguageType & {
     plan: PatientPlan;
+    /** The patient already chose this clinic: their contact is shared and no other clinic is left to close. */
+    alreadyChosen?: boolean;
     onClose: () => void;
     onAccepted: () => void;
 };
@@ -23,7 +25,7 @@ type Props = WithLanguageType & {
  * Accepting a quote: the patient types their full name as a signature and confirms what happens
  * next (this clinic gets their contact, the other clinics are told they chose another).
  */
-function AcceptOfferDialog({plan, onClose, onAccepted, resolveLanguageKey}: Props) {
+function AcceptOfferDialog({plan, alreadyChosen = false, onClose, onAccepted, resolveLanguageKey}: Props) {
     const [signedName, setSignedName] = useState("");
     const [agreed, setAgreed] = useState(false);
     const [acceptCount, setAcceptCount] = useState(0);
@@ -42,8 +44,8 @@ function AcceptOfferDialog({plan, onClose, onAccepted, resolveLanguageKey}: Prop
                     <DialogDescription>{resolveLanguageKey("description").replace("{total}", total)}</DialogDescription>
                 </DialogHeader>
                 <ul className="list-inside list-disc text-sm text-muted-foreground">
-                    <li>{resolveLanguageKey("pointContact")}</li>
-                    <li>{resolveLanguageKey("pointOthers")}</li>
+                    {alreadyChosen ? null : <li>{resolveLanguageKey("pointContact")}</li>}
+                    {alreadyChosen ? null : <li>{resolveLanguageKey("pointOthers")}</li>}
                     <li>{resolveLanguageKey("pointProvisional")}</li>
                 </ul>
                 <FormField required autoComplete="name" label={resolveLanguageKey("signedName")} value={signedName} onChange={(event) => setSignedName(event.target.value)} />

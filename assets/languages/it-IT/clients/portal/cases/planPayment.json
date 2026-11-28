@@ -21,6 +21,10 @@
   "payFailed": "Il pagamento non è andato a buon fine. Riprova.",
   "payUnavailable": "Il pagamento con carta non è disponibile al momento.",
   "paymentReceived": "Pagamento ricevuto. Comparirà qui appena la clinica aggiorna i suoi dati.",
+  "nextTitle": "I prossimi passi",
+  "nextDeposit": "Paga l'acconto con bonifico o in clinica. Garantisce le tue date.",
+  "nextDates": "Concorda le date della visita con la clinica nella conversazione.",
+  "nextTrip": "Il programma della visita compare qui appena la clinica lo fissa. Poi aggiungi i voli e l'alloggio.",
   "status": {
     "unpaid": "Non ancora pagato",
     "pending": "Pagamento con carta in corso",

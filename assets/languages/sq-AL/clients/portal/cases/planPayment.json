@@ -21,6 +21,10 @@
   "payFailed": "Pagesa nuk kaloi. Ju lutemi provoni përsëri.",
   "payUnavailable": "Pagesa me kartë nuk është e disponueshme tani.",
   "paymentReceived": "Pagesa u mor. Do të shfaqet këtu sapo klinika të përditësojë të dhënat.",
+  "nextTitle": "Çfarë ndodh më pas",
+  "nextDeposit": "Paguani paradhënien me transfertë ose në klinikë. Ajo ju siguron datat.",
+  "nextDates": "Bini dakord për datat e vizitës me klinikën në bisedë.",
+  "nextTrip": "Plani i vizitës shfaqet këtu sapo klinika ta caktojë. Pastaj shtoni fluturimet dhe akomodimin.",
   "status": {
     "unpaid": "Ende e papaguar",
     "pending": "Pagesa me kartë në pritje",

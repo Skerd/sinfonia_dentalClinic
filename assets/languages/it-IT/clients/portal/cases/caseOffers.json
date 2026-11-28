@@ -17,5 +17,9 @@
   "phaseGap": "almeno {days} giorni dopo la fase precedente",
   "teeth": "Denti",
   "validUntil": "Valido fino al",
-  "pdf": "Scarica PDF"
+  "pdf": "Scarica PDF",
+  "expired": "Scaduto",
+  "askNewQuote": "Chiedi un nuovo preventivo",
+  "newQuoteAsked": "Richiesta inviata. La clinica risponderà nella conversazione.",
+  "newQuoteMessage": "Il mio preventivo {number} è scaduto. Potreste inviarmene uno aggiornato, per favore?"
 }

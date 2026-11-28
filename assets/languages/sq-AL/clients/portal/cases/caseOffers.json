@@ -17,5 +17,9 @@
   "phaseGap": "të paktën {days} ditë pas fazës së mëparshme",
   "teeth": "Dhëmbët",
   "validUntil": "E vlefshme deri më",
-  "pdf": "Shkarko PDF"
+  "pdf": "Shkarko PDF",
+  "expired": "Ka skaduar",
+  "askNewQuote": "Kërko ofertë të re",
+  "newQuoteAsked": "U kërkua. Klinika do të përgjigjet në bisedë.",
+  "newQuoteMessage": "Oferta ime {number} ka skaduar. A mund të më dërgoni një të përditësuar, ju lutem?"
 }

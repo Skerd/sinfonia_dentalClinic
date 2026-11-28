@@ -21,6 +21,10 @@
   "payFailed": "Le paiement n'est pas passé. Veuillez réessayer.",
   "payUnavailable": "Le paiement par carte n'est pas disponible pour le moment.",
   "paymentReceived": "Paiement reçu. Il apparaîtra ici dès que la clinique aura mis à jour ses données.",
+  "nextTitle": "La suite",
+  "nextDeposit": "Payez l'acompte par virement ou à la clinique. Il garantit vos dates.",
+  "nextDates": "Convenez des dates de votre visite avec la clinique dans la conversation.",
+  "nextTrip": "Le programme de votre visite apparaît ici dès que la clinique le fixe. Ajoutez ensuite vos vols et votre hébergement.",
   "status": {
     "unpaid": "Pas encore payé",
     "pending": "Paiement par carte en cours",

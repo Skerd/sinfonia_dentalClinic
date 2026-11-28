@@ -43,6 +43,8 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
     const [failed, setFailed] = useState(false);
     const fileInput = useRef<HTMLInputElement>(null);
     const [uploadFor, setUploadFor] = useState<PatientInquiry | null>(null);
+    // The one ask an upload answers; none when the patient just adds files (DT-07).
+    const [uploadAnswers, setUploadAnswers] = useState<string | null>(null);
 
     const [caseCount, setCaseCount] = useState(0);
     useHttpRequest<PatientCaseResponse>(CASE_REQUEST, {requestGroup}, caseCount, true, {
@@ -86,7 +88,7 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
         success: (response) => {
             if (uploadFor) {
                 setAttachment((current) => ({
-                    payload: {inquiry: uploadFor._id, files: response.data.map((file) => file._id), fulfils: uploadFor.openInfoRequests},
+                    payload: {inquiry: uploadFor._id, files: response.data.map((file) => file._id), fulfils: uploadAnswers ? [uploadAnswers] : []},
                     count: current.count + 1,
                 }));
             }
@@ -139,16 +141,27 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
                                     {inquiry.openInfoRequests.length ? (
                                         <div className="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-amber-500/5 p-4">
                                             <p className="text-sm font-medium">{resolveLanguageKey("askedFor")}</p>
-                                            <ul className="list-inside list-disc text-sm">
+                                            <ul className="flex flex-col gap-2 text-sm">
                                                 {inquiry.infoRequests.filter((request) => !request.fulfilledAt).map((request) => (
-                                                    <li key={`${request.kind}-${request.requestedAt}`}>
-                                                        {resolveLanguageKey(`kind.${request.kind}`)}{request.note ? ` — ${request.note}` : ""}
+                                                    <li key={`${request.kind}-${request.requestedAt}`} className="flex flex-wrap items-center justify-between gap-2">
+                                                        <span>{resolveLanguageKey(`kind.${request.kind}`)}{request.note ? ` — ${request.note}` : ""}</span>
+                                                        {request.kind === "medical_history" ? (
+                                                            <span className="text-xs text-muted-foreground">{resolveLanguageKey("answerHistory")}</span>
+                                                        ) : (
+                                                            <Button
+                                                                type="button"
+                                                                size="sm"
+                                                                variant="outline"
+                                                                disabled={busy}
+                                                                onClick={() => { setUploadFor(inquiry); setUploadAnswers(request.kind); fileInput.current?.click(); }}
+                                                            >
+                                                                <IconFileUpload size={16} />{resolveLanguageKey("sendFiles")}
+                                                            </Button>
+                                                        )}
                                                     </li>
                                                 ))}
                                             </ul>
-                                            <Button type="button" size="sm" className="self-start" disabled={busy} onClick={() => { setUploadFor(inquiry); fileInput.current?.click(); }}>
-                                                <IconFileUpload size={16} />{resolveLanguageKey("sendFiles")}
-                                            </Button>
+                                            {inquiry.openInfoRequests.includes("other") ? <p className="text-xs text-muted-foreground">{resolveLanguageKey("answerOther")}</p> : null}
                                         </div>
                                     ) : null}
 
@@ -158,7 +171,7 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
                                             <Button key={file._id} type="button" variant="bare" className="self-start text-sm underline" onClick={() => openPatientFile(file)}>{file.name}</Button>
                                         )) : <p className="text-sm text-muted-foreground">{resolveLanguageKey("noFiles")}</p>}
                                         {open && !inquiry.openInfoRequests.length ? (
-                                            <Button type="button" variant="outline" size="sm" className="mt-1 self-start" disabled={busy} onClick={() => { setUploadFor(inquiry); fileInput.current?.click(); }}>
+                                            <Button type="button" variant="outline" size="sm" className="mt-1 self-start" disabled={busy} onClick={() => { setUploadFor(inquiry); setUploadAnswers(null); fileInput.current?.click(); }}>
                                                 <IconFileUpload size={16} />{resolveLanguageKey("addFiles")}
                                             </Button>
                                         ) : null}

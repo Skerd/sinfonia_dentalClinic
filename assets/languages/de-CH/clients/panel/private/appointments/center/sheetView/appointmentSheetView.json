@@ -55,7 +55,8 @@
     "cancelled": "Storniert",
     "completed": "Abgeschlossen",
     "no_show": "Nicht erschienen",
-    "anonymized": "Patientendaten entfernt"
+    "anonymized": "Patientendaten entfernt",
+    "confirmation_reminded": "Team an Bestätigung erinnert"
   },
   "createdAt": "Erstellt am",
   "updatedAt": "Aktualisiert am",

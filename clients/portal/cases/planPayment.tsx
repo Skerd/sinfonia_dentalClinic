@@ -1,7 +1,7 @@
 import {compose} from "redux";
 import {useMemo, useState} from "react";
 import {toast} from "sonner";
-import {IconLock} from "@tabler/icons-react";
+import {IconCircle, IconCircleCheck, IconLock} from "@tabler/icons-react";
 import {loadStripe} from "@stripe/stripe-js";
 import {Elements, PaymentElement, useElements, useStripe} from "@stripe/react-stripe-js";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
@@ -168,6 +168,26 @@ function PlanPayment({plan, onlinePayment, onPaid, resolveLanguageKey}: Props) {
             {due > 0 && plan.depositDue <= 0 ? (
                 <p className="text-xs text-muted-foreground">{resolveLanguageKey("restAtClinic")}</p>
             ) : null}
+            {/* After accepting, the patient abroad always knows the next step (LV-14). */}
+            <div className="flex flex-col gap-2 border-t pt-3">
+                <h4 className="text-sm font-medium">{resolveLanguageKey("nextTitle")}</h4>
+                <ol className="flex flex-col gap-1.5 text-sm">
+                    {plan.totals.deposit ? (
+                        <li className="flex gap-2">
+                            {plan.depositDue <= 0 ? <IconCircleCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden /> : <IconCircle className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />}
+                            <span className={plan.depositDue <= 0 ? "text-muted-foreground line-through" : undefined}>{resolveLanguageKey("nextDeposit")}</span>
+                        </li>
+                    ) : null}
+                    <li className="flex gap-2">
+                        <IconCircle className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                        <span>{resolveLanguageKey("nextDates")}</span>
+                    </li>
+                    <li className="flex gap-2">
+                        <IconCircle className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                        <span>{resolveLanguageKey("nextTrip")}</span>
+                    </li>
+                </ol>
+            </div>
         </section>
     );
 }

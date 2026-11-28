@@ -55,7 +55,8 @@
     "cancelled": "Annulé",
     "completed": "Terminé",
     "no_show": "Absent",
-    "anonymized": "Données du patient supprimées"
+    "anonymized": "Données du patient supprimées",
+    "confirmation_reminded": "Équipe invitée à confirmer"
   },
   "createdAt": "Créé le",
   "updatedAt": "Mis à jour le",

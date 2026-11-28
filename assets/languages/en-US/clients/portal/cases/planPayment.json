@@ -21,6 +21,10 @@
   "payFailed": "The payment did not go through. Please try again.",
   "payUnavailable": "Card payment is not available right now.",
   "paymentReceived": "Payment received. It shows here as soon as the clinic's records are updated.",
+  "nextTitle": "What happens next",
+  "nextDeposit": "Pay the deposit, by transfer or at the clinic. It secures your dates.",
+  "nextDates": "Agree the dates of your visit with the clinic in the conversation.",
+  "nextTrip": "Your visit plan appears here once the clinic sets it. Then add your flights and where you stay.",
   "status": {
     "unpaid": "Not paid yet",
     "pending": "Card payment in progress",

@@ -17,5 +17,9 @@
   "phaseGap": "at least {days} days after the previous phase",
   "teeth": "Teeth",
   "validUntil": "Valid until",
-  "pdf": "Download PDF"
+  "pdf": "Download PDF",
+  "expired": "Expired",
+  "askNewQuote": "Ask for a new quote",
+  "newQuoteAsked": "Asked. The clinic will answer in the conversation.",
+  "newQuoteMessage": "My quote {number} has expired. Could you send me an updated one, please?"
 }

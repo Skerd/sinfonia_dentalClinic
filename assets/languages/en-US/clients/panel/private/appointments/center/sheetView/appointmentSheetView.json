@@ -55,7 +55,8 @@
     "cancelled": "Cancelled",
     "completed": "Completed",
     "no_show": "No-show",
-    "anonymized": "Patient details removed"
+    "anonymized": "Patient details removed",
+    "confirmation_reminded": "Staff reminded to confirm"
   },
   "createdAt": "Created at",
   "updatedAt": "Updated at",

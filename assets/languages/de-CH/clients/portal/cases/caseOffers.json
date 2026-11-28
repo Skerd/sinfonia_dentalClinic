@@ -17,5 +17,9 @@
   "phaseGap": "mindestens {days} Tage nach der vorherigen Phase",
   "teeth": "Zähne",
   "validUntil": "Gültig bis",
-  "pdf": "PDF herunterladen"
+  "pdf": "PDF herunterladen",
+  "expired": "Abgelaufen",
+  "askNewQuote": "Neues Angebot anfragen",
+  "newQuoteAsked": "Angefragt. Die Praxis antwortet im Gespräch.",
+  "newQuoteMessage": "Mein Angebot {number} ist abgelaufen. Könnten Sie mir bitte ein aktuelles senden?"
 }

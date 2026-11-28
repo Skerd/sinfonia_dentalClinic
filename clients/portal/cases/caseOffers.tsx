@@ -19,6 +19,7 @@ type Props = WithLanguageType & {
 };
 
 const PLANS_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/patientPortal/plans"};
+const MESSAGE_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/patientPortal/message"};
 
 
 /** Every clinic's quote side by side: price, deposit, trips, days, warranty and brands. */
@@ -34,10 +35,27 @@ function CaseOffers({requestGroup, onAccepted, resolveLanguageKey}: Props) {
 
     useEffect(() => { load(); }, [load, requestGroup]);
 
-    const shown = (plans ?? []).filter((plan) => plan.status === "sent" || plan.status === "accepted");
+    // Asking a clinic to renew an expired quote is a message in its thread, in the patient's words (DT-05).
+    const [asked, setAsked] = useState<string[]>([]);
+    const [renewal, setRenewal] = useState<{payload: Record<string, unknown>; count: number; plan: string}>({payload: {}, count: 0, plan: ""});
+    const renewalRequest = useHttpRequest(MESSAGE_REQUEST, renewal.payload, renewal.count, true, {
+        success: () => setAsked((current) => [...current, renewal.plan]),
+    });
+    const askForNewQuote = (plan: PatientPlan) => setRenewal((current) => ({
+        payload: {inquiry: plan.inquiry, body: String(resolveLanguageKey("newQuoteMessage")).replace("{number}", plan.number)},
+        count: current.count + 1,
+        plan: plan._id,
+    }));
+
+    const shown = (plans ?? []).filter((plan) => plan.status === "sent" || plan.status === "accepted" || plan.status === "expired");
     if (!shown.length) return null;
     const accepted = shown.find((plan) => plan.status === "accepted");
-    const anyAccepted = !!accepted;
+    // Once a clinic is chosen only its own later quotes (a revised plan after the exam) can still be accepted (DT-03).
+    // A quote past its "valid until" day reads as expired at once, not after the night's expiry run (DT-21).
+    const today = new Date().toISOString().slice(0, 10);
+    const isExpired = (plan: PatientPlan) => plan.status === "expired" || (plan.status === "sent" && !!plan.validUntil && plan.validUntil < today);
+    const fromChosenClinic = (plan: PatientPlan) => !accepted || accepted.clinic._id === plan.clinic._id;
+    const canAccept = (plan: PatientPlan) => plan.status === "sent" && !isExpired(plan) && fromChosenClinic(plan);
 
     return (
         <section className="flex flex-col gap-3">
@@ -66,6 +84,7 @@ function CaseOffers({requestGroup, onAccepted, resolveLanguageKey}: Props) {
                                         <span className="font-medium">{plan.clinic.name}</span>
                                         {plan.optionLabel ? <span className="block text-xs text-muted-foreground">{plan.optionLabel}</span> : null}
                                         {plan.status === "accepted" ? <Badge className="mt-1">{resolveLanguageKey("accepted")}</Badge> : null}
+                                        {isExpired(plan) ? <Badge variant="outline" className="mt-1">{resolveLanguageKey("expired")}</Badge> : null}
                                     </td>
                                     <td className="px-3 py-2 text-right font-medium tabular-nums">{formatPlanAmount(plan, plan.totals.total)}</td>
                                     <td className="px-3 py-2 text-right tabular-nums">{plan.totals.deposit ? formatPlanAmount(plan, plan.totals.deposit) : "—"}</td>
@@ -78,7 +97,12 @@ function CaseOffers({requestGroup, onAccepted, resolveLanguageKey}: Props) {
                                             <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(open === plan._id ? null : plan._id)}>
                                                 {resolveLanguageKey(open === plan._id ? "hide" : "details")}
                                             </Button>
-                                            {plan.status === "sent" && !anyAccepted ? (
+                                            {isExpired(plan) && fromChosenClinic(plan) ? (
+                                                asked.includes(plan._id)
+                                                    ? <span className="text-xs text-muted-foreground">{resolveLanguageKey("newQuoteAsked")}</span>
+                                                    : <Button type="button" size="sm" variant="outline" disabled={renewalRequest.loading} onClick={() => askForNewQuote(plan)}>{resolveLanguageKey("askNewQuote")}</Button>
+                                            ) : null}
+                                            {canAccept(plan) ? (
                                                 <Button type="button" size="sm" onClick={() => setAccepting(plan)}>{resolveLanguageKey("accept")}</Button>
                                             ) : null}
                                         </div>
@@ -127,6 +151,7 @@ function CaseOffers({requestGroup, onAccepted, resolveLanguageKey}: Props) {
             {accepting ? (
                 <AcceptOfferDialog
                     plan={accepting}
+                    alreadyChosen={!!accepted && accepted.clinic._id === accepting.clinic._id}
                     onClose={() => setAccepting(null)}
                     onAccepted={() => { setAccepting(null); load(); onAccepted(); }}
                 />

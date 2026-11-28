@@ -21,6 +21,10 @@
   "payFailed": "Die Zahlung ist nicht durchgegangen. Bitte versuchen Sie es erneut.",
   "payUnavailable": "Kartenzahlung ist im Moment nicht verfügbar.",
   "paymentReceived": "Zahlung erhalten. Sie erscheint hier, sobald die Praxis ihre Daten aktualisiert hat.",
+  "nextTitle": "Wie es weitergeht",
+  "nextDeposit": "Zahlen Sie die Anzahlung per Überweisung oder in der Praxis. Damit sind Ihre Termine gesichert.",
+  "nextDates": "Vereinbaren Sie die Daten Ihres Besuchs mit der Praxis im Gespräch.",
+  "nextTrip": "Ihr Besuchsplan erscheint hier, sobald die Praxis ihn festlegt. Danach ergänzen Sie Ihre Flüge und Ihre Unterkunft.",
   "status": {
     "unpaid": "Noch nicht bezahlt",
     "pending": "Kartenzahlung läuft",

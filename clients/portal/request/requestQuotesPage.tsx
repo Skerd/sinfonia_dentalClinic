@@ -164,13 +164,14 @@ function Selection({clinics, onRemove, resolveLanguageKey}: {
 
 /**
  * Compare the clinics taking estimate requests and send one request to up to five of them.
- * `?clinic=<id>` starts with that clinic picked.
+ * The picked clinics live in the address (`?clinic=<id>`, repeated), so signing in or up on the way, whose return
+ * link is this address, brings them back (DT-10).
  */
 function RequestQuotesPage({resolveLanguageKey}: WithLanguageType) {
-    const [searchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const requestable = useHttpRequest<RequestableClinicsResponse>(CLINICS_REQUEST, {}, 1);
     const clinics: RequestableClinic[] | null = requestable.error ? [] : requestable.data?.data ?? null;
-    const [picked, setPicked] = useState<string[]>(() => searchParams.getAll("clinic").slice(0, INQUIRY_MAX_CLINICS));
+    const picked = searchParams.getAll("clinic").slice(0, INQUIRY_MAX_CLINICS);
     const [treatment, setTreatment] = useState<TreatmentCategory | "">("");
     const [query, setQuery] = useState("");
 
@@ -184,8 +185,16 @@ function RequestQuotesPage({resolveLanguageKey}: WithLanguageType) {
     const categories = TREATMENT_CATEGORIES.filter((category) => (clinics ?? []).some((clinic) => clinic.treatmentCategories.includes(category)));
     const full = picked.length >= INQUIRY_MAX_CLINICS;
 
-    const toggle = (id: string, checked: boolean) =>
-        setPicked((current) => (checked ? [...current, id].slice(0, INQUIRY_MAX_CLINICS) : current.filter((entry) => entry !== id)));
+    const toggle = (id: string, checked: boolean) => {
+        const next = checked ? [...picked.filter((entry) => entry !== id), id].slice(0, INQUIRY_MAX_CLINICS) : picked.filter((entry) => entry !== id);
+        // One write for the whole list: the router does not queue separate updates.
+        setSearchParams((current) => {
+            const params = new URLSearchParams(current);
+            params.delete("clinic");
+            for (const clinic of next) params.append("clinic", clinic);
+            return params;
+        }, {replace: true, preventScrollReset: true});
+    };
 
     return (
         <div className="site-container flex flex-col gap-12 py-8 sm:gap-16 sm:py-12">

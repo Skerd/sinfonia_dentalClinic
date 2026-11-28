@@ -73,6 +73,8 @@ function AppointmentSheetView({
                 access={access}
                 hideActions={hideActions}
                 hideEdit
+                // A booking still to happen is cancelled from its menu, never deleted (DS-10).
+                hideDelete={appointment.status === "pending" || appointment.status === "confirmed"}
                 onDelete={onDelete}
                 onRestore={onRestore}
                 editPath=""

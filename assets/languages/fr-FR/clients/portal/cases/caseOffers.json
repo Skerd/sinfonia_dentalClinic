@@ -17,5 +17,9 @@
   "phaseGap": "au moins {days} jours après la phase précédente",
   "teeth": "Dents",
   "validUntil": "Valable jusqu'au",
-  "pdf": "Télécharger le PDF"
+  "pdf": "Télécharger le PDF",
+  "expired": "Expiré",
+  "askNewQuote": "Demander un nouveau devis",
+  "newQuoteAsked": "Demande envoyée. La clinique répondra dans la conversation.",
+  "newQuoteMessage": "Mon devis {number} a expiré. Pourriez-vous m'en envoyer un à jour, s'il vous plaît ?"
 }

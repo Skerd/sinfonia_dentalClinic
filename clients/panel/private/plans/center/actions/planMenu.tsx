@@ -30,7 +30,7 @@ function PlanMenu({plan, onAction, resolveLanguageKey}: Props) {
             {write?.status && plan.status === "draft" && item("send", IconSend, () => onAction("send"))}
             {/* A yes given at the desk or by phone; the server refuses multi-clinic portal requests (patient accepts there). */}
             {write?.status && plan.status === "sent" && item("acceptForPatient", IconUserCheck, () => onAction("acceptForPatient"))}
-            {write?.status && plan.status === "sent" && item("revise", IconCopy, () => onAction("revise"))}
+            {write?.status && (plan.status === "sent" || plan.status === "expired") && item("revise", IconCopy, () => onAction("revise"))}
             {write?.amountPaid && plan.status === "accepted" && plan.amountDue > 0 && item("recordPayment", IconCash, () => onAction("recordPayment"))}
             {write?.amountPaid && plan.amountPaid > 0 && item("refund", IconReceiptRefund, () => onAction("refund"))}
             {read?.lines && item("pdf", IconFileTypePdf, () => downloadPlanPdf(plan))}
