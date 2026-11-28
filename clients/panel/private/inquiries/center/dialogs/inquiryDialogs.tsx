@@ -1,5 +1,4 @@
 import type {ClinicInquiry} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/clinicInquiry/clinicInquiry.dto.ts";
-import StartReviewInquiryDialog from "./startReviewInquiryDialog.tsx";
 import RequestInquiryInfoDialog from "./requestInquiryInfoDialog.tsx";
 import ConvertInquiryDialog from "./convertInquiryDialog.tsx";
 import AssignInquiryDialog from "./assignInquiryDialog.tsx";
@@ -20,7 +19,6 @@ export default function InquiryDialogs({
 }) {
     const props = {inquiry, onClose, onUpdated};
     switch (action) {
-        case "startReview": return <StartReviewInquiryDialog {...props} />;
         case "requestInfo": return <RequestInquiryInfoDialog {...props} />;
         case "convert": return <ConvertInquiryDialog {...props} />;
         case "assign": return <AssignInquiryDialog {...props} />;

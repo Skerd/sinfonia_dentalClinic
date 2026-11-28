@@ -1,0 +1,5 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/trips/center/sheetView/tripAppointments.tsx",
+  "none": "No appointment during this stay yet.",
+  "book": "Book a visit"
+}

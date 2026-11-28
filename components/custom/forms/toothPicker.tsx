@@ -203,10 +203,20 @@ function ToothPicker({name, label, loading = false, resolveLanguageKey}: ToothPi
             name={name}
             render={({field}) => {
                 const selected: string[] = Array.isArray(field.value) ? field.value : [];
+                // A line priced per tooth counts its teeth: the quantity follows the picked teeth while it still matches
+                // the previous count, so two teeth are never charged as one (LV-08); a quantity set by hand is kept.
+                const quantityName = name.endsWith(".teeth") ? name.replace(/\.teeth$/, ".quantity") : null;
+                const choose = (next: string[]) => {
+                    const before: string[] = Array.isArray(form.getValues(name)) ? form.getValues(name) : [];
+                    field.onChange(next);
+                    if (!quantityName) return;
+                    const quantity = Number(form.getValues(quantityName));
+                    if (!quantity || quantity === Math.max(1, before.length)) form.setValue(quantityName, Math.max(1, next.length), {shouldDirty: true});
+                };
                 // Read the field, not this render's copy, so quick clicks in a row all count.
                 const toggle = (tooth: string) => {
                     const current: string[] = Array.isArray(form.getValues(name)) ? form.getValues(name) : [];
-                    field.onChange(current.includes(tooth) ? current.filter((entry) => entry !== tooth) : [...current, tooth]);
+                    choose(current.includes(tooth) ? current.filter((entry) => entry !== tooth) : [...current, tooth]);
                 };
                 const toothButton = (tooth: ChartTooth) => {
                     const picked = selected.includes(tooth.tooth);
@@ -277,7 +287,7 @@ function ToothPicker({name, label, loading = false, resolveLanguageKey}: ToothPi
                                         : resolveLanguageKey("hint")}
                             </span>
                             {selected.length ? (
-                                <Button type="button" variant="ghost" size="sm" disabled={loading} onClick={() => field.onChange([])}>
+                                <Button type="button" variant="ghost" size="sm" disabled={loading} onClick={() => choose([])}>
                                     {resolveLanguageKey("clear")}
                                 </Button>
                             ) : null}

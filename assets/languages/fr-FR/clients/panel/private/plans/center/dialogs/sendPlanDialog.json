@@ -6,15 +6,15 @@
   "cancel": "Annuler",
   "axios": {
     "start": {
-      "title": "Enregistrement…",
+      "title": "Envoi…",
       "time": 3000
     },
     "success": {
-      "title": "Devis mis à jour",
+      "title": "Envoyé au patient",
       "time": 3000
     },
     "error": {
-      "title": "Le devis n'a pas pu être mis à jour",
+      "title": "Le devis n'a pas pu être envoyé.",
       "time": 3000
     }
   }

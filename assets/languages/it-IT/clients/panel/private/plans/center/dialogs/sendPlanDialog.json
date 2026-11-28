@@ -6,15 +6,15 @@
   "cancel": "Annulla",
   "axios": {
     "start": {
-      "title": "Salvataggio…",
+      "title": "Invio…",
       "time": 3000
     },
     "success": {
-      "title": "Preventivo aggiornato",
+      "title": "Inviato al paziente",
       "time": 3000
     },
     "error": {
-      "title": "Impossibile aggiornare il preventivo",
+      "title": "Il preventivo non è stato inviato.",
       "time": 3000
     }
   }

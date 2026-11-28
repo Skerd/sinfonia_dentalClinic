@@ -82,7 +82,7 @@
     "notesLabel": "Hinweise für den Patienten",
     "notesPlaceholder": "Was der Patient zu diesem Plan wissen sollte",
     "termsLabel": "Bedingungen",
-    "termsPlaceholder": "Zahlung, Stornierung, Leistungsumfang",
+    "termsPlaceholder": "Leer: die Standardbedingungen der Praxis",
     "disclaimerHint": "Patienten wird mitgeteilt, dass Angebote bis zur Untersuchung vorläufig sind.",
     "depositType": {
       "none": "Keine Anzahlung",

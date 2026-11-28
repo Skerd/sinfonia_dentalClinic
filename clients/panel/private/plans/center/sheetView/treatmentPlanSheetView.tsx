@@ -12,6 +12,7 @@ import PlanDialogs from "@dentalClinicModule/clients/panel/private/plans/center/
 import {treatmentPlanEditPath} from "@dentalClinicModule/clients/panel/private/plans/planPaths.ts";
 import SheetNameTitle from "@coreModule/components/entityPage/sheet/sheetNameTitle.tsx";
 import StatusBadge from "@coreModule/components/entityPage/sheet/statusBadge.tsx";
+import {planPersonName} from "@dentalClinicModule/clients/panel/private/plans/planPerson.ts";
 
 type TreatmentPlanSheetViewOwnProps = {
     open: boolean;
@@ -67,7 +68,7 @@ function TreatmentPlanSheetView({
                 open={open}
                 onOpenChange={onOpenChange}
                 resolveLanguageKey={resolveLanguageKey}
-                headerTitle={<SheetNameTitle name={`${plan.patient?.firstName ?? ""} ${plan.patient?.lastName ?? ""}`.trim()} code={plan.number} typeLabel={String(resolveLanguageKey("planSubtitle"))} />}
+                headerTitle={<SheetNameTitle name={planPersonName(plan)} code={plan.number} typeLabel={String(resolveLanguageKey("planSubtitle"))} />}
                 headerDescription={<StatusBadge tableConfigKey="treatmentplans" field="status" value={plan.status} label={String(resolveLanguageKey(`statusValues.${plan.status}`))} />}
                 access={access}
                 hideActions={hideActions}

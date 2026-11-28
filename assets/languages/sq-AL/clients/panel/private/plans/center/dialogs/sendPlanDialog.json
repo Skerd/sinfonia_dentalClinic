@@ -6,15 +6,15 @@
   "cancel": "Anulo",
   "axios": {
     "start": {
-      "title": "Po ruhet…",
+      "title": "Po dërgohet…",
       "time": 3000
     },
     "success": {
-      "title": "Oferta u përditësua",
+      "title": "U dërgua te pacienti",
       "time": 3000
     },
     "error": {
-      "title": "Oferta nuk u përditësua",
+      "title": "Oferta nuk mund të dërgohej.",
       "time": 3000
     }
   }

@@ -13,6 +13,8 @@ import InquiryThread from "@dentalClinicModule/clients/panel/private/inquiries/c
 import {InquirySheetRefresh} from "@dentalClinicModule/clients/panel/private/inquiries/center/sheetView/inquirySheetRefresh.ts";
 import EnumChecklist, {type EnumChecklistOption} from "@dentalClinicModule/components/custom/forms/enumChecklist.tsx";
 import ToothPicker from "@dentalClinicModule/components/custom/forms/toothPicker.tsx";
+import TripAppointments from "@dentalClinicModule/clients/panel/private/trips/center/sheetView/tripAppointments.tsx";
+import type {PatientTrip} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/patientTrip/patientTrip.dto.ts";
 
 const isOption = (value: unknown): value is EnumChecklistOption =>
     !!value && typeof value === "object" && typeof (value as {value?: unknown}).value === "string" && typeof (value as {label?: unknown}).label === "string";
@@ -69,6 +71,10 @@ const sheetFieldRenderers: Record<string, SheetFieldRenderer> = {
     "#MedicalHistoryAnswers": fromRecord((data) => <MedicalHistoryAnswers history={data.medicalHistory as MedicalHistory | undefined} />),
     "#PlanBreakdown": fromRecord((data) => (Array.isArray(data.phases) ? <PlanBreakdown plan={data as TreatmentPlan} /> : null)),
     "#InquiryRequestDetails": fromRecord((data) => <InquiryRequestDetails inquiry={data as ClinicInquiry} />),
+    "#TripAppointments": fromRecord((data) => {
+        const trip = data as PatientTrip;
+        return <TripAppointments patientId={trip.patient?._id} arrivalAt={trip.arrivalAt} departureAt={trip.departureAt} />;
+    }),
     "#InquiryPlans": fromRecord((data) => {
         const status = inquiryStatus(data);
         return <InquiryPlans inquiryId={String(data._id)} canQuote={!!status && CAN_QUOTE.includes(status)} />;

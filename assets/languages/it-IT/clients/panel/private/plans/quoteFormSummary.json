@@ -1,0 +1,30 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/plans/quoteFormSummary.tsx",
+  "requestFrom": "Richiesta di {name}",
+  "wants": "Desidera",
+  "budget": "Budget",
+  "travel": "Viaggio",
+  "files": "{count} file",
+  "noRequest": "Un preventivo per un paziente visto in clinica.",
+  "total": "Totale",
+  "deposit": "Acconto",
+  "overBudget": "Sopra il budget del paziente",
+  "priceListLater": "Le righe dal listino si aggiungono al salvataggio",
+  "treatment": {
+    "checkup": "Controllo",
+    "hygiene": "Igiene dentale",
+    "whitening": "Sbiancamento",
+    "filling": "Otturazione",
+    "root_canal": "Devitalizzazione",
+    "extraction": "Estrazione",
+    "implant": "Impianto",
+    "all_on_x": "All-on-4 / All-on-6",
+    "crown": "Corona",
+    "bridge": "Ponte",
+    "veneer": "Faccetta",
+    "denture": "Protesi mobile",
+    "orthodontics": "Ortodonzia",
+    "bone_graft": "Innesto osseo / rialzo del seno",
+    "other": "Altro"
+  }
+}

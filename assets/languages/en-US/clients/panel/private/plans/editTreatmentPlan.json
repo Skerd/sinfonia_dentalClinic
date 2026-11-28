@@ -82,7 +82,7 @@
     "notesLabel": "Notes for the patient",
     "notesPlaceholder": "What the patient should know about this plan",
     "termsLabel": "Terms",
-    "termsPlaceholder": "Payment, cancellation, what is included",
+    "termsPlaceholder": "Empty: the clinic's standard terms",
     "disclaimerHint": "Patients are told quotes are provisional until an examination at the clinic.",
     "depositType": {
       "none": "No deposit",

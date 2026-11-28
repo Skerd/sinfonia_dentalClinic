@@ -12,6 +12,7 @@ import StatusBadge from "@coreModule/components/entityPage/sheet/statusBadge.tsx
 import PlanMenu from "@dentalClinicModule/clients/panel/private/plans/center/actions/planMenu.tsx";
 import PlanDialogs from "@dentalClinicModule/clients/panel/private/plans/center/dialogs/planDialogs.tsx";
 import {treatmentPlanEditPath} from "@dentalClinicModule/clients/panel/private/plans/planPaths.ts";
+import {planPersonName} from "@dentalClinicModule/clients/panel/private/plans/planPerson.ts";
 
 type TreatmentPlanCardProps = WithLanguageType & {
     plan: TreatmentPlan;
@@ -34,6 +35,8 @@ function TreatmentPlanCard({plan, resolveLanguageKey, fetchId, hideActions = fal
             hideActions={hideActions}
             sheetOnly={sheetOnly}
             editPath={treatmentPlanEditPath}
+            // Only a draft is edited; a sent quote is revised from its menu (DT-18).
+            hideEdit={(entity) => entity.status !== "draft"}
             Sheet={TreatmentPlanSheetView}
             sheetEntityProp="plan"
             deleteUrl="/api/dentalClinic/treatmentPlan"
@@ -54,10 +57,10 @@ function TreatmentPlanCard({plan, resolveLanguageKey, fetchId, hideActions = fal
                 <>
                     {/* Who the quote is for comes first; its number is the subtitle (UX-01). */}
                     <EntityCard.Header
-                        titlePath={row.patient ? "patient" : "number"}
-                        title={row.patient ? `${row.patient.firstName} ${row.patient.lastName}`.trim() : row.number}
+                        titlePath={row.patient ? "patient" : row.inquiry ? "inquiry" : "number"}
+                        title={planPersonName(row) || row.number}
                         subtitlePath="number"
-                        subtitle={row.patient ? row.number : undefined}
+                        subtitle={planPersonName(row) ? row.number : undefined}
                         badgesBesideTitle
                         badges={
                             <StatusBadge

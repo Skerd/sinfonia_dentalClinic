@@ -1,0 +1,30 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/plans/quoteFormSummary.tsx",
+  "requestFrom": "Request from {name}",
+  "wants": "Wants",
+  "budget": "Budget",
+  "travel": "Travel",
+  "files": "{count} file(s)",
+  "noRequest": "A quote for a patient seen at the clinic.",
+  "total": "Total",
+  "deposit": "Deposit",
+  "overBudget": "Above the patient's budget",
+  "priceListLater": "Lines priced from the list are added on save",
+  "treatment": {
+    "checkup": "Check-up",
+    "hygiene": "Cleaning & hygiene",
+    "whitening": "Whitening",
+    "filling": "Filling",
+    "root_canal": "Root canal",
+    "extraction": "Extraction",
+    "implant": "Implant",
+    "all_on_x": "All-on-4 / All-on-6",
+    "crown": "Crown",
+    "bridge": "Bridge",
+    "veneer": "Veneer",
+    "denture": "Denture",
+    "orthodontics": "Orthodontics",
+    "bone_graft": "Bone graft / sinus lift",
+    "other": "Other"
+  }
+}

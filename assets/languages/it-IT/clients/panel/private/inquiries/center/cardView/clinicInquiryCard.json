@@ -19,6 +19,10 @@
   "treatmentsWanted": "Desidera",
   "receivedAt": "Ricevuta",
   "budget": "Budget",
+  "answerBy": "Rispondere entro",
+  "overdue": "Risposta in ritardo dal",
+  "answerByHint": "L'obiettivo di risposta della clinica, dall'arrivo della richiesta",
+  "travel": "Viaggio",
   "treatment": {
     "checkup": "Controllo",
     "hygiene": "Igiene dentale",

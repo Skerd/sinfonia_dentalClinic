@@ -18,6 +18,8 @@ export default createGenericCreatePage<CreateAppointmentFormType>({
             practitioner: params.get("practitioner") ?? "",
             date: params.get("date") ?? "",
             time: params.get("time") ?? "09:00",
+            // Opened for a known patient (a trip, a folder): their folder is picked, its contact used.
+            patientRecord: params.get("patientRecord") ?? "",
             patient: {firstName: "", lastName: "", email: "", phone: ""},
             // One key per form: a double submit or a retried request returns the same appointment
             idempotencyKey: crypto.randomUUID(),

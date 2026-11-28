@@ -1,5 +1,5 @@
 import {compose} from "redux";
-import {useMemo} from "react";
+import {useMemo, useState} from "react";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import withDebug from "@coreModule/helpers/hocs/withDebug.tsx";
 import EntityListPage, {EntityListCreateButton, EntityListHeader, type QuickFilterDef} from "@coreModule/components/entityPage/pages/entityListPage.tsx";
@@ -12,9 +12,12 @@ import ClinicInquiryCard from "./center/cardView/clinicInquiryCard.tsx";
 import ClinicInquirySheetView from "./center/sheetView/clinicInquirySheetView.tsx";
 import InquiryMenu from "./center/actions/inquiryMenu.tsx";
 import InquiryDialogs from "./center/dialogs/inquiryDialogs.tsx";
+import InboxTabs, {type InboxTab} from "./inboxTabs.tsx";
 
 /** Estimate requests from the portal, the clinic's site and leads the clinic enters itself. */
 function AllClinicInquiries({resolveLanguageKey}: WithLanguageType) {
+    const [tab, setTab] = useState<InboxTab>("all");
+    const tabParams = useMemo(() => (tab === "all" ? undefined : {tab}), [tab]);
     const quickFilters = useMemo<QuickFilterDef[]>(() => [
         {
             field: "status",
@@ -69,6 +72,8 @@ function AllClinicInquiries({resolveLanguageKey}: WithLanguageType) {
             buildEditPath={() => ""}
             resolveLanguageKey={resolveLanguageKey}
             quickFilters={quickFilters}
+            aboveToolbar={<InboxTabs value={tab} onChange={setTab} />}
+            extraParams={tabParams}
             sheetLanguagePath="src/modules/dentalClinic/clients/panel/private/inquiries/center/sheetView/clinicInquirySheetView.tsx"
             cardViewClassName="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             rowActionMenu={{allowMenuForCustomChildren: true, hideEdit: true}}

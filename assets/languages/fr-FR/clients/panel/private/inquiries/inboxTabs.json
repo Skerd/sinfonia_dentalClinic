@@ -1,0 +1,11 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/inquiries/inboxTabs.tsx",
+  "tabs": {
+    "all": "Toutes",
+    "needsAnswer": "À répondre",
+    "waiting": "En attente du patient",
+    "quoted": "Devis envoyé",
+    "won": "Devenus patients",
+    "closed": "Fermées"
+  }
+}

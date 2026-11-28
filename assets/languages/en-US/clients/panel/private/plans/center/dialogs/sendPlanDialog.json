@@ -6,15 +6,15 @@
   "cancel": "Cancel",
   "axios": {
     "start": {
-      "title": "Saving…",
+      "title": "Sending…",
       "time": 3000
     },
     "success": {
-      "title": "Quote updated",
+      "title": "Sent to the patient",
       "time": 3000
     },
     "error": {
-      "title": "The quote could not be updated",
+      "title": "The quote could not be sent.",
       "time": 3000
     }
   }

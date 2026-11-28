@@ -1,0 +1,30 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/plans/quoteFormSummary.tsx",
+  "requestFrom": "Anfrage von {name}",
+  "wants": "Wünscht",
+  "budget": "Budget",
+  "travel": "Reise",
+  "files": "{count} Datei(en)",
+  "noRequest": "Ein Angebot für einen Patienten der Praxis.",
+  "total": "Total",
+  "deposit": "Anzahlung",
+  "overBudget": "Über dem Budget des Patienten",
+  "priceListLater": "Positionen aus der Preisliste kommen beim Speichern dazu",
+  "treatment": {
+    "checkup": "Kontrolle",
+    "hygiene": "Dentalhygiene",
+    "whitening": "Bleaching",
+    "filling": "Füllung",
+    "root_canal": "Wurzelbehandlung",
+    "extraction": "Extraktion",
+    "implant": "Implantat",
+    "all_on_x": "All-on-4 / All-on-6",
+    "crown": "Krone",
+    "bridge": "Brücke",
+    "veneer": "Veneer",
+    "denture": "Prothese",
+    "orthodontics": "Kieferorthopädie",
+    "bone_graft": "Knochenaufbau / Sinuslift",
+    "other": "Andere"
+  }
+}

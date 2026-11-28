@@ -6,15 +6,15 @@
   "cancel": "Abbrechen",
   "axios": {
     "start": {
-      "title": "Wird gespeichert…",
+      "title": "Wird gesendet…",
       "time": 3000
     },
     "success": {
-      "title": "Angebot aktualisiert",
+      "title": "An den Patienten gesendet",
       "time": 3000
     },
     "error": {
-      "title": "Das Angebot konnte nicht aktualisiert werden",
+      "title": "Das Angebot konnte nicht gesendet werden.",
       "time": 3000
     }
   }

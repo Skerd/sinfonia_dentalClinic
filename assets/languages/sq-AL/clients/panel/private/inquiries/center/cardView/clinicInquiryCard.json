@@ -19,6 +19,10 @@
   "treatmentsWanted": "Kërkon",
   "receivedAt": "Marrë",
   "budget": "Buxheti",
+  "answerBy": "Përgjigju deri më",
+  "overdue": "Përgjigja vonon që nga",
+  "answerByHint": "Afati i përgjigjes së klinikës, nga mbërritja e kërkesës",
+  "travel": "Udhëtimi",
   "treatment": {
     "checkup": "Kontroll",
     "hygiene": "Higjienë dentare",

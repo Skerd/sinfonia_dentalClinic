@@ -1,7 +1,8 @@
 import {compose} from "redux";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import withDebug from "@coreModule/helpers/hocs/withDebug.tsx";
-import {IconCalendarEvent, IconCash, IconDental, IconMessage, IconWorld} from "@tabler/icons-react";
+import {IconAlarm, IconCalendarEvent, IconCash, IconDental, IconMessage, IconPlaneDeparture, IconWorld} from "@tabler/icons-react";
+import {formatDate, DATE_FORMATS} from "@coreModule/helpers/general/dateTime.ts";
 import EntityCard from "@coreModule/components/entityPage/list/card/entityCard.tsx";
 import EntityCardRow from "@coreModule/components/entityPage/list/card/entityCardRow.tsx";
 import type {DeletedData} from "armonia/src/modules/core/types/shared.types.ts";
@@ -55,6 +56,8 @@ function ClinicInquiryCard({inquiry, resolveLanguageKey, fetchId, hideActions = 
             {({entity: row, setAction}) => {
                 const name = [row.contact?.firstName, row.contact?.lastName].filter(Boolean).join(" ");
                 const wanted = (row.treatmentsWanted ?? []).map((category) => String(resolveLanguageKey(`treatment.${category}`))).join(", ");
+                const travel = [row.travelFrom, row.travelTo].filter((date): date is string => !!date).map((date) => formatDate(date, {format: DATE_FORMATS.mediumDate, timeZone: "UTC"})).join(" – ");
+                const overdue = !!row.answerBy && new Date(row.answerBy) < new Date();
                 return (
                 <>
                     {/* The patient's name leads; the request number is the subtitle (UX-01). */}
@@ -79,8 +82,21 @@ function ClinicInquiryCard({inquiry, resolveLanguageKey, fetchId, hideActions = 
                         {wanted ? (
                             <EntityCardRow icon={IconDental} label={resolveLanguageKey("treatmentsWanted")} tooltip={resolveLanguageKey("treatmentsWanted")} path="treatmentsWanted" value={wanted} />
                         ) : null}
+                        {row.answerBy ? (
+                            // When the clinic should answer by, from its response target; red once it has passed (LV-07).
+                            <EntityCardRow
+                                icon={IconAlarm}
+                                label={resolveLanguageKey(overdue ? "overdue" : "answerBy")}
+                                tooltip={resolveLanguageKey("answerByHint")}
+                                path="createdAt"
+                                value={<span className={overdue ? "font-medium text-destructive" : undefined}>{formatDate(row.answerBy, {format: DATE_FORMATS.mediumDateTime})}</span>}
+                            />
+                        ) : null}
                         {row.contact?.country?.name ? (
                             <EntityCardRow icon={IconWorld} label={resolveLanguageKey("country")} tooltip={resolveLanguageKey("country")} path="contact" value={row.contact.country.name} />
+                        ) : null}
+                        {travel ? (
+                            <EntityCardRow icon={IconPlaneDeparture} label={resolveLanguageKey("travel")} tooltip={resolveLanguageKey("travel")} path="travelFrom" value={travel} />
                         ) : null}
                         <EntityCardRow icon={IconCalendarEvent} label={resolveLanguageKey("receivedAt")} tooltip={resolveLanguageKey("receivedAt")} path="createdAt" type="date" value={row.createdAt} />
                         {row.budget != null && row.budgetCurrency ? (

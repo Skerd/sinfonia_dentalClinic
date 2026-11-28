@@ -19,6 +19,10 @@
   "treatmentsWanted": "Souhaite",
   "receivedAt": "Reçue",
   "budget": "Budget",
+  "answerBy": "Répondre avant",
+  "overdue": "Réponse en retard depuis",
+  "answerByHint": "Le délai de réponse de la clinique, compté depuis l'arrivée de la demande",
+  "travel": "Voyage",
   "treatment": {
     "checkup": "Contrôle",
     "hygiene": "Détartrage et hygiène",

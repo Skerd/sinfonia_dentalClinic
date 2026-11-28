@@ -2,6 +2,7 @@ import {IconPlus} from "@tabler/icons-react";
 import {createGenericCreatePage} from "@coreModule/components/entityPage/pages/createGenericCreatePage.tsx";
 import {createTreatmentPlanFormSchema} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/treatmentPlan/treatmentPlan.form.validators.ts";
 import type {CreateTreatmentPlanFormType} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/treatmentPlan/treatmentPlan.schema-def.ts";
+import QuoteFormSummary from "@dentalClinicModule/clients/panel/private/plans/quoteFormSummary.tsx";
 
 /** A new quote; opened from a request (`?inquiry=`) or a patient folder (`?patient=`), it answers that one. */
 export default createGenericCreatePage<CreateTreatmentPlanFormType>({
@@ -22,4 +23,9 @@ export default createGenericCreatePage<CreateTreatmentPlanFormType>({
         };
     },
     submitIcon: <IconPlus />,
+    // The request and the running total above the fields: the clinic writes the quote with both in view (LV-08).
+    buildFormExtras: () => ({renderChildrenFirst: true}),
+    renderChildren: (form) => <QuoteFormSummary form={form} />,
+    // The saved draft opens with "Send to the patient" one click away, instead of the inbox (LV-09).
+    successPath: (createdId) => (createdId ? `/dentalClinic/plans?open=${createdId}` : -1),
 });

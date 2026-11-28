@@ -8,7 +8,7 @@
   },
   "formButtons": {
     "cancel": "Annuler",
-    "submit": "Créer"
+    "submit": "Enregistrer le brouillon"
   },
   "axios": {
     "start": {
@@ -82,7 +82,7 @@
     "notesLabel": "Remarques pour le patient",
     "notesPlaceholder": "Ce que le patient doit savoir",
     "termsLabel": "Conditions",
-    "termsPlaceholder": "Paiement, annulation, ce qui est inclus",
+    "termsPlaceholder": "Vide : les conditions habituelles de la clinique",
     "disclaimerHint": "Les patients sont informés que les devis sont provisoires jusqu'à l'examen.",
     "depositType": {
       "none": "Pas d'acompte",

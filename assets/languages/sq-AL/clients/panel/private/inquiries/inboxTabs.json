@@ -1,0 +1,11 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/inquiries/inboxTabs.tsx",
+  "tabs": {
+    "all": "Të gjitha",
+    "needsAnswer": "Presin përgjigje",
+    "waiting": "Në pritje të pacientit",
+    "quoted": "Me ofertë",
+    "won": "U bënë pacientë",
+    "closed": "Të mbyllura"
+  }
+}

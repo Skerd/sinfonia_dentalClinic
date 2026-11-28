@@ -1,0 +1,30 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/plans/quoteFormSummary.tsx",
+  "requestFrom": "Demande de {name}",
+  "wants": "Souhaite",
+  "budget": "Budget",
+  "travel": "Voyage",
+  "files": "{count} fichier(s)",
+  "noRequest": "Un devis pour un patient vu à la clinique.",
+  "total": "Total",
+  "deposit": "Acompte",
+  "overBudget": "Au-dessus du budget du patient",
+  "priceListLater": "Les lignes de la liste de prix s'ajoutent à l'enregistrement",
+  "treatment": {
+    "checkup": "Contrôle",
+    "hygiene": "Détartrage et hygiène",
+    "whitening": "Blanchiment",
+    "filling": "Obturation",
+    "root_canal": "Traitement de canal",
+    "extraction": "Extraction",
+    "implant": "Implant",
+    "all_on_x": "All-on-4 / All-on-6",
+    "crown": "Couronne",
+    "bridge": "Bridge",
+    "veneer": "Facette",
+    "denture": "Prothèse amovible",
+    "orthodontics": "Orthodontie",
+    "bone_graft": "Greffe osseuse / sinus lift",
+    "other": "Autre"
+  }
+}

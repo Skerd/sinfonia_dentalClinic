@@ -1,8 +1,9 @@
 import {compose} from "redux";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import withDebug from "@coreModule/helpers/hocs/withDebug.tsx";
 import {useAccess} from "@coreModule/helpers/hooks/useAccess.ts";
+import useHttpRequest, {type HttpRequest} from "@coreModule/helpers/hooks/useHttpRequest.ts";
 import SheetViewRenderer from "@coreModule/components/viewEngine/SheetViewRenderer.tsx";
 import {useViewConfig} from "@coreModule/helpers/hooks/useViewConfig.ts";
 import type {ClinicInquiry} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/clinicInquiry/clinicInquiry.dto.ts";
@@ -12,6 +13,8 @@ import InquiryDialogs from "@dentalClinicModule/clients/panel/private/inquiries/
 import {InquirySheetRefresh} from "@dentalClinicModule/clients/panel/private/inquiries/center/sheetView/inquirySheetRefresh.ts";
 import SheetNameTitle from "@coreModule/components/entityPage/sheet/sheetNameTitle.tsx";
 import StatusBadge from "@coreModule/components/entityPage/sheet/statusBadge.tsx";
+
+const START_REVIEW_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/clinicInquiry/startReview"};
 
 type ClinicInquirySheetViewOwnProps = {
     open: boolean;
@@ -49,6 +52,23 @@ function ClinicInquirySheetView({
         if (!inquiryProp) return;
         setSheetData(inquiryProp);
     }, [inquiryProp]);
+
+    // Opening a new request starts its review: no separate click before work starts (DT-19).
+    const [startCount, setStartCount] = useState(0);
+    const startedFor = useRef<string | null>(null);
+    useHttpRequest<ClinicInquiry>(START_REVIEW_REQUEST, {_id: String(sheetData._id ?? "")}, startCount, true, {
+        success: (updated) => {
+            setSheetData(updated);
+            onSheetRowPatched?.(updated);
+        },
+    });
+    const loadedStatus = sheetData.status;
+    useEffect(() => {
+        const id = sheetData._id ? String(sheetData._id) : null;
+        if (!open || !id || loadedStatus !== "new" || !access.write?.status || startedFor.current === id) return;
+        startedFor.current = id;
+        setStartCount((count) => count + 1);
+    }, [open, sheetData._id, loadedStatus, access.write?.status]);
 
     const entityId = inquiryProp?._id ?? fetchId;
     if (!viewConfig || !entityId) return null;

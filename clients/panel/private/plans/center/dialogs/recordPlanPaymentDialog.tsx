@@ -6,6 +6,7 @@ import withDebug from "@coreModule/helpers/hocs/withDebug.tsx";
 import ConfirmDialog from "@coreModule/components/custom/confirmDialog.tsx";
 import {Input} from "@coreModule/components/ui/input.tsx";
 import {Label} from "@coreModule/components/ui/label.tsx";
+import {DEFAULT_DECIMAL_PLACES, subtractMoney} from "armonia/src/modules/core/helpers/money.ts";
 import type {TreatmentPlan} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/treatmentPlan/treatmentPlan.dto.ts";
 import type {RecordPlanPaymentFormType} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/treatmentPlan/treatmentPlan.schema-def.ts";
 
@@ -15,10 +16,15 @@ type Props = WithLanguageType & WithAxiosType<TreatmentPlan, RecordPlanPaymentFo
     onUpdated: (updated: TreatmentPlan) => void;
 };
 
-/** Money the clinic took itself (cash, card terminal, transfer). Defaults to what is still due. */
+/**
+ * Money the clinic took itself (cash, card terminal, transfer). Defaults to what is left of the deposit while one is
+ * due, else to everything still due, so the full treatment is never recorded as paid by accident (DT-25).
+ */
 function RecordPlanPaymentDialog({plan, onClose, onUpdated, resolveLanguageKey, onFilterChange, innerRef, loading}: Props) {
     const due = plan.amountDue ?? 0;
-    const [amount, setAmount] = useState(String(due));
+    const decimals = plan.currency?.decimalPlaces ?? DEFAULT_DECIMAL_PLACES;
+    const depositLeft = Math.max(0, subtractMoney(plan.totals.deposit, plan.amountPaid, decimals));
+    const [amount, setAmount] = useState(String(depositLeft > 0 ? Math.min(depositLeft, due) : due));
     const [note, setNote] = useState("");
     useImperativeHandle(innerRef, () => ({success: (data) => { onUpdated(data); onClose(); }}));
     const value = Number(amount);

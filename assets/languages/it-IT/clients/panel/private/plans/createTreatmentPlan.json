@@ -8,7 +8,7 @@
   },
   "formButtons": {
     "cancel": "Annulla",
-    "submit": "Crea"
+    "submit": "Salva bozza"
   },
   "axios": {
     "start": {
@@ -82,7 +82,7 @@
     "notesLabel": "Note per il paziente",
     "notesPlaceholder": "Cosa deve sapere il paziente",
     "termsLabel": "Condizioni",
-    "termsPlaceholder": "Pagamento, cancellazione, cosa è incluso",
+    "termsPlaceholder": "Vuoto: le condizioni standard della clinica",
     "disclaimerHint": "Ai pazienti viene detto che i preventivi sono indicativi fino alla visita.",
     "depositType": {
       "none": "Nessun acconto",

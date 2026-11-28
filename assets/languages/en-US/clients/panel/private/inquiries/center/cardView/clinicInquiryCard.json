@@ -19,6 +19,10 @@
   "treatmentsWanted": "Wants",
   "receivedAt": "Received",
   "budget": "Budget",
+  "answerBy": "Answer by",
+  "overdue": "Answer overdue since",
+  "answerByHint": "The clinic's response target, counted from when the request came in",
+  "travel": "Travel",
   "treatment": {
     "checkup": "Check-up",
     "hygiene": "Cleaning & hygiene",

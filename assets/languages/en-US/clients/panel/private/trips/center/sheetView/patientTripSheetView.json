@@ -18,6 +18,7 @@
   "tripSubtitle": "Patient trip",
   "overview": "Overview",
   "stayGroup": "Stay",
+  "visitsGroup": "Visits during the stay",
   "lifecycle": "Lifecycle",
   "createdAt": "Created at",
   "updatedAt": "Updated at",

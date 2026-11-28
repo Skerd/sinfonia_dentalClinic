@@ -9,7 +9,7 @@ import {treatmentPlanCreatePath} from "@dentalClinicModule/clients/panel/private
 import type {ClinicInquiry} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/clinicInquiry/clinicInquiry.dto.ts";
 
 /** What can be done with an estimate request in its current state, for the row and sheet menus. */
-export type InquiryAction = "startReview" | "requestInfo" | "convert" | "assign" | "decline" | "markLost";
+export type InquiryAction = "requestInfo" | "convert" | "assign" | "decline" | "markLost";
 
 const OPEN_STATUSES: ClinicInquiry["status"][] = ["new", "in_review", "info_requested", "quoted"];
 
@@ -34,7 +34,6 @@ function InquiryMenu({inquiry, onAction, resolveLanguageKey}: Props) {
 
     return (
         <>
-            {write?.status && inquiry.status === "new" && item("startReview", IconEye)}
             {/* The quote form opens on this request, the way the sheet's Quotes section does. */}
             {plans.create && open ? (
                 <DropdownMenuItem onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigate(treatmentPlanCreatePath({inquiry: inquiry._id})); }}>
@@ -43,7 +42,8 @@ function InquiryMenu({inquiry, onAction, resolveLanguageKey}: Props) {
                 </DropdownMenuItem>
             ) : null}
             {write?.status && open && item("requestInfo", IconFileSearch)}
-            {write?.status && open && item("convert", IconFolderPlus)}
+            {/* The folder is the clinic's own record: a portal patient shares their contact first (DT-18). */}
+            {write?.status && open && inquiry.contactShared && item("convert", IconFolderPlus)}
             {write?.assignedTo && (open || inquiry.status === "converted") && item("assign", IconUserCheck)}
             {write?.status && open && item("decline", IconThumbDown, true)}
             {write?.status && open && item("markLost", IconUserOff, true)}
