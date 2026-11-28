@@ -52,5 +52,16 @@
   "confirmShareButton": "Daten teilen",
   "confirmWithdrawTitle": "Bei {clinic} zurückziehen?",
   "confirmWithdrawText": "{clinic} sieht Ihre Anfrage, Ihre Dateien und Ihre Gesundheitsangaben nicht mehr, und Sie können das Angebot dieser Praxis nicht mehr annehmen. Das lässt sich nicht rückgängig machen.",
-  "confirmWithdrawButton": "Zurückziehen"
+  "confirmWithdrawButton": "Zurückziehen",
+  "next": {
+    "new": "Die Praxis hat Ihre Anfrage. Sie antwortet hier, per Nachricht oder mit einem Angebot.",
+    "in_review": "Die Praxis prüft Ihre Anfrage. Ihre Antwort erscheint hier.",
+    "info_requested": "Die Praxis braucht das unten Aufgeführte, bevor sie ein Angebot machen kann.",
+    "quoted": "Vergleichen Sie das Angebot oben mit den anderen Antworten und nehmen Sie das gewählte an.",
+    "declined": "Diese Praxis kann diese Anfrage nicht behandeln. Ihre anderen Praxen sind nicht betroffen.",
+    "lost": "Diese Praxis ist für diese Anfrage geschlossen.",
+    "withdrawn": "Sie haben diese Anfrage bei dieser Praxis zurückgezogen.",
+    "converted": "Sie sind Patient dieser Praxis. Schreiben Sie ihr hier, um Ihren Besuch zu planen."
+  },
+  "filesFailed": "Die Dateien konnten nicht gesendet werden. Bitte versuchen Sie es erneut."
 }

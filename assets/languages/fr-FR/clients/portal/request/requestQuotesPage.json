@@ -55,5 +55,12 @@
   "continue": "Continuer vers la demande",
   "privacyNote": "Les cliniques ne voient que votre prénom et votre pays jusqu'à ce que vous en choisissiez une ou partagiez vos coordonnées.",
   "formSubtitle": "Une seule demande part vers chaque clinique choisie ; vous suivez chaque réponse dans votre compte.",
-  "resultsOne": "1 clinique"
+  "resultsOne": "1 clinique",
+  "fromPrice": "{treatment} à partir de {price}",
+  "perTooth": "par dent",
+  "reviews": "({count} avis)",
+  "reviewsOne": "(1 avis)",
+  "loadFailedTitle": "Les cabinets n'ont pas pu être chargés",
+  "loadFailedHint": "Vérifiez votre connexion et réessayez.",
+  "retry": "Réessayer"
 }

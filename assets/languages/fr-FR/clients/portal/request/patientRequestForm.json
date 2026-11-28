@@ -45,5 +45,13 @@
     "orthodontics": "Orthodontie",
     "bone_graft": "Greffe osseuse / sinus lift",
     "other": "Autre"
-  }
+  },
+  "country": "Pays de résidence",
+  "countryPlaceholder": "Choisir un pays",
+  "budget": "Budget (facultatif)",
+  "budgetPlaceholder": "ex. 3000",
+  "budgetCurrency": "Devise",
+  "budgetHint": "À peu près ce que vous comptez dépenser. Cela aide les cabinets à proposer les bonnes options.",
+  "fileTooBig": "Les fichiers de plus de {mb} Mo ne peuvent pas être envoyés et ont été écartés.",
+  "tooManyFiles": "Vous pouvez envoyer jusqu'à {max} fichiers ; les autres ont été écartés."
 }

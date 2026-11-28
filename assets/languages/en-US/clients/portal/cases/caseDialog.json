@@ -52,5 +52,16 @@
   "confirmShareButton": "Share my details",
   "confirmWithdrawTitle": "Withdraw from {clinic}?",
   "confirmWithdrawText": "{clinic} will no longer see your request, your files or your medical history, and you can no longer accept its quote. You cannot undo this.",
-  "confirmWithdrawButton": "Withdraw"
+  "confirmWithdrawButton": "Withdraw",
+  "next": {
+    "new": "The clinic has your request. It answers here, by message or with a quote.",
+    "in_review": "The clinic is looking at your request. Its answer comes here.",
+    "info_requested": "The clinic needs what is listed below before it can quote.",
+    "quoted": "Compare the quote with the other answers above and accept the one you choose.",
+    "declined": "This clinic cannot treat this request. Your other clinics are not affected.",
+    "lost": "This clinic is closed for this request.",
+    "withdrawn": "You withdrew this request from this clinic.",
+    "converted": "You are this clinic's patient. Message them here to plan your visit."
+  },
+  "filesFailed": "The files could not be sent. Please try again."
 }

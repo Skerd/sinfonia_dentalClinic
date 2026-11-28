@@ -55,5 +55,12 @@
   "continue": "Continua con la richiesta",
   "privacyNote": "Le cliniche vedono solo nome e paese finché non ne scegli una o condividi i tuoi contatti.",
   "formSubtitle": "Una sola richiesta va a ogni clinica scelta; segui ogni risposta nel tuo account.",
-  "resultsOne": "1 clinica"
+  "resultsOne": "1 clinica",
+  "fromPrice": "{treatment} da {price}",
+  "perTooth": "per dente",
+  "reviews": "({count} recensioni)",
+  "reviewsOne": "(1 recensione)",
+  "loadFailedTitle": "Impossibile caricare gli studi",
+  "loadFailedHint": "Controlla la connessione e riprova.",
+  "retry": "Riprova"
 }

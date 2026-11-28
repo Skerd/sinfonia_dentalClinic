@@ -14,5 +14,9 @@
     "afternoon": "Pasdite",
     "evening": "Mbrëmje"
   },
-  "fullyBooked": "E zënë"
+  "fullyBooked": "E zënë",
+  "notYetOpen": "Ende jo e rezervueshme",
+  "noneUntilWindowEnds": "Nuk ka orare të lira para se të mbyllet rezervimi online. Telefononi klinikën për një datë më vonë.",
+  "firstAvailable": "Gjej ditën e parë të lirë",
+  "seeking": "Po kërkoj ditën e parë të lirë…"
 }

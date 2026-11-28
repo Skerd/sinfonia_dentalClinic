@@ -5,6 +5,8 @@
   "pointContact": "Questa clinica vedrà nome completo, email e telefono per organizzare la visita.",
   "pointOthers": "Le altre cliniche vengono informate; i loro preventivi si chiudono.",
   "pointProvisional": "Piano e prezzo definitivi sono confermati dal dentista dopo una visita.",
+  "pointDeposit": "Dopo l'accettazione, paga l'acconto di {deposit} per confermare. Qui compaiono le coordinate bancarie dello studio.",
+  "termsTitle": "Condizioni dello studio",
   "signedName": "Il tuo nome completo, come firma",
   "agree": "Accetto questo preventivo e le sue condizioni.",
   "failed": "Impossibile accettare il preventivo. Potrebbe essere scaduto; riprova.",

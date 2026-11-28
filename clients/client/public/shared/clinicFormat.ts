@@ -1,15 +1,16 @@
 import type {ResolveLanguageKey} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import type {ClinicServicePriceType} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/clinicService/clinicService.schema-def.ts";
 
-/** "CHF 120", "from CHF 80", "Price on request" or "Free", as the clinic chose to show it. */
+/** "CHF 120", "from CHF 80", "CHF 650 per tooth", "Price on request" or "Free", as the clinic chose to show it. */
 export function priceLabel(
-    service: {priceType: ClinicServicePriceType; price?: number},
+    service: {priceType: ClinicServicePriceType; price?: number; perTooth?: boolean},
     formatMoney: (amount: number | undefined) => string,
     resolveLanguageKey: ResolveLanguageKey,
 ): string {
+    const unit = service.perTooth ? ` ${resolveLanguageKey("perTooth")}` : "";
     switch (service.priceType) {
-        case "fixed": return formatMoney(service.price);
-        case "from": return `${resolveLanguageKey("priceFrom")} ${formatMoney(service.price)}`;
+        case "fixed": return `${formatMoney(service.price)}${unit}`;
+        case "from": return `${resolveLanguageKey("priceFrom")} ${formatMoney(service.price)}${unit}`;
         case "free": return String(resolveLanguageKey("priceFree"));
         default: return String(resolveLanguageKey("priceOnRequest"));
     }

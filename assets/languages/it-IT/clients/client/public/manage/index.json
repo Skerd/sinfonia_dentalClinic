@@ -16,6 +16,7 @@
   "changeUntil": "Puoi spostarlo online fino al {until}.",
   "cancelUntil": "Puoi annullare online fino al {until}.",
   "callToChange": "Per modificare questo appuntamento ora, chiama lo studio.",
+  "callToMove": "Per spostare questo appuntamento, chiama lo studio.",
   "moveAppointment": "Sposta appuntamento",
   "cancelAppointment": "Annulla appuntamento",
   "cancelTitle": "Annullare questo appuntamento?",

@@ -34,6 +34,7 @@
   "bookingFailed": "Non è stato possibile prenotare l'appuntamento. Riprova.",
   "cancelPolicy": "Annullamento o spostamento gratuito online fino a {hours} ore prima.",
   "priceFrom": "da",
+  "perTooth": "per dente",
   "priceFree": "Gratuito",
   "priceOnRequest": "Prezzo su richiesta",
   "minutes": "min",
@@ -42,5 +43,8 @@
     "hygienist": "Igienista dentale",
     "orthodontist": "Ortodontista",
     "other": "Membro del team"
-  }
+  },
+  "signInRequired": "Questo studio accetta prenotazioni da pazienti che hanno effettuato l'accesso. Accedi prima: i tuoi dati verranno compilati per te.",
+  "signIn": "Accedi",
+  "signInToBook": "Accedi per prenotare"
 }

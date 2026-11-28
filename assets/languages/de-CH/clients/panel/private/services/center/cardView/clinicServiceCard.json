@@ -4,6 +4,7 @@
   "failedDescription": "Zum erneuten Versuch tippen.",
   "price": "Preis",
   "priceFrom": "ab",
+  "perTooth": "pro Zahn",
   "priceFree": "Kostenlos",
   "priceOnRequest": "Preis auf Anfrage",
   "durationValue": "{minutes} Min.",

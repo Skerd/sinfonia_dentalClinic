@@ -17,6 +17,7 @@
   "whoTitle": "Chi lo esegue",
   "whoLocations": "A {places}",
   "priceFrom": "da",
+  "perTooth": "per dente",
   "priceFree": "Gratuito",
   "priceOnRequest": "Prezzo su richiesta",
   "role": {

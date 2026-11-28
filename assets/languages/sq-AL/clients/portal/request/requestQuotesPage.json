@@ -55,5 +55,12 @@
   "continue": "Vazhdoni te kërkesa",
   "privacyNote": "Klinikat shohin vetëm emrin dhe vendin tuaj derisa të zgjidhni njërën ose të ndani kontaktet.",
   "formSubtitle": "Një kërkesë shkon te çdo klinikë e zgjedhur; çdo përgjigje e ndiqni në llogarinë tuaj.",
-  "resultsOne": "1 klinikë"
+  "resultsOne": "1 klinikë",
+  "fromPrice": "{treatment} nga {price}",
+  "perTooth": "për dhëmb",
+  "reviews": "({count} vlerësime)",
+  "reviewsOne": "(1 vlerësim)",
+  "loadFailedTitle": "Klinikat nuk u ngarkuan",
+  "loadFailedHint": "Kontrolloni lidhjen dhe provoni përsëri.",
+  "retry": "Provo përsëri"
 }

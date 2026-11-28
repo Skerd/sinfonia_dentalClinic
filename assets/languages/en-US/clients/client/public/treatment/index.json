@@ -17,6 +17,7 @@
   "whoTitle": "Who does this",
   "whoLocations": "At {places}",
   "priceFrom": "from",
+  "perTooth": "per tooth",
   "priceFree": "Free",
   "priceOnRequest": "Price on request",
   "role": {

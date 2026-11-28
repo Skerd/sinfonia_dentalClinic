@@ -14,5 +14,9 @@
     "afternoon": "Afternoon",
     "evening": "Evening"
   },
-  "fullyBooked": "Fully booked"
+  "fullyBooked": "Fully booked",
+  "notYetOpen": "Not bookable yet",
+  "noneUntilWindowEnds": "No free times before online booking closes. Call the clinic for a later date.",
+  "firstAvailable": "Find the first free day",
+  "seeking": "Looking for the first free day…"
 }

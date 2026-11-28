@@ -4,6 +4,7 @@
   "failedDescription": "Tap to retry.",
   "price": "Price",
   "priceFrom": "from",
+  "perTooth": "per tooth",
   "priceFree": "Free",
   "priceOnRequest": "Price on request",
   "durationValue": "{minutes} min",

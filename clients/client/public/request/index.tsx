@@ -17,7 +17,7 @@ function RequestPage({resolveLanguageKey}: WithLanguageType) {
                 <h1 className="font-display text-3xl font-bold tracking-tight">{resolveLanguageKey("title")}</h1>
                 <p className="text-muted-foreground">{resolveLanguageKey("subtitle")}</p>
             </div>
-            <PatientRequestForm clinics={[{_id: config.company._id, name: config.company.name}]} />
+            <PatientRequestForm clinics={[{_id: config.company._id, name: config.company.name, currency: config.currency}]} />
         </div>
     );
 }

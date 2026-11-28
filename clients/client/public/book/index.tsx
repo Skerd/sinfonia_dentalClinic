@@ -1,6 +1,7 @@
-import {useRef, useState, type FormEvent, type ReactNode} from "react";
+import {useEffect, useRef, useState, type FormEvent, type ReactNode} from "react";
 import {compose} from "redux";
-import {Link, useNavigate, useSearchParams} from "react-router-dom";
+import {Link, useLocation, useNavigate, useSearchParams} from "react-router-dom";
+import {usePortalSession} from "@coreModule/clients/portal/shared/portalSession.tsx";
 import {useSectionBase} from "@coreModule/clients/portal/shared/sectionBase.tsx";
 import {usePortalTitle} from "@coreModule/clients/portal/shared/portalTitle.ts";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
@@ -38,7 +39,19 @@ function BookPage({resolveLanguageKey, languageCode}: WithLanguageType) {
     const {config, formatMoney} = useClinicConfig();
     const [params, setParams] = useSearchParams();
     const navigate = useNavigate();
+    const routeLocation = useLocation();
+    const {isAuthenticated, isHydrating, user} = usePortalSession();
     const [patient, setPatient] = useState<Patient>({firstName: "", lastName: "", email: "", phone: ""});
+    // A signed-in patient's details are filled in from their account; what they already typed is kept (DS-20).
+    useEffect(() => {
+        if (!isAuthenticated) return;
+        setPatient((current) => ({
+            firstName: current.firstName || user.name || "",
+            lastName: current.lastName || user.surname || "",
+            email: current.email || user.email || "",
+            phone: current.phone || user.phoneNumber || "",
+        }));
+    }, [isAuthenticated, user.name, user.surname, user.email, user.phoneNumber]);
     const [note, setNote] = useState("");
     const [acceptPrivacy, setAcceptPrivacy] = useState(false);
     const [formError, setFormError] = useState<string | null>(null);
@@ -86,6 +99,10 @@ function BookPage({resolveLanguageKey, languageCode}: WithLanguageType) {
     const anyone = practitionerParam === ANYONE;
     const date = params.get("date");
     const time = params.get("time");
+    const hasPrivacyNotice = !!config.privacyNoticeText?.trim();
+    // A clinic that books signed-in patients only says so before the first step, not after the details (DS-20).
+    const mustSignIn = !config.guestBookingAllowed && !isAuthenticated && !isHydrating;
+    const signInHref = `/login?next=${encodeURIComponent(`${routeLocation.pathname}${routeLocation.search}`)}`;
 
     const updatePatient = (key: PatientKey, value: string) => {
         setPatient((current) => ({...current, [key]: value}));
@@ -101,7 +118,7 @@ function BookPage({resolveLanguageKey, languageCode}: WithLanguageType) {
             showIssues(parsed.error.issues);
             return;
         }
-        if (!acceptPrivacy) {
+        if (hasPrivacyNotice && !acceptPrivacy) {
             setFormError(String(resolveLanguageKey("acceptPrivacyRequired")));
             return;
         }
@@ -113,7 +130,7 @@ function BookPage({resolveLanguageKey, languageCode}: WithLanguageType) {
             time,
             patient,
             ...(config.patientNoteEnabled && note.trim() ? {note: note.trim()} : {}),
-            acceptPrivacy,
+            acceptPrivacy: hasPrivacyNotice && acceptPrivacy,
             idempotencyKey: idempotencyKey.current,
         };
         setBooking((current) => ({body, count: current.count + 1}));
@@ -138,7 +155,7 @@ function BookPage({resolveLanguageKey, languageCode}: WithLanguageType) {
                 <div className="grid gap-3 sm:grid-cols-2">
                     {services.map((s) => (
                         <Item key={s._id} asChild variant="outline" className="cursor-pointer text-left hover:bg-muted">
-                            <Button type="button" variant="bare" onClick={() => choose("service", s._id)}>
+                            <Button type="button" variant="bare" onClick={() => choose("service", s._id, pinnedPractitioner ? {practitioner: pinnedPractitioner._id} : {})}>
                                 <ItemContent>
                                     <ItemTitle>{s.name}</ItemTitle>
                                     <ItemDescription>{s.durationMinutes} {resolveLanguageKey("minutes")} · {priceLabel(s, formatMoney, resolveLanguageKey)}</ItemDescription>
@@ -234,17 +251,23 @@ function BookPage({resolveLanguageKey, languageCode}: WithLanguageType) {
                     </div>
                 </StepCard>
                 <div className="rounded-2xl bg-muted p-5 sm:p-6 flex flex-col gap-4">
-                    <label className="flex items-start gap-3 text-sm">
-                        <Checkbox className="mt-0.5" checked={acceptPrivacy} onCheckedChange={(checked) => setAcceptPrivacy(checked === true)} />
-                        <span>
-                            {resolveLanguageKey("acceptPrivacy")}{" "}
-                            {config.privacyNoticeText ? <Button asChild variant="link" className="h-auto p-0"><Link to={`${base}/privacy`} target="_blank">{resolveLanguageKey("readPrivacy")}</Link></Button> : null}
-                        </span>
-                    </label>
+                    {hasPrivacyNotice ? (
+                        <label className="flex items-start gap-3 text-sm">
+                            <Checkbox className="mt-0.5" checked={acceptPrivacy} onCheckedChange={(checked) => setAcceptPrivacy(checked === true)} />
+                            <span>
+                                {resolveLanguageKey("acceptPrivacy")}{" "}
+                                <Button asChild variant="link" className="h-auto p-0"><Link to={`${base}/privacy`} target="_blank">{resolveLanguageKey("readPrivacy")}</Link></Button>
+                            </span>
+                        </label>
+                    ) : null}
                     {formError ? <p className="text-sm text-destructive" role="alert">{formError}</p> : null}
-                    <Button size="lg" type="submit" className="w-full sm:w-auto" disabled={submitting}>
-                        {resolveLanguageKey(submitting ? "booking" : config.requireStaffConfirmation ? "requestAppointment" : "confirmBooking")}
-                    </Button>
+                    {mustSignIn ? (
+                        <Button size="lg" asChild className="w-full sm:w-auto"><Link to={signInHref}>{resolveLanguageKey("signInToBook")}</Link></Button>
+                    ) : (
+                        <Button size="lg" type="submit" className="w-full sm:w-auto" disabled={submitting}>
+                            {resolveLanguageKey(submitting ? "booking" : config.requireStaffConfirmation ? "requestAppointment" : "confirmBooking")}
+                        </Button>
+                    )}
                     {config.requireStaffConfirmation ? <p className="text-sm text-muted-foreground">{resolveLanguageKey("reviewedHint")}</p> : null}
                 </div>
             </form>
@@ -255,6 +278,12 @@ function BookPage({resolveLanguageKey, languageCode}: WithLanguageType) {
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
             <div className="flex flex-col gap-6">
                 <h1 className="font-display font-bold tracking-tight text-3xl sm:text-4xl">{resolveLanguageKey("title")}</h1>
+                {mustSignIn ? (
+                    <div className="rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-sm">{resolveLanguageKey("signInRequired")}</p>
+                        <Button asChild><Link to={signInHref}>{resolveLanguageKey("signIn")}</Link></Button>
+                    </div>
+                ) : null}
                 {formError && !(date && time) ? <p className="text-sm text-destructive" role="alert">{formError}</p> : null}
                 {step}
             </div>

@@ -24,6 +24,7 @@
     "patientNoteEnabledLabel": "Patienten dürfen eine kurze Notiz hinzufügen",
     "patientSectionTitle": "Patienten und Nachrichten",
     "privacyNoticeTextLabel": "Datenschutzerklärung vor der Buchung",
+    "privacyNoticeTextDescription": "Patienten akzeptieren sie bei der Online-Buchung. Solange sie leer ist, buchen sie ohne eine Datenschutzerklärung zu akzeptieren.",
     "privacyNoticeTextPlaceholder": "Die Erklärung, die Patienten vor der Buchung akzeptieren",
     "privacyNoticeVersionLabel": "Version",
     "privacyNoticeVersionPlaceholder": "z. B. 2026-10",

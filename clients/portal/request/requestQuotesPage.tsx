@@ -1,7 +1,8 @@
 import {compose} from "redux";
 import {useMemo, useState} from "react";
 import {useSearchParams} from "react-router-dom";
-import {IconClockHour4, IconLanguage, IconLock, IconMapPin, IconArrowDown, IconArrowUpRight, IconCheck, IconSearch, IconX} from "@tabler/icons-react";
+import {IconClockHour4, IconLanguage, IconLock, IconMapPin, IconArrowDown, IconArrowUpRight, IconCheck, IconSearch, IconStarFilled, IconTag, IconX} from "@tabler/icons-react";
+import {formatCurrency} from "@coreModule/helpers/general/numbers.ts";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import useHttpRequest, {type HttpRequest} from "@coreModule/helpers/hooks/useHttpRequest.ts";
 import {Avatar, AvatarFallback, AvatarImage} from "@coreModule/components/ui/avatar.tsx";
@@ -45,16 +46,29 @@ function ClinicAvatar({clinic, className}: {clinic: RequestableClinic; className
     );
 }
 
-/** One clinic in the list; the whole card ticks it. */
-function ClinicCard({clinic, checked, full, onToggle, resolveLanguageKey}: {
+/** Up to three "Implant from €650 per tooth" lines; the treatment filtered on, when there is one. */
+function fromPriceLines(clinic: RequestableClinic, treatment: TreatmentCategory | "", resolveLanguageKey: ResolveLanguageKey): string[] {
+    if (!clinic.currency) return [];
+    const code = clinic.currency.abbreviation;
+    const rows = treatment ? clinic.fromPrices.filter((row) => row.category === treatment) : clinic.fromPrices.slice(0, 3);
+    return rows.map((row) => resolveLanguageKey("fromPrice")
+        .replace("{treatment}", String(resolveLanguageKey(`treatment.${row.category}`)))
+        .replace("{price}", formatCurrency(row.price, code, {minimumFractionDigits: 0, maximumFractionDigits: 2}))
+        + (row.perTooth ? ` ${resolveLanguageKey("perTooth")}` : ""));
+}
+
+/** One clinic in the list; the whole card ticks it. Rating, languages, answer time and prices to choose by (LV-19). */
+function ClinicCard({clinic, checked, full, treatment, onToggle, resolveLanguageKey}: {
     clinic: RequestableClinic;
     checked: boolean;
     full: boolean;
+    treatment: TreatmentCategory | "";
     onToggle: (checked: boolean) => void;
     resolveLanguageKey: ResolveLanguageKey;
 }) {
     const base = useSectionBase();
     const id = `clinic-${clinic._id}`;
+    const prices = fromPriceLines(clinic, treatment, resolveLanguageKey);
 
     return (
         <li
@@ -81,6 +95,14 @@ function ClinicCard({clinic, checked, full, onToggle, resolveLanguageKey}: {
 
             <div className="mt-auto flex flex-col gap-3">
                 <div className="flex flex-col gap-1.5 text-xs text-muted-foreground">
+                    {clinic.rating ? (
+                        <p className="flex items-center gap-1.5">
+                            <IconStarFilled size={14} className="text-amber-500" aria-hidden />
+                            <span className="font-medium text-foreground">{clinic.rating.average.toFixed(1)}</span>
+                            {resolveLanguageKey(clinic.rating.count === 1 ? "reviewsOne" : "reviews").replace("{count}", String(clinic.rating.count))}
+                        </p>
+                    ) : null}
+                    {prices.map((line) => <p key={line} className="flex items-center gap-1.5"><IconTag size={14} aria-hidden />{line}</p>)}
                     {clinic.languagesSpoken.length ? (
                         <p className="flex items-center gap-1.5"><IconLanguage size={14} aria-hidden />{clinic.languagesSpoken.join(" · ")}</p>
                     ) : null}
@@ -169,7 +191,8 @@ function Selection({clinics, onRemove, resolveLanguageKey}: {
  */
 function RequestQuotesPage({resolveLanguageKey}: WithLanguageType) {
     const [searchParams, setSearchParams] = useSearchParams();
-    const requestable = useHttpRequest<RequestableClinicsResponse>(CLINICS_REQUEST, {}, 1);
+    const [reloadCount, setReloadCount] = useState(1);
+    const requestable = useHttpRequest<RequestableClinicsResponse>(CLINICS_REQUEST, {}, reloadCount);
     const clinics: RequestableClinic[] | null = requestable.error ? [] : requestable.data?.data ?? null;
     const picked = searchParams.getAll("clinic").slice(0, INQUIRY_MAX_CLINICS);
     const [treatment, setTreatment] = useState<TreatmentCategory | "">("");
@@ -256,7 +279,17 @@ function RequestQuotesPage({resolveLanguageKey}: WithLanguageType) {
                         </div>
                     ) : null}
 
-                    {clinics === null ? (
+                    {requestable.error && !requestable.loading ? (
+                        <Empty className="rounded-3xl bg-muted py-16" role="alert">
+                            <EmptyHeader>
+                                <EmptyTitle className="font-display text-xl font-bold">{resolveLanguageKey("loadFailedTitle")}</EmptyTitle>
+                                <EmptyDescription>{resolveLanguageKey("loadFailedHint")}</EmptyDescription>
+                            </EmptyHeader>
+                            <Button type="button" variant="outline" className="bg-background" onClick={() => setReloadCount((count) => count + 1)}>
+                                {resolveLanguageKey("retry")}
+                            </Button>
+                        </Empty>
+                    ) : clinics === null ? (
                         <ul className="grid gap-4 sm:grid-cols-2">
                             {Array.from({length: 4}, (_, index) => <li key={index}><Skeleton className="h-48 rounded-2xl" /></li>)}
                         </ul>
@@ -287,6 +320,7 @@ function RequestQuotesPage({resolveLanguageKey}: WithLanguageType) {
                                             clinic={clinic}
                                             checked={checked}
                                             full={!checked && full}
+                                            treatment={treatment}
                                             onToggle={(next) => toggle(clinic._id, next)}
                                             resolveLanguageKey={resolveLanguageKey}
                                         />
@@ -317,7 +351,7 @@ function RequestQuotesPage({resolveLanguageKey}: WithLanguageType) {
                     <p className="text-muted-foreground">{resolveLanguageKey("formSubtitle")}</p>
                 </div>
                 {pickedClinics.length ? (
-                    <PatientRequestForm clinics={pickedClinics.map(({_id, name}) => ({_id, name}))} />
+                    <PatientRequestForm clinics={pickedClinics.map(({_id, name, currency}) => ({_id, name, currency}))} />
                 ) : (
                     <p className="rounded-2xl bg-muted p-6 text-center text-muted-foreground">{resolveLanguageKey("pickFirst")}</p>
                 )}

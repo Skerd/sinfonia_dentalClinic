@@ -14,5 +14,9 @@
     "afternoon": "Pomeriggio",
     "evening": "Sera"
   },
-  "fullyBooked": "Al completo"
+  "fullyBooked": "Al completo",
+  "notYetOpen": "Non ancora prenotabile",
+  "noneUntilWindowEnds": "Nessun orario libero prima della chiusura delle prenotazioni online. Chiama lo studio per una data successiva.",
+  "firstAvailable": "Trova il primo giorno libero",
+  "seeking": "Cerco il primo giorno libero…"
 }

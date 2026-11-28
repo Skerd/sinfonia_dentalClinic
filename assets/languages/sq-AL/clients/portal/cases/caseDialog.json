@@ -52,5 +52,16 @@
   "confirmShareButton": "Ndaj kontaktet",
   "confirmWithdrawTitle": "Të tërhiqeni nga {clinic}?",
   "confirmWithdrawText": "{clinic} nuk do ta shohë më kërkesën, skedarët dhe historinë tuaj mjekësore, dhe nuk do të mund ta pranoni më ofertën e saj. Kjo nuk mund të zhbëhet.",
-  "confirmWithdrawButton": "Tërhiqu"
+  "confirmWithdrawButton": "Tërhiqu",
+  "next": {
+    "new": "Klinika e ka kërkesën tuaj. Ajo përgjigjet këtu, me mesazh ose me ofertë.",
+    "in_review": "Klinika po e shqyrton kërkesën tuaj. Përgjigjja vjen këtu.",
+    "info_requested": "Klinika ka nevojë për sa më poshtë para se të japë ofertë.",
+    "quoted": "Krahasoni ofertën më sipër me përgjigjet e tjera dhe pranoni atë që zgjidhni.",
+    "declined": "Kjo klinikë nuk mund ta trajtojë këtë kërkesë. Klinikat e tjera nuk preken.",
+    "lost": "Kjo klinikë është mbyllur për këtë kërkesë.",
+    "withdrawn": "E tërhoqët këtë kërkesë nga kjo klinikë.",
+    "converted": "Jeni pacient i kësaj klinike. Shkruajini këtu për të planifikuar vizitën."
+  },
+  "filesFailed": "Skedarët nuk u dërguan. Ju lutemi provoni përsëri."
 }

@@ -30,6 +30,7 @@ function AcceptOfferDialog({plan, alreadyChosen = false, onClose, onAccepted, re
     const [agreed, setAgreed] = useState(false);
     const [acceptCount, setAcceptCount] = useState(0);
     const total = formatPlanAmount(plan, plan.totals.total);
+    const deposit = plan.totals.deposit ? formatPlanAmount(plan, plan.totals.deposit) : null;
 
     const body: AcceptTreatmentPlanFormType = {plan: plan._id, signedName: signedName.trim(), acceptTerms: agreed};
     const acceptRequest = useHttpRequest(ACCEPT_PLAN_REQUEST, body, acceptCount, true, {success: () => onAccepted()});
@@ -47,7 +48,15 @@ function AcceptOfferDialog({plan, alreadyChosen = false, onClose, onAccepted, re
                     {alreadyChosen ? null : <li>{resolveLanguageKey("pointContact")}</li>}
                     {alreadyChosen ? null : <li>{resolveLanguageKey("pointOthers")}</li>}
                     <li>{resolveLanguageKey("pointProvisional")}</li>
+                    {/* What accepting commits to: the deposit and how it is paid, then the terms themselves (LV-13). */}
+                    {deposit ? <li>{resolveLanguageKey("pointDeposit").replace("{deposit}", deposit)}</li> : null}
                 </ul>
+                {plan.terms ? (
+                    <div className="flex flex-col gap-1">
+                        <p className="text-sm font-medium">{resolveLanguageKey("termsTitle")}</p>
+                        <p className="max-h-40 overflow-y-auto whitespace-pre-line rounded-md border bg-muted/40 p-3 text-xs text-muted-foreground">{plan.terms}</p>
+                    </div>
+                ) : null}
                 <FormField required autoComplete="name" label={resolveLanguageKey("signedName")} value={signedName} onChange={(event) => setSignedName(event.target.value)} />
                 <label className="flex items-start gap-2 text-sm">
                     <Checkbox checked={agreed} onCheckedChange={(checked) => setAgreed(checked === true)} className="mt-0.5" />

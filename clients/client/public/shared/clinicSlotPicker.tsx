@@ -26,6 +26,8 @@ type Props = WithLanguageType & {
     onPick: (slot: PickedSlot) => void;
     /** Bound hours list for the treatment column. */
     compact?: boolean;
+    /** Moving a booked visit: its own time does not block the times next to it. */
+    manageToken?: string;
 };
 
 function periodOf(time: string): (typeof PERIODS)[number] {
@@ -36,21 +38,30 @@ function periodOf(time: string): (typeof PERIODS)[number] {
 }
 
 /** A week of free days; pick a day, then an hour. Times are local to the clinic. */
-function ClinicSlotPicker({service, location, practitioner, selected, onPick, compact, resolveLanguageKey, languageCode}: Props) {
+function ClinicSlotPicker({service, location, practitioner, selected, onPick, compact, manageToken, resolveLanguageKey, languageCode}: Props) {
     // "Today" is the clinic location's calendar day, as the server counts free days, not the patient's browser day (GLB-09).
     const {config} = useClinicConfig();
     const locationTimeZone = config?.locations.find((candidate) => candidate._id === location)?.timezone ?? "UTC";
     const [fromDate, setFromDate] = useState(() => selected?.date ?? companyToday(locationTimeZone));
     const [pickedDate, setPickedDate] = useState(selected?.date ?? "");
+    // "First free day": weeks are fetched one after another until one has a free time or the booking window ends (DS-23).
+    const [seeking, setSeeking] = useState(false);
+    const lastBookable = addCalendarDays(companyToday(locationTimeZone), config?.maxAdvanceDays ?? 0);
 
     const [slotsCount, setSlotsCount] = useState(0);
     useEffect(() => {
         setSlotsCount((count) => count + 1);
     }, [service, location, practitioner, fromDate]);
-    const slotsBody: ClinicSlotsFormType = {service, location, practitioner, fromDate, days: DAYS_SHOWN};
+    const slotsBody: ClinicSlotsFormType = {service, location, practitioner, fromDate, days: DAYS_SHOWN, ...(manageToken ? {manageToken} : {})};
     const slots = useHttpRequest<ClinicSlotsResponse>(SLOTS_REQUEST, slotsBody, slotsCount, true, {
         success: (response) => {
             const next = response.data.days;
+            const nextWeek = addCalendarDays(fromDate, DAYS_SHOWN);
+            if (seeking && !next.some((day) => day.slots.length) && nextWeek <= lastBookable) {
+                setFromDate(nextWeek);
+                return;
+            }
+            setSeeking(false);
             setPickedDate(selected && next.some((day) => day.date === selected.date && day.slots.length)
                 ? selected.date
                 : next.find((day) => day.slots.length)?.date ?? "");
@@ -116,7 +127,7 @@ function ClinicSlotPicker({service, location, practitioner, selected, onPick, co
                     {formatDay(fromDate, languageCode)} – {formatDay(addCalendarDays(fromDate, DAYS_SHOWN - 1), languageCode)}
                     {timezone ? ` · ${resolveLanguageKey("localTime")}` : ""}
                 </p>
-                <Button variant="ghost" size="icon" type="button" onClick={() => setFromDate((d) => addCalendarDays(d, DAYS_SHOWN))} aria-label={String(resolveLanguageKey("later"))}>
+                <Button variant="ghost" size="icon" type="button" disabled={addCalendarDays(fromDate, DAYS_SHOWN) > lastBookable} onClick={() => setFromDate((d) => addCalendarDays(d, DAYS_SHOWN))} aria-label={String(resolveLanguageKey("later"))}>
                     <IconChevronRight size={18} />
                 </Button>
             </div>
@@ -137,7 +148,7 @@ function ClinicSlotPicker({service, location, practitioner, selected, onPick, co
                         const free = day.slots.length;
                         const active = day.date === pickedDate;
                         // A greyed day says why: nobody works then, or every time is taken (or already past).
-                        const why = String(resolveLanguageKey(day.closed ? "closed" : "fullyBooked"));
+                        const why = String(resolveLanguageKey(day.date > lastBookable ? "notYetOpen" : day.closed ? "closed" : "fullyBooked"));
                         return (
                             <Button
                                 key={day.date}
@@ -176,8 +187,16 @@ function ClinicSlotPicker({service, location, practitioner, selected, onPick, co
             {hours}
 
             {days && !days.some((day) => day.slots.length) ? (
-                <p className="text-sm text-muted-foreground">{resolveLanguageKey("noneThisWeek")}</p>
+                <div className="flex flex-wrap items-center gap-3">
+                    <p className="text-sm text-muted-foreground">{resolveLanguageKey(addCalendarDays(fromDate, DAYS_SHOWN) > lastBookable ? "noneUntilWindowEnds" : "noneThisWeek")}</p>
+                    {addCalendarDays(fromDate, DAYS_SHOWN) <= lastBookable ? (
+                        <Button type="button" variant="outline" size="sm" onClick={() => { setSeeking(true); setFromDate((d) => addCalendarDays(d, DAYS_SHOWN)); }}>
+                            {resolveLanguageKey("firstAvailable")}
+                        </Button>
+                    ) : null}
+                </div>
             ) : null}
+            {seeking && !days ? <p className="text-sm text-muted-foreground" aria-live="polite">{resolveLanguageKey("seeking")}</p> : null}
         </div>
     );
 }

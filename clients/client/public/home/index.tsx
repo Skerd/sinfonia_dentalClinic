@@ -6,17 +6,15 @@ import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLangu
 import {bookableServices, useClinicConfig} from "../shared/clinicConfigContext.tsx";
 import {languageNames, priceLabel} from "../shared/clinicFormat.ts";
 import {Button} from "@coreModule/components/ui/button.tsx";
-import {usePortalSession} from "@coreModule/clients/portal/shared/portalSession.tsx";
 import ClinicProfileSection from "./clinicProfileSection.tsx";
 import ClinicReviews from "../shared/clinicReviews.tsx";
 
 function HomePage({resolveLanguageKey}: WithLanguageType) {
     const base = useSectionBase();
     const {config, formatMoney} = useClinicConfig();
-    const {isAuthenticated} = usePortalSession();
     if (!config) return null;
-    // Sending a request needs an account: signed-out visitors sign in or up first, then land on the form.
-    const requestHref = isAuthenticated ? `${base}/request` : `/login?next=${encodeURIComponent(`${base}/request`)}`;
+    // The form is open to everyone; a signed-out visitor is asked to sign in there, before sending (DT-30).
+    const requestHref = `${base}/request`;
     const bookable = new Set(config.publicBookingEnabled ? bookableServices(config).map((service) => service._id) : []);
 
     return (

@@ -6,6 +6,7 @@
   "signature": "Vos nom et prénom",
   "signaturePlaceholder": "Tapez votre nom pour signer",
   "signatureHint": "En tapant votre nom, vous confirmez que vos réponses sont exactes à votre connaissance.",
+  "noToAll": "Non pour le reste",
   "cancel": "Annuler",
   "failed": "L'envoi a échoué. Veuillez réessayer.",
   "question": {

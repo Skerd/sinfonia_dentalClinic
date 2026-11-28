@@ -12,6 +12,11 @@ import {clearResponseCache} from "@coreModule/helpers/apiClient/responseCache.ts
 const {apiClientMock} = vi.hoisted(() => ({apiClientMock: vi.fn()}));
 
 vi.mock("@coreModule/helpers/apiClient/apiClient.ts", () => ({default: apiClientMock}));
+// A guest by default; a test signs in by setting the session.
+const {session} = vi.hoisted(() => ({session: {
+    current: {isAuthenticated: false, isHydrating: false, user: {name: "", surname: "", email: "", phoneNumber: ""}},
+}}));
+vi.mock("@coreModule/clients/portal/shared/portalSession.tsx", () => ({usePortalSession: () => session.current}));
 vi.mock("sonner", () => ({toast: Object.assign(vi.fn(), {loading: vi.fn(), success: vi.fn(), error: vi.fn(), dismiss: vi.fn()})}));
 vi.mock("@coreModule/helpers/hocs/withLanguage.tsx", () => ({
     default: () => (Wrapped: ComponentType<Record<string, unknown>>) =>
@@ -23,7 +28,7 @@ import {ClinicConfigProvider} from "../../shared/clinicConfigContext.tsx";
 
 type Config = ClinicStorefrontConfigResponse["data"];
 
-const service = (id: string, name: string) => ({_id: id, name, slug: id, category: "hygiene" as const, images: [], videos: [], durationMinutes: 45, priceType: "fixed" as const, price: 120});
+const service = (id: string, name: string) => ({_id: id, name, slug: id, category: "hygiene" as const, images: [], videos: [], durationMinutes: 45, priceType: "fixed" as const, price: 120, perTooth: false});
 const location = (id: string, name: string) => ({_id: id, name, timezone: "Europe/Zurich", openingHours: []});
 const practitioner = (id: string, displayName: string, services: string[], locations: string[]) => ({_id: id, displayName, role: "dentist" as const, languages: [], services, locations});
 
@@ -34,6 +39,7 @@ const baseConfig: Config = {
     inquiriesEnabled: false,
     profile: {languagesSpoken: [], implantBrands: [], accreditations: [], gallery: []},
     guestBookingAllowed: true,
+    privacyNoticeText: "We keep your details to run your appointment.",
     requireStaffConfirmation: false,
     patientNoteEnabled: true,
     minNoticeHours: 0,
@@ -103,6 +109,7 @@ const submit = () => fireEvent.click(screen.getByRole("button", {name: "confirmB
 
 describe("dental clinic booking wizard", () => {
     beforeEach(() => {
+        session.current = {isAuthenticated: false, isHydrating: false, user: {name: "", surname: "", email: "", phoneNumber: ""}};
         apiClientMock.mockReset();
         // Each test serves its own clinic settings; the cached ones of the last test must not answer.
         clearResponseCache();
@@ -220,6 +227,40 @@ describe("dental clinic booking wizard", () => {
         submit();
         expect(await screen.findByRole("alert")).toHaveTextContent("acceptPrivacyRequired");
         expect(booked()).toEqual([]);
+    });
+
+    it("asks for no privacy tick when the clinic wrote no notice, and books without one (DS-29)", async () => {
+        serve({...baseConfig, privacyNoticeText: undefined});
+        renderAt(DETAILS);
+        await screen.findByText("yourDetails");
+
+        expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+        fillPatient();
+        submit();
+        await screen.findByTestId("manage");
+        expect(booked()[0]).toMatchObject({acceptPrivacy: false});
+    });
+
+    it("says before the first step that this clinic books signed-in patients only, and offers sign-in instead of booking (DS-20)", async () => {
+        serve({...baseConfig, guestBookingAllowed: false});
+        renderAt("");
+
+        expect(await screen.findByText("signInRequired")).toBeInTheDocument();
+        expect(screen.getByRole("link", {name: "signIn"})).toHaveAttribute("href", expect.stringContaining("/login?next="));
+    });
+
+    it("fills a signed-in patient's details from their account (DS-20)", async () => {
+        session.current = {isAuthenticated: true, isHydrating: false, user: {name: "Ada", surname: "Lovelace", email: "ada@example.com", phoneNumber: "+41 79 000 00 00"}};
+        serve({...baseConfig, guestBookingAllowed: false});
+        renderAt(DETAILS);
+        await screen.findByText("yourDetails");
+
+        expect(screen.queryByText("signInRequired")).not.toBeInTheDocument();
+        expect(screen.getByLabelText(/^patient\.email/)).toHaveValue("ada@example.com");
+        acceptPrivacy();
+        submit();
+        await screen.findByTestId("manage");
+        expect(booked()[0]?.patient).toEqual({firstName: "Ada", lastName: "Lovelace", email: "ada@example.com", phone: "+41 79 000 00 00"});
     });
 
     it("sends staff-confirmed clinics a request rather than a booking", async () => {

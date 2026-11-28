@@ -34,6 +34,7 @@
   "bookingFailed": "Le rendez-vous n'a pas pu être pris. Veuillez réessayer.",
   "cancelPolicy": "Annulation ou déplacement gratuit en ligne jusqu'à {hours} heures avant.",
   "priceFrom": "à partir de",
+  "perTooth": "par dent",
   "priceFree": "Gratuit",
   "priceOnRequest": "Prix sur demande",
   "minutes": "min",
@@ -42,5 +43,8 @@
     "hygienist": "Hygiéniste dentaire",
     "orthodontist": "Orthodontiste",
     "other": "Membre de l'équipe"
-  }
+  },
+  "signInRequired": "Ce cabinet prend les rendez-vous des patients connectés. Connectez-vous d'abord : vos coordonnées seront remplies pour vous.",
+  "signIn": "Se connecter",
+  "signInToBook": "Se connecter pour réserver"
 }

@@ -168,6 +168,7 @@ function ManagePage({resolveLanguageKey, languageCode}: WithLanguageType) {
                         <dt className="font-medium">{resolveLanguageKey("location")}</dt>
                         <dd className="text-muted-foreground">{appointment.locationName}</dd>
                         {appointment.locationAddress ? <dd className="text-muted-foreground">{appointment.locationAddress}</dd> : null}
+                        {appointment.locationPhone ? <dd><a className="text-muted-foreground underline-offset-4 hover:underline" href={`tel:${appointment.locationPhone.replace(/\s+/g, "")}`}>{appointment.locationPhone}</a></dd> : null}
                     </div>
                     <div>
                         <dt className="font-medium">{resolveLanguageKey("patient")}</dt>
@@ -190,8 +191,12 @@ function ManagePage({resolveLanguageKey, languageCode}: WithLanguageType) {
                     </div>
                 </section>
             ) : null}
-            {mode === "view" && !appointment.canReschedule && !appointment.canCancel && (appointment.status === "pending" || appointment.status === "confirmed") ? (
-                <p className="text-sm text-muted-foreground">{resolveLanguageKey("callToChange")}</p>
+            {/* Whatever cannot be changed here is changed by phone, with the number to call (DS-25, DS-27). */}
+            {mode === "view" && !appointment.canReschedule && (appointment.status === "pending" || appointment.status === "confirmed") ? (
+                <p className="text-sm text-muted-foreground">
+                    {resolveLanguageKey(appointment.canCancel ? "callToMove" : "callToChange")}
+                    {appointment.locationPhone ? <> <a className="font-medium text-foreground underline-offset-4 hover:underline" href={`tel:${appointment.locationPhone.replace(/\s+/g, "")}`}>{appointment.locationPhone}</a></> : null}
+                </p>
             ) : null}
 
             {canReview && !reviewSaved ? (
@@ -255,6 +260,7 @@ function ManagePage({resolveLanguageKey, languageCode}: WithLanguageType) {
                         practitioner={appointment.practitionerId}
                         selected={newSlot}
                         onPick={setNewSlot}
+                        manageToken={token}
                     />
                     <div className="flex flex-wrap items-center gap-3">
                         <Button size="lg" type="button"  disabled={busy || !newSlot} onClick={reschedule}>

@@ -45,5 +45,13 @@
     "orthodontics": "Orthodontics",
     "bone_graft": "Bone graft / sinus lift",
     "other": "Other"
-  }
+  },
+  "country": "Country you live in",
+  "countryPlaceholder": "Choose a country",
+  "budget": "Budget (optional)",
+  "budgetPlaceholder": "e.g. 3000",
+  "budgetCurrency": "Currency",
+  "budgetHint": "Roughly what you plan to spend. It helps clinics suggest the right options.",
+  "fileTooBig": "Files over {mb} MB cannot be sent and were left out.",
+  "tooManyFiles": "Up to {max} files can be sent; the rest were left out."
 }

@@ -16,6 +16,7 @@
   "changeUntil": "Vous pouvez le déplacer en ligne jusqu'au {until}.",
   "cancelUntil": "Vous pouvez annuler en ligne jusqu'au {until}.",
   "callToChange": "Pour modifier ce rendez-vous maintenant, veuillez appeler le cabinet.",
+  "callToMove": "Pour déplacer ce rendez-vous, veuillez appeler le cabinet.",
   "moveAppointment": "Déplacer le rendez-vous",
   "cancelAppointment": "Annuler le rendez-vous",
   "cancelTitle": "Annuler ce rendez-vous ?",

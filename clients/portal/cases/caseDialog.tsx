@@ -40,7 +40,8 @@ type Props = WithLanguageType & {
 /** One request: each clinic's answer, what it asked for, the files and the conversation. */
 function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Props) {
     const [patientCase, setPatientCase] = useState<PatientCase | null>(null);
-    const [failed, setFailed] = useState(false);
+    // Where something failed: loading the request (shown on top), or an action of one clinic's tab (shown beside it, DT-31).
+    const [failed, setFailed] = useState<"load" | "files" | "action" | null>(null);
     const fileInput = useRef<HTMLInputElement>(null);
     const [uploadFor, setUploadFor] = useState<PatientInquiry | null>(null);
     // The one ask an upload answers; none when the patient just adds files (DT-07).
@@ -49,7 +50,7 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
     const [caseCount, setCaseCount] = useState(0);
     useHttpRequest<PatientCaseResponse>(CASE_REQUEST, {requestGroup}, caseCount, true, {
         success: (response) => setPatientCase(response.data),
-        error: () => setFailed(true),
+        error: () => setFailed("load"),
     });
     const load = useCallback(() => setCaseCount((count) => count + 1), []);
 
@@ -59,14 +60,14 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
         setPatientCase((current) => current && {...current, inquiries: current.inquiries.map((inquiry) => (inquiry._id === updated._id ? updated : inquiry))});
         onChanged();
     };
-    const inquiryLifecycle = {
-        start: () => setFailed(false),
+    const inquiryLifecycle = (where: "files" | "action") => ({
+        start: () => setFailed(null),
         success: (response: PatientInquiryResponse) => replace(response.data),
-        error: () => setFailed(true),
-    };
+        error: () => setFailed(where),
+    });
 
     const [action, setAction] = useState<{path: "shareContact" | "withdraw"; inquiry: string; count: number}>({path: "withdraw", inquiry: "", count: 0});
-    const actRequest = useHttpRequest<PatientInquiryResponse>(INQUIRY_ACTION_REQUEST, {inquiry: action.inquiry}, action.count, true, inquiryLifecycle, {
+    const actRequest = useHttpRequest<PatientInquiryResponse>(INQUIRY_ACTION_REQUEST, {inquiry: action.inquiry}, action.count, true, inquiryLifecycle("action"), {
         url: `${INQUIRY_ACTION_REQUEST.url}/${action.path}`,
     });
     const act = (inquiry: PatientInquiry, path: "shareContact" | "withdraw") =>
@@ -77,14 +78,14 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
 
     // Attaching uploads the files first, then names them on the inquiry.
     const [attachment, setAttachment] = useState<{payload: Record<string, unknown>; count: number}>({payload: {}, count: 0});
-    const attachRequest = useHttpRequest<PatientInquiryResponse>(ATTACH_REQUEST, attachment.payload, attachment.count, true, inquiryLifecycle);
+    const attachRequest = useHttpRequest<PatientInquiryResponse>(ATTACH_REQUEST, attachment.payload, attachment.count, true, inquiryLifecycle("files"));
     const finishUpload = () => {
         setUploadFor(null);
         if (fileInput.current) fileInput.current.value = "";
     };
     const [upload, setUpload] = useState<{form: FormData; count: number}>(() => ({form: new FormData(), count: 0}));
     const uploadRequest = useHttpRequest<PatientUploadResponse>(PATIENT_UPLOAD_REQUEST, upload.form, upload.count, true, {
-        start: () => setFailed(false),
+        start: () => setFailed(null),
         success: (response) => {
             if (uploadFor) {
                 setAttachment((current) => ({
@@ -95,7 +96,7 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
             finishUpload();
         },
         error: () => {
-            setFailed(true);
+            setFailed("files");
             finishUpload();
         },
     });
@@ -115,7 +116,7 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
                     </DialogDescription>
                 </DialogHeader>
                 {!patientCase && !failed ? <Loader /> : null}
-                {failed ? <p className="text-sm text-destructive">{resolveLanguageKey("failed")}</p> : null}
+                {failed === "load" ? <p className="text-sm text-destructive" role="alert">{resolveLanguageKey("failed")}</p> : null}
                 <Input ref={fileInput} type="file" multiple hidden accept={PATIENT_FILE_MIME_TYPES.join(",") + ",.dcm,.stl,.zip"} onChange={(event) => attach([...(event.target.files ?? [])])} />
                 {patientCase ? <CaseOffers requestGroup={requestGroup} onAccepted={() => { load(); onChanged(); }} /> : null}
                 {patientCase ? <CaseMedicalHistory patientCase={patientCase} onSaved={(updated: PatientCase) => { setPatientCase(updated); onChanged(); }} /> : null}
@@ -137,6 +138,8 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
                                         <Badge variant="secondary">{resolveLanguageKey(`status.${inquiry.status}`)}</Badge>
                                         <span className="text-xs text-muted-foreground">{inquiry.number}</span>
                                     </div>
+                                    {/* What happens next at this clinic, in plain words (LV-12). */}
+                                    <p className="-mt-3 text-sm text-muted-foreground">{resolveLanguageKey(`next.${inquiry.status}`)}</p>
 
                                     {inquiry.openInfoRequests.length ? (
                                         <div className="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-amber-500/5 p-4">
@@ -175,6 +178,7 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
                                                 <IconFileUpload size={16} />{resolveLanguageKey("addFiles")}
                                             </Button>
                                         ) : null}
+                                        {failed === "files" ? <p className="text-sm text-destructive" role="alert">{resolveLanguageKey("filesFailed")}</p> : null}
                                     </div>
 
                                     <div className="flex flex-col gap-2">
@@ -197,6 +201,7 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
                                             <Button type="button" variant="ghost" size="sm" className="text-destructive" disabled={busy} onClick={() => setConfirming({inquiry, path: "withdraw"})}>
                                                 {resolveLanguageKey("withdraw")}
                                             </Button>
+                                            {failed === "action" ? <p className="basis-full text-sm text-destructive" role="alert">{resolveLanguageKey("failed")}</p> : null}
                                         </div>
                                     ) : null}
                                 </TabsContent>

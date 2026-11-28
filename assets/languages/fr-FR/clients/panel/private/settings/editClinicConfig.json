@@ -24,6 +24,7 @@
     "patientNoteEnabledLabel": "Les patients peuvent ajouter une courte note",
     "patientSectionTitle": "Patients et messages",
     "privacyNoticeTextLabel": "Politique de confidentialité affichée avant la réservation",
+    "privacyNoticeTextDescription": "Les patients l'acceptent en réservant en ligne. Tant qu'elle est vide, ils réservent sans accepter de déclaration de confidentialité.",
     "privacyNoticeTextPlaceholder": "Le texte que les patients acceptent avant de réserver",
     "privacyNoticeVersionLabel": "Version",
     "privacyNoticeVersionPlaceholder": "p. ex. 2026-10",

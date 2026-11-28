@@ -24,6 +24,7 @@
     "patientNoteEnabledLabel": "Patients may add a short note",
     "patientSectionTitle": "Patients and messages",
     "privacyNoticeTextLabel": "Privacy notice shown before booking",
+    "privacyNoticeTextDescription": "Patients accept it when they book online. While it is empty, they book without accepting a privacy notice.",
     "privacyNoticeTextPlaceholder": "The notice patients accept before booking",
     "privacyNoticeVersionLabel": "Version",
     "privacyNoticeVersionPlaceholder": "e.g. 2026-10",

@@ -24,6 +24,7 @@
     "patientNoteEnabledLabel": "I pazienti possono aggiungere una breve nota",
     "patientSectionTitle": "Pazienti e messaggi",
     "privacyNoticeTextLabel": "Informativa sulla privacy mostrata prima della prenotazione",
+    "privacyNoticeTextDescription": "I pazienti la accettano quando prenotano online. Finché è vuota, prenotano senza accettare un'informativa sulla privacy.",
     "privacyNoticeTextPlaceholder": "Il testo che i pazienti accettano prima di prenotare",
     "privacyNoticeVersionLabel": "Versione",
     "privacyNoticeVersionPlaceholder": "es. 2026-10",

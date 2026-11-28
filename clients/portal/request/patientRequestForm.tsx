@@ -1,5 +1,5 @@
 import {compose} from "redux";
-import {useId, useMemo, useRef, useState, type FormEvent} from "react";
+import {useEffect, useId, useMemo, useRef, useState, type FormEvent} from "react";
 import {Link, useLocation} from "react-router-dom";
 import {IconFileUpload, IconX} from "@tabler/icons-react";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
@@ -16,6 +16,7 @@ import {usePortalSession} from "@coreModule/clients/portal/shared/portalSession.
 import {
     INQUIRY_DESCRIPTION_MAX,
     INQUIRY_FILES_MAX,
+    PATIENT_FILE_MAX_BYTES,
     PATIENT_FILE_MIME_TYPES,
     PATIENT_LANGUAGES,
     TREATMENT_CATEGORIES,
@@ -29,15 +30,18 @@ import type {
     PatientUploadResponse,
 } from "armonia/src/modules/dentalClinic/api/dentalClinic/public/patientPortal/patientPortal.response.types.ts";
 import {Input} from "@coreModule/components/ui/input.tsx";
+import {NativeSelect} from "@coreModule/components/ui/native-select.tsx";
 
 /** The version of the consent text below; stored on every inquiry it was given for. */
 const PATIENT_REQUEST_CONSENT_VERSION = "2026-10";
 
 const CREATE_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/patientPortal/requests"};
+const COUNTRIES_REQUEST: HttpRequest = {method: "GET", url: "/api/portal/places/countries", cache: true};
+type PortalCountry = {_id: string; name: string};
 
 type Props = WithLanguageType & {
     /** The clinics this request goes to (one on a clinic's own site, up to five on the portal). */
-    clinics: {_id: string; name: string}[];
+    clinics: {_id: string; name: string; currency?: {_id: string; abbreviation: string}}[];
 };
 
 const fileTypes = PATIENT_FILE_MIME_TYPES.join(",") + ",.dcm,.stl,.zip";
@@ -52,6 +56,8 @@ function PatientRequestForm({clinics, resolveLanguageKey, languageCode}: Props) 
     const descriptionId = useId();
     const travelFromId = useId();
     const travelToId = useId();
+    const countryId = useId();
+    const budgetId = useId();
     const fileInput = useRef<HTMLInputElement>(null);
     const idempotencyKey = useMemo(() => crypto.randomUUID(), []);
     const preferredLanguage: PatientLanguage = PATIENT_LANGUAGES.find((language) => language === languageCode) ?? "en-US";
@@ -60,10 +66,32 @@ function PatientRequestForm({clinics, resolveLanguageKey, languageCode}: Props) 
     const [description, setDescription] = useState("");
     const [travelFrom, setTravelFrom] = useState("");
     const [travelTo, setTravelTo] = useState("");
-    const [contact, setContact] = useState({firstName: user.name, lastName: user.surname, email: user.email, phone: user.phoneNumber ?? "", whatsapp: ""});
+    const [contact, setContact] = useState({firstName: user.name, lastName: user.surname, email: user.email, phone: user.phoneNumber ?? "", whatsapp: "", country: ""});
+    // The account loads after the first render: its details fill what is still empty, never what was typed (LV-15).
+    useEffect(() => {
+        if (!isAuthenticated) return;
+        setContact((current) => ({
+            ...current,
+            firstName: current.firstName || user.name || "",
+            lastName: current.lastName || user.surname || "",
+            email: current.email || user.email || "",
+            phone: current.phone || user.phoneNumber || "",
+        }));
+    }, [isAuthenticated, user.name, user.surname, user.email, user.phoneNumber]);
+    const countryList = useHttpRequest<{data: PortalCountry[]}>(COUNTRIES_REQUEST, {}, 1);
+    const countries = countryList.data?.data ?? [];
+    // A budget is in one of the chosen clinics' currencies (LV-15).
+    const currencies = useMemo(
+        () => clinics.flatMap((clinic) => clinic.currency ? [clinic.currency] : []).filter((currency, index, all) => all.findIndex((other) => other._id === currency._id) === index),
+        [clinics],
+    );
+    const [budget, setBudget] = useState("");
+    const [budgetCurrency, setBudgetCurrency] = useState("");
+    const budgetCurrencyId = budgetCurrency || currencies[0]?._id || "";
     const [files, setFiles] = useState<PatientFile[]>([]);
     const [consent, setConsent] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [fileError, setFileError] = useState<string | null>(null);
     const [sent, setSent] = useState<string | null>(null);
     const [request, setRequest] = useState<{body: CreatePatientRequestFormType | Record<string, never>; count: number}>({body: {}, count: 0});
     const createRequest = useHttpRequest<PatientRequestCreatedResponse>(CREATE_REQUEST, request.body, request.count, true, {
@@ -74,7 +102,7 @@ function PatientRequestForm({clinics, resolveLanguageKey, languageCode}: Props) 
     const {loading: uploading} = useHttpRequest<PatientUploadResponse>(PATIENT_UPLOAD_REQUEST, uploadBody.form, uploadBody.count, true, {
         start: () => setError(null),
         success: (response) => setFiles((current) => [...current, ...response.data]),
-        error: () => setError(String(resolveLanguageKey("uploadFailed"))),
+        error: () => setFileError(String(resolveLanguageKey("uploadFailed"))),
     });
 
     if (!isAuthenticated) {
@@ -103,7 +131,13 @@ function PatientRequestForm({clinics, resolveLanguageKey, languageCode}: Props) 
 
     const upload = (picked: File[]) => {
         if (!picked.length) return;
-        setUploadBody((current) => ({form: patientFilesForm(picked.slice(0, INQUIRY_FILES_MAX - files.length)), count: current.count + 1}));
+        // Say what is left out, rather than dropping it without a word (DT-31).
+        const fitting = picked.filter((file) => file.size <= PATIENT_FILE_MAX_BYTES);
+        const room = INQUIRY_FILES_MAX - files.length;
+        if (fitting.length < picked.length) setFileError(String(resolveLanguageKey("fileTooBig")).replace("{mb}", String(Math.round(PATIENT_FILE_MAX_BYTES / 1024 / 1024))));
+        else setFileError(fitting.length > room ? String(resolveLanguageKey("tooManyFiles")).replace("{max}", String(INQUIRY_FILES_MAX)) : null);
+        if (!fitting.length || room <= 0) return;
+        setUploadBody((current) => ({form: patientFilesForm(fitting.slice(0, room)), count: current.count + 1}));
         // The input is read at once, so the same file can be picked again.
         if (fileInput.current) fileInput.current.value = "";
     };
@@ -122,12 +156,14 @@ function PatientRequestForm({clinics, resolveLanguageKey, languageCode}: Props) 
                 ...(contact.email ? {email: contact.email} : {}),
                 ...(contact.phone ? {phone: contact.phone} : {}),
                 ...(contact.whatsapp ? {whatsapp: contact.whatsapp} : {}),
+                ...(contact.country ? {country: contact.country} : {}),
                 preferredLanguage,
             },
             treatmentsWanted: treatments,
             ...(description.trim() ? {description: description.trim()} : {}),
             ...(travelFrom ? {travelFrom} : {}),
             ...(travelTo ? {travelTo} : {}),
+            ...(budget && Number(budget) > 0 && budgetCurrencyId ? {budget: Number(budget), budgetCurrency: budgetCurrencyId} : {}),
             files: files.map((file) => file._id),
             acceptConsent: consent,
             consentVersion: PATIENT_REQUEST_CONSENT_VERSION,
@@ -175,6 +211,7 @@ function PatientRequestForm({clinics, resolveLanguageKey, languageCode}: Props) 
                     <IconFileUpload size={16} />
                     {resolveLanguageKey(uploading ? "uploading" : "addFiles")}
                 </Button>
+                {fileError ? <FormStatus tone="error">{fileError}</FormStatus> : null}
                 {files.length ? (
                     <ul className="flex flex-col gap-1 text-sm">
                         {files.map((file) => (
@@ -206,7 +243,29 @@ function PatientRequestForm({clinics, resolveLanguageKey, languageCode}: Props) 
                 <FormField type="email" autoComplete="email" label={resolveLanguageKey("email")} value={contact.email} onChange={(event) => setContact((current) => ({...current, email: event.target.value}))} />
                 <FormField type="tel" autoComplete="tel" label={resolveLanguageKey("phone")} value={contact.phone} onChange={(event) => setContact((current) => ({...current, phone: event.target.value}))} />
                 <FormField type="tel" label={resolveLanguageKey("whatsapp")} value={contact.whatsapp} onChange={(event) => setContact((current) => ({...current, whatsapp: event.target.value}))} />
+                <Field>
+                    <FieldLabel htmlFor={countryId}>{resolveLanguageKey("country")}</FieldLabel>
+                    <NativeSelect id={countryId} value={contact.country} onChange={(event) => setContact((current) => ({...current, country: event.target.value}))} className="w-full">
+                        <option value="">{resolveLanguageKey("countryPlaceholder")}</option>
+                        {countries.map((country) => <option key={country._id} value={country._id}>{country.name}</option>)}
+                    </NativeSelect>
+                </Field>
             </div>
+
+            {currencies.length ? (
+                <Field>
+                    <FieldLabel htmlFor={budgetId}>{resolveLanguageKey("budget")}</FieldLabel>
+                    <div className="flex gap-2">
+                        <Input id={budgetId} type="number" min={0} step={50} inputMode="decimal" value={budget} onChange={(event) => setBudget(event.target.value)} placeholder={String(resolveLanguageKey("budgetPlaceholder"))} className="max-w-48" />
+                        {currencies.length > 1 ? (
+                            <NativeSelect aria-label={String(resolveLanguageKey("budgetCurrency"))} value={budgetCurrencyId} onChange={(event) => setBudgetCurrency(event.target.value)}>
+                                {currencies.map((currency) => <option key={currency._id} value={currency._id}>{currency.abbreviation}</option>)}
+                            </NativeSelect>
+                        ) : <span className="self-center text-sm text-muted-foreground">{currencies[0].abbreviation}</span>}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{resolveLanguageKey("budgetHint")}</p>
+                </Field>
+            ) : null}
             <p className="text-xs text-muted-foreground">{resolveLanguageKey("privacyHint")}</p>
 
             <label className="flex items-start gap-2 text-sm">

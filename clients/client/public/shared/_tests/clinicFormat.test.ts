@@ -10,6 +10,9 @@ describe("priceLabel", () => {
     it("shows a fixed price as the amount and a 'from' price with its prefix", () => {
         expect(priceLabel({priceType: "fixed", price: 120}, money, t)).toBe("CHF 120");
         expect(priceLabel({priceType: "from", price: 80}, money, t)).toBe("t:priceFrom CHF 80");
+        // A price for one tooth says so: an implant at CHF 650 is not CHF 650 for the whole mouth (DS-21).
+        expect(priceLabel({priceType: "fixed", price: 650, perTooth: true}, money, t)).toBe("CHF 650 t:perTooth");
+        expect(priceLabel({priceType: "from", price: 80, perTooth: true}, money, t)).toBe("t:priceFrom CHF 80 t:perTooth");
     });
 
     it("never shows an amount for a free or on-request treatment, even when one is stored", () => {
@@ -27,7 +30,7 @@ describe("calendar days", () => {
 });
 
 describe("bookableServices", () => {
-    const service = (id: string) => ({_id: id, name: id, slug: id, category: "checkup" as const, images: [], videos: [], durationMinutes: 30, priceType: "fixed" as const, price: 100});
+    const service = (id: string) => ({_id: id, name: id, slug: id, category: "checkup" as const, images: [], videos: [], durationMinutes: 30, priceType: "fixed" as const, price: 100, perTooth: false});
     const practitioner = (id: string, services: string[]) => ({_id: id, displayName: id, role: "dentist" as const, languages: [], services, locations: ["l1"]});
 
     it("offers only the treatments someone can be booked for", () => {

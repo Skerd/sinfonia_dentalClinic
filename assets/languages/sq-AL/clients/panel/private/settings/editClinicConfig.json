@@ -24,6 +24,7 @@
     "patientNoteEnabledLabel": "Pacientët mund të shtojnë një shënim të shkurtër",
     "patientSectionTitle": "Pacientët dhe mesazhet",
     "privacyNoticeTextLabel": "Njoftimi i privatësisë para rezervimit",
+    "privacyNoticeTextDescription": "Pacientët e pranojnë kur rezervojnë online. Sa kohë është bosh, ata rezervojnë pa pranuar një njoftim privatësie.",
     "privacyNoticeTextPlaceholder": "Njoftimi që pacientët pranojnë para rezervimit",
     "privacyNoticeVersionLabel": "Versioni",
     "privacyNoticeVersionPlaceholder": "p.sh. 2026-10",

@@ -14,5 +14,9 @@
     "afternoon": "Après-midi",
     "evening": "Soir"
   },
-  "fullyBooked": "Complet"
+  "fullyBooked": "Complet",
+  "notYetOpen": "Pas encore réservable",
+  "noneUntilWindowEnds": "Aucun créneau libre avant la fin de la réservation en ligne. Appelez le cabinet pour une date plus tardive.",
+  "firstAvailable": "Trouver le premier jour libre",
+  "seeking": "Recherche du premier jour libre…"
 }

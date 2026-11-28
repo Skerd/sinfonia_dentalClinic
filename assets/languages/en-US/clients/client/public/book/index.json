@@ -34,6 +34,7 @@
   "bookingFailed": "The appointment could not be booked. Please try again.",
   "cancelPolicy": "Free to cancel or move online up to {hours} hours before.",
   "priceFrom": "from",
+  "perTooth": "per tooth",
   "priceFree": "Free",
   "priceOnRequest": "Price on request",
   "minutes": "min",
@@ -42,5 +43,8 @@
     "hygienist": "Dental hygienist",
     "orthodontist": "Orthodontist",
     "other": "Team member"
-  }
+  },
+  "signInRequired": "This clinic books appointments for signed-in patients. Sign in first, and your details are filled in for you.",
+  "signIn": "Sign in",
+  "signInToBook": "Sign in to book"
 }

@@ -36,7 +36,8 @@
       "when": {
         "upcoming": "Të ardhshme",
         "today": "Sot",
-        "past": "Të kaluara"
+        "past": "Të kaluara",
+        "toClose": "Për t'u mbyllur"
       }
     },
     "number": "Rezervimi",

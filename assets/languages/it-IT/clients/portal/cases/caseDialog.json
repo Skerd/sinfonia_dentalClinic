@@ -52,5 +52,16 @@
   "confirmShareButton": "Condividi i contatti",
   "confirmWithdrawTitle": "Ritirare la richiesta da {clinic}?",
   "confirmWithdrawText": "{clinic} non vedrà più la tua richiesta, i tuoi file né la tua anamnesi, e non potrai più accettare il suo preventivo. Non potrai annullare questa scelta.",
-  "confirmWithdrawButton": "Ritira la richiesta"
+  "confirmWithdrawButton": "Ritira la richiesta",
+  "next": {
+    "new": "Lo studio ha la tua richiesta. Risponde qui, con un messaggio o un preventivo.",
+    "in_review": "Lo studio sta esaminando la tua richiesta. La risposta arriverà qui.",
+    "info_requested": "Lo studio ha bisogno di quanto indicato sotto prima di fare un preventivo.",
+    "quoted": "Confronta il preventivo qui sopra con le altre risposte e accetta quello che scegli.",
+    "declined": "Questo studio non può trattare questa richiesta. Gli altri studi non sono interessati.",
+    "lost": "Questo studio è chiuso per questa richiesta.",
+    "withdrawn": "Hai ritirato questa richiesta da questo studio.",
+    "converted": "Sei paziente di questo studio. Scrivigli qui per organizzare la visita."
+  },
+  "filesFailed": "Non è stato possibile inviare i file. Riprova."
 }

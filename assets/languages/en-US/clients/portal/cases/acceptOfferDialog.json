@@ -5,6 +5,8 @@
   "pointContact": "This clinic will see your full name, email and phone numbers to plan your visit.",
   "pointOthers": "Your other clinics are told you chose another clinic; their quotes close.",
   "pointProvisional": "The final plan and price are confirmed by the dentist after an examination.",
+  "pointDeposit": "After you accept, pay the deposit of {deposit} to confirm. The clinic's bank details appear here.",
+  "termsTitle": "The clinic's terms",
   "signedName": "Your full name, as your signature",
   "agree": "I accept this quote and its terms.",
   "failed": "The quote could not be accepted. It may have expired; please try again.",

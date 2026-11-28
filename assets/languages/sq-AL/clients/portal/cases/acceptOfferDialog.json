@@ -5,6 +5,8 @@
   "pointContact": "Kjo klinikë do të shohë emrin e plotë, email-in dhe telefonat për të planifikuar vizitën.",
   "pointOthers": "Klinikat e tjera njoftohen; ofertat e tyre mbyllen.",
   "pointProvisional": "Plani dhe çmimi përfundimtar konfirmohen pas vizitës.",
+  "pointDeposit": "Pasi të pranoni, paguani kaparin prej {deposit} për ta konfirmuar. Të dhënat bankare të klinikës shfaqen këtu.",
+  "termsTitle": "Kushtet e klinikës",
   "signedName": "Emri juaj i plotë, si nënshkrim",
   "agree": "E pranoj këtë ofertë dhe kushtet e saj.",
   "failed": "Oferta nuk u pranua. Mund të ketë skaduar.",

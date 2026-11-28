@@ -6,6 +6,7 @@
   "signature": "Emri dhe mbiemri",
   "signaturePlaceholder": "Shkruani emrin për të nënshkruar",
   "signatureHint": "Duke shkruar emrin konfirmoni që përgjigjet janë të vërteta sa dini ju.",
+  "noToAll": "Jo për të tjerat",
   "cancel": "Anulo",
   "failed": "Dërgimi dështoi. Ju lutemi provoni përsëri.",
   "question": {

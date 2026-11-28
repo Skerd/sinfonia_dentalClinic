@@ -6,6 +6,7 @@
   "signature": "Vor- und Nachname",
   "signaturePlaceholder": "Namen eingeben, um zu unterschreiben",
   "signatureHint": "Mit Ihrem Namen bestätigen Sie, dass die Antworten nach bestem Wissen stimmen.",
+  "noToAll": "Rest mit Nein",
   "cancel": "Abbrechen",
   "failed": "Senden fehlgeschlagen. Bitte versuchen Sie es erneut.",
   "question": {

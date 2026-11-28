@@ -63,7 +63,20 @@ function MedicalHistoryQuestionnaire({previous, intro, submitLabel, saving, fail
 
     return (
         <div className="flex flex-col gap-4">
-            <p className="text-xs text-muted-foreground">{intro}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-muted-foreground">{intro}</p>
+                {/* A healthy patient answers in one click; any answer can still be changed (LV-16). */}
+                <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setRows((current) => Object.fromEntries(
+                        MEDICAL_HISTORY_QUESTIONS.map((question) => [question, {...current[question], answer: current[question].answer ?? "no"}]),
+                    ) as Record<MedicalHistoryQuestion, Row>)}
+                >
+                    {resolveLanguageKey("noToAll")}
+                </Button>
+            </div>
             <ul className="flex flex-col divide-y">
                 {MEDICAL_HISTORY_QUESTIONS.map((question) => {
                     const row = rows[question];

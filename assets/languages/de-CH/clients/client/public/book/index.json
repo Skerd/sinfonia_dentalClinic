@@ -34,6 +34,7 @@
   "bookingFailed": "Der Termin konnte nicht gebucht werden. Bitte versuchen Sie es erneut.",
   "cancelPolicy": "Online kostenlos absagen oder verschieben bis {hours} Stunden vorher.",
   "priceFrom": "ab",
+  "perTooth": "pro Zahn",
   "priceFree": "Kostenlos",
   "priceOnRequest": "Preis auf Anfrage",
   "minutes": "Min.",
@@ -42,5 +43,8 @@
     "hygienist": "Dentalhygieniker/in",
     "orthodontist": "Kieferorthopäde/in",
     "other": "Teammitglied"
-  }
+  },
+  "signInRequired": "Diese Praxis nimmt Termine nur von angemeldeten Patienten an. Melden Sie sich zuerst an, dann werden Ihre Angaben ausgefüllt.",
+  "signIn": "Anmelden",
+  "signInToBook": "Zum Buchen anmelden"
 }

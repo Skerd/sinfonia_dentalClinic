@@ -45,5 +45,13 @@
     "orthodontics": "Ortodonzia",
     "bone_graft": "Innesto osseo / rialzo del seno",
     "other": "Altro"
-  }
+  },
+  "country": "Paese in cui vivi",
+  "countryPlaceholder": "Scegli un paese",
+  "budget": "Budget (facoltativo)",
+  "budgetPlaceholder": "es. 3000",
+  "budgetCurrency": "Valuta",
+  "budgetHint": "Più o meno quanto pensi di spendere. Aiuta gli studi a proporre le opzioni giuste.",
+  "fileTooBig": "I file oltre {mb} MB non possono essere inviati e sono stati esclusi.",
+  "tooManyFiles": "Puoi inviare fino a {max} file; gli altri sono stati esclusi."
 }

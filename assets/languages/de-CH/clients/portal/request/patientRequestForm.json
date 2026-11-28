@@ -45,5 +45,13 @@
     "orthodontics": "Kieferorthopädie",
     "bone_graft": "Knochenaufbau / Sinuslift",
     "other": "Andere"
-  }
+  },
+  "country": "Land, in dem Sie wohnen",
+  "countryPlaceholder": "Land wählen",
+  "budget": "Budget (optional)",
+  "budgetPlaceholder": "z. B. 3000",
+  "budgetCurrency": "Währung",
+  "budgetHint": "Ungefähr, wie viel Sie ausgeben möchten. So können Praxen passende Optionen vorschlagen.",
+  "fileTooBig": "Dateien über {mb} MB können nicht gesendet werden und wurden weggelassen.",
+  "tooManyFiles": "Es können bis zu {max} Dateien gesendet werden; die übrigen wurden weggelassen."
 }

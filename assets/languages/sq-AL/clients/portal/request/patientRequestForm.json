@@ -45,5 +45,13 @@
     "orthodontics": "Ortodonci",
     "bone_graft": "Shtim kockor / ngritje sinusi",
     "other": "Tjetër"
-  }
+  },
+  "country": "Shteti ku jetoni",
+  "countryPlaceholder": "Zgjidhni një shtet",
+  "budget": "Buxheti (opsional)",
+  "budgetPlaceholder": "p.sh. 3000",
+  "budgetCurrency": "Monedha",
+  "budgetHint": "Afërsisht sa planifikoni të shpenzoni. U ndihmon klinikave të sugjerojnë opsionet e duhura.",
+  "fileTooBig": "Skedarët mbi {mb} MB nuk mund të dërgohen dhe u lanë jashtë.",
+  "tooManyFiles": "Mund të dërgohen deri në {max} skedarë; të tjerët u lanë jashtë."
 }

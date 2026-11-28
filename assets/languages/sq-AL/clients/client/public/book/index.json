@@ -34,6 +34,7 @@
   "bookingFailed": "Takimi nuk u rezervua. Ju lutemi provoni përsëri.",
   "cancelPolicy": "Anulim ose zhvendosje falas online deri në {hours} orë përpara.",
   "priceFrom": "nga",
+  "perTooth": "për dhëmb",
   "priceFree": "Falas",
   "priceOnRequest": "Çmimi me kërkesë",
   "minutes": "min",
@@ -42,5 +43,8 @@
     "hygienist": "Higjieniste dentare",
     "orthodontist": "Ortodont",
     "other": "Anëtar i ekipit"
-  }
+  },
+  "signInRequired": "Kjo klinikë rezervon vetëm për pacientë të identifikuar. Identifikohuni më parë dhe të dhënat tuaja plotësohen vetë.",
+  "signIn": "Identifikohu",
+  "signInToBook": "Identifikohu për të rezervuar"
 }

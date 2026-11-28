@@ -16,6 +16,7 @@
   "changeUntil": "You can move it online until {until}.",
   "cancelUntil": "You can cancel online until {until}.",
   "callToChange": "To change this appointment now, please call the clinic.",
+  "callToMove": "To move this appointment, please call the clinic.",
   "moveAppointment": "Move appointment",
   "cancelAppointment": "Cancel appointment",
   "cancelTitle": "Cancel this appointment?",

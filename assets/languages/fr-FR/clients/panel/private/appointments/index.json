@@ -36,7 +36,8 @@
       "when": {
         "upcoming": "À venir",
         "today": "Aujourd'hui",
-        "past": "Passés"
+        "past": "Passés",
+        "toClose": "À clôturer"
       }
     },
     "number": "Réservation",

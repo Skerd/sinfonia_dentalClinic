@@ -36,7 +36,8 @@
       "when": {
         "upcoming": "In arrivo",
         "today": "Oggi",
-        "past": "Passati"
+        "past": "Passati",
+        "toClose": "Da chiudere"
       }
     },
     "number": "Prenotazione",

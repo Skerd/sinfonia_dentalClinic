@@ -55,5 +55,12 @@
   "continue": "Weiter zur Anfrage",
   "privacyNote": "Praxen sehen nur Vorname und Land, bis Sie eine wählen oder Ihre Kontaktdaten teilen.",
   "formSubtitle": "Eine Anfrage geht an alle gewählten Praxen; jede Antwort verfolgen Sie in Ihrem Konto.",
-  "resultsOne": "1 Praxis"
+  "resultsOne": "1 Praxis",
+  "fromPrice": "{treatment} ab {price}",
+  "perTooth": "pro Zahn",
+  "reviews": "({count} Bewertungen)",
+  "reviewsOne": "(1 Bewertung)",
+  "loadFailedTitle": "Die Praxen konnten nicht geladen werden",
+  "loadFailedHint": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+  "retry": "Erneut versuchen"
 }

@@ -55,5 +55,12 @@
   "continue": "Continue to your request",
   "privacyNote": "Clinics see only your first name and country until you choose one or share your contact details.",
   "formSubtitle": "One request goes to every clinic you chose; you follow each answer in your account.",
-  "resultsOne": "1 clinic"
+  "resultsOne": "1 clinic",
+  "fromPrice": "{treatment} from {price}",
+  "perTooth": "per tooth",
+  "reviews": "({count} reviews)",
+  "reviewsOne": "(1 review)",
+  "loadFailedTitle": "The clinics could not be loaded",
+  "loadFailedHint": "Check your connection and try again.",
+  "retry": "Try again"
 }

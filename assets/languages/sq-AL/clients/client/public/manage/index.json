@@ -16,6 +16,7 @@
   "changeUntil": "Mund ta zhvendosni online deri më {until}.",
   "cancelUntil": "Mund ta anuloni online deri më {until}.",
   "callToChange": "Për ta ndryshuar këtë takim tani, ju lutemi telefononi klinikën.",
+  "callToMove": "Për ta zhvendosur këtë takim, ju lutemi telefononi klinikën.",
   "moveAppointment": "Zhvendos takimin",
   "cancelAppointment": "Anulo takimin",
   "cancelTitle": "Ta anuloni këtë takim?",

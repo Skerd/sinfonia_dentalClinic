@@ -14,7 +14,7 @@ const CLINICS_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/pa
 /**
  * "Get an estimate" on top of the dentists' tab, shown when a clinic here takes requests. On the
  * portal it opens the compare-and-request page, on a clinic's own site that clinic's request form.
- * Sending a request needs an account, so signed-out visitors sign in or up first.
+ * Anyone can compare the clinics; sending a request needs an account, asked for on the form.
  */
 function EstimateBanner({resolveLanguageKey}: WithLanguageType) {
     const base = useSectionBase();
@@ -26,7 +26,8 @@ function EstimateBanner({resolveLanguageKey}: WithLanguageType) {
     if (!clinics) return null;
     const companySite = site?.scope === "company";
     const target = `${base}/${companySite ? "request" : "request-quotes"}`;
-    const href = isAuthenticated ? target : `/login?next=${encodeURIComponent(target)}`;
+    // Comparing clinics needs no account; signing in is asked for on the form, before sending (DT-30).
+    const href = target;
 
     return (
         <section className="flex flex-col gap-5 rounded-3xl border border-primary/20 bg-primary/5 p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
@@ -42,7 +43,7 @@ function EstimateBanner({resolveLanguageKey}: WithLanguageType) {
             </div>
             <Button asChild size="lg" className="shrink-0 self-start sm:self-center">
                 <Link to={href}>
-                    {resolveLanguageKey(isAuthenticated ? "cta" : "ctaSignIn")}
+                    {resolveLanguageKey("cta")}
                     <IconArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
             </Button>

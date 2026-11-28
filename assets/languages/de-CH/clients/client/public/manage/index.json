@@ -16,6 +16,7 @@
   "changeUntil": "Sie können ihn online verschieben bis {until}.",
   "cancelUntil": "Sie können online absagen bis {until}.",
   "callToChange": "Um diesen Termin jetzt zu ändern, rufen Sie bitte die Praxis an.",
+  "callToMove": "Um diesen Termin zu verschieben, rufen Sie bitte die Praxis an.",
   "moveAppointment": "Termin verschieben",
   "cancelAppointment": "Termin absagen",
   "cancelTitle": "Diesen Termin absagen?",

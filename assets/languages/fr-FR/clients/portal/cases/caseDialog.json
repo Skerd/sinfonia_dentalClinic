@@ -52,5 +52,16 @@
   "confirmShareButton": "Partager mes coordonnées",
   "confirmWithdrawTitle": "Retirer votre demande auprès de {clinic} ?",
   "confirmWithdrawText": "{clinic} ne verra plus votre demande, vos fichiers ni vos antécédents médicaux, et vous ne pourrez plus accepter son devis. Cette action est définitive.",
-  "confirmWithdrawButton": "Retirer ma demande"
+  "confirmWithdrawButton": "Retirer ma demande",
+  "next": {
+    "new": "Le cabinet a reçu votre demande. Il répond ici, par message ou avec un devis.",
+    "in_review": "Le cabinet examine votre demande. Sa réponse arrivera ici.",
+    "info_requested": "Le cabinet a besoin des éléments ci-dessous avant de faire un devis.",
+    "quoted": "Comparez le devis ci-dessus avec les autres réponses et acceptez celui que vous choisissez.",
+    "declined": "Ce cabinet ne peut pas traiter cette demande. Vos autres cabinets ne sont pas concernés.",
+    "lost": "Ce cabinet est clos pour cette demande.",
+    "withdrawn": "Vous avez retiré cette demande de ce cabinet.",
+    "converted": "Vous êtes patient de ce cabinet. Écrivez-lui ici pour organiser votre visite."
+  },
+  "filesFailed": "Les fichiers n'ont pas pu être envoyés. Veuillez réessayer."
 }

@@ -14,5 +14,9 @@
     "afternoon": "Nachmittag",
     "evening": "Abend"
   },
-  "fullyBooked": "Ausgebucht"
+  "fullyBooked": "Ausgebucht",
+  "notYetOpen": "Noch nicht buchbar",
+  "noneUntilWindowEnds": "Bis zum Ende des Online-Buchungszeitraums ist nichts mehr frei. Rufen Sie die Praxis für einen späteren Termin an.",
+  "firstAvailable": "Ersten freien Tag finden",
+  "seeking": "Suche den ersten freien Tag…"
 }

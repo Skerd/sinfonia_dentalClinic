@@ -6,6 +6,7 @@
   "signature": "Nome e cognome",
   "signaturePlaceholder": "Scrivi il tuo nome per firmare",
   "signatureHint": "Scrivendo il tuo nome confermi che le risposte sono vere per quanto ne sai.",
+  "noToAll": "No per il resto",
   "cancel": "Annulla",
   "failed": "Invio non riuscito. Riprova.",
   "question": {
