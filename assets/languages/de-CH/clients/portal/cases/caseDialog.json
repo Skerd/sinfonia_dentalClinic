@@ -44,5 +44,11 @@
     "photos": "Fotos der Zähne",
     "medical_history": "Krankengeschichte",
     "other": "Weitere Unterlagen"
-  }
+  },
+  "confirmShareTitle": "Ihre Kontaktdaten mit {clinic} teilen?",
+  "confirmShareText": "{clinic} sieht dann Ihren vollen Namen, Ihre E-Mail-Adresse und Ihre Telefonnummern und kann Sie direkt kontaktieren. Das lässt sich nicht zurücknehmen.",
+  "confirmShareButton": "Daten teilen",
+  "confirmWithdrawTitle": "Bei {clinic} zurückziehen?",
+  "confirmWithdrawText": "{clinic} sieht Ihre Anfrage, Ihre Dateien und Ihre Gesundheitsangaben nicht mehr, und Sie können das Angebot dieser Praxis nicht mehr annehmen. Das lässt sich nicht rückgängig machen.",
+  "confirmWithdrawButton": "Zurückziehen"
 }

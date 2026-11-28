@@ -44,5 +44,11 @@
     "photos": "Photos des dents",
     "medical_history": "Antécédents médicaux",
     "other": "Autres documents"
-  }
+  },
+  "confirmShareTitle": "Partager vos coordonnées avec {clinic} ?",
+  "confirmShareText": "{clinic} verra votre nom complet, votre e-mail et vos numéros de téléphone, et pourra vous contacter directement. Ce choix est définitif.",
+  "confirmShareButton": "Partager mes coordonnées",
+  "confirmWithdrawTitle": "Retirer votre demande auprès de {clinic} ?",
+  "confirmWithdrawText": "{clinic} ne verra plus votre demande, vos fichiers ni vos antécédents médicaux, et vous ne pourrez plus accepter son devis. Cette action est définitive.",
+  "confirmWithdrawButton": "Retirer ma demande"
 }

@@ -1,0 +1,27 @@
+{
+    "permanent": "Bleibende Zähne",
+    "primary": "Milchzähne",
+    "upperJaw": "Oberkiefer",
+    "lowerJaw": "Unterkiefer",
+    "right": "Rechts",
+    "left": "Links",
+    "hint": "Klicken Sie die Zähne an, die diese Position betrifft. Der Mund ist so dargestellt, wie Sie dem Patienten gegenüberstehen.",
+    "selected": "Ausgewählt",
+    "clear": "Leeren",
+    "quadrants": {
+        "upperRight": "oben rechts",
+        "upperLeft": "oben links",
+        "lowerRight": "unten rechts",
+        "lowerLeft": "unten links"
+    },
+    "types": {
+        "centralIncisor": "Mittlerer Schneidezahn",
+        "lateralIncisor": "Seitlicher Schneidezahn",
+        "canine": "Eckzahn",
+        "firstPremolar": "Erster Prämolar",
+        "secondPremolar": "Zweiter Prämolar",
+        "firstMolar": "Erster Molar",
+        "secondMolar": "Zweiter Molar",
+        "thirdMolar": "Weisheitszahn"
+    }
+}

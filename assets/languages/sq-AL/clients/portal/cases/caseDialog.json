@@ -44,5 +44,11 @@
     "photos": "Foto të dhëmbëve",
     "medical_history": "Historia mjekësore",
     "other": "Dokumente të tjera"
-  }
+  },
+  "confirmShareTitle": "Të ndani kontaktet tuaja me {clinic}?",
+  "confirmShareText": "{clinic} do të shohë emrin tuaj të plotë, email-in dhe numrat e telefonit dhe mund t'ju kontaktojë drejtpërdrejt. Kjo nuk mund të kthehet mbrapsht.",
+  "confirmShareButton": "Ndaj kontaktet",
+  "confirmWithdrawTitle": "Të tërhiqeni nga {clinic}?",
+  "confirmWithdrawText": "{clinic} nuk do ta shohë më kërkesën, skedarët dhe historinë tuaj mjekësore, dhe nuk do të mund ta pranoni më ofertën e saj. Kjo nuk mund të zhbëhet.",
+  "confirmWithdrawButton": "Tërhiqu"
 }

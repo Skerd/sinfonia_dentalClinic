@@ -44,5 +44,11 @@
     "photos": "Foto dei denti",
     "medical_history": "Anamnesi",
     "other": "Altri documenti"
-  }
+  },
+  "confirmShareTitle": "Condividere i tuoi contatti con {clinic}?",
+  "confirmShareText": "{clinic} vedrà il tuo nome completo, la tua email e i tuoi numeri di telefono e potrà contattarti direttamente. Non potrai annullare questa scelta.",
+  "confirmShareButton": "Condividi i contatti",
+  "confirmWithdrawTitle": "Ritirare la richiesta da {clinic}?",
+  "confirmWithdrawText": "{clinic} non vedrà più la tua richiesta, i tuoi file né la tua anamnesi, e non potrai più accettare il suo preventivo. Non potrai annullare questa scelta.",
+  "confirmWithdrawButton": "Ritira la richiesta"
 }

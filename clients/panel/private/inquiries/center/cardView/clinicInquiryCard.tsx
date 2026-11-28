@@ -33,6 +33,9 @@ function ClinicInquiryCard({inquiry, resolveLanguageKey, fetchId, hideActions = 
             hideActions={hideActions}
             sheetOnly={sheetOnly}
             editPath={() => ""}
+            // Requests change only through their actions, as in the sheet; a patient's own request is declined, never deleted (DT-29).
+            hideEdit
+            hideDelete={(entity) => entity.fromPatientAccount}
             Sheet={ClinicInquirySheetView}
             sheetEntityProp="inquiry"
             deleteUrl="/api/dentalClinic/clinicInquiry"

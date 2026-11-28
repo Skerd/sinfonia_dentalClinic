@@ -44,5 +44,11 @@
     "photos": "Photos of the teeth",
     "medical_history": "Medical history",
     "other": "Other documents"
-  }
+  },
+  "confirmShareTitle": "Share your contact details with {clinic}?",
+  "confirmShareText": "{clinic} will see your full name, email and phone numbers and can contact you directly. You cannot take this back.",
+  "confirmShareButton": "Share my details",
+  "confirmWithdrawTitle": "Withdraw from {clinic}?",
+  "confirmWithdrawText": "{clinic} will no longer see your request, your files or your medical history, and you can no longer accept its quote. You cannot undo this.",
+  "confirmWithdrawButton": "Withdraw"
 }

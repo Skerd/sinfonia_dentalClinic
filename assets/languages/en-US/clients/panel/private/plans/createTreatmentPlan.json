@@ -56,8 +56,6 @@
     "lineNameLabel": "Description",
     "lineNamePlaceholder": "e.g. Implant with abutment",
     "lineTeethLabel": "Teeth (FDI)",
-    "toothPickerPrimary": "Children's teeth",
-    "toothPickerPermanent": "Adult teeth",
     "lineMaterialLabel": "Material",
     "lineMaterialPlaceholder": "e.g. Zirconia",
     "lineBrandLabel": "Brand",

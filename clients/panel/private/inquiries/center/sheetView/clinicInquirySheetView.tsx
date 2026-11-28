@@ -75,6 +75,8 @@ function ClinicInquirySheetView({
                 headerTitle={<SheetNameTitle name={`${inquiry.contact?.firstName ?? ""} ${inquiry.contact?.lastName ?? ""}`.trim()} code={inquiry.number} typeLabel={String(resolveLanguageKey("inquirySubtitle"))} />}
                 headerDescription={<StatusBadge tableConfigKey="clinicinquiries" field="status" value={inquiry.status} label={String(resolveLanguageKey(`statusValues.${inquiry.status}`))} />}
                 access={access}
+                // A patient's own request is declined, never deleted (DT-29).
+                hideDelete={inquiry.fromPatientAccount}
                 hideActions={hideActions}
                 hideEdit
                 onDelete={onDelete}

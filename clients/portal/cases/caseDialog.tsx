@@ -21,6 +21,7 @@ import CaseOffers from "./caseOffers.tsx";
 import CaseMedicalHistory from "./caseMedicalHistory.tsx";
 import {openPatientFile, PATIENT_UPLOAD_REQUEST, patientFilesForm} from "./patientFiles.ts";
 import {Input} from "@coreModule/components/ui/input.tsx";
+import ConfirmDialog from "@coreModule/components/custom/confirmDialog.tsx";
 
 const OPEN: InquiryStatus[] = ["new", "in_review", "info_requested", "quoted"];
 
@@ -68,6 +69,9 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
     });
     const act = (inquiry: PatientInquiry, path: "shareContact" | "withdraw") =>
         setAction((current) => ({path, inquiry: inquiry._id, count: current.count + 1}));
+    // Both hand something over for good (the contact) or end the clinic's access (withdraw): asked first (DT-12).
+    const [confirming, setConfirming] = useState<{inquiry: PatientInquiry; path: "shareContact" | "withdraw"} | null>(null);
+    const confirmText = (key: string) => String(resolveLanguageKey(key)).replaceAll("{clinic}", confirming?.inquiry.clinic.name ?? "");
 
     // Attaching uploads the files first, then names them on the inquiry.
     const [attachment, setAttachment] = useState<{payload: Record<string, unknown>; count: number}>({payload: {}, count: 0});
@@ -173,11 +177,11 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
                                     {open ? (
                                         <div className="flex flex-wrap gap-2 border-t pt-4">
                                             {!inquiry.contactShared ? (
-                                                <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => act(inquiry, "shareContact")}>
+                                                <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => setConfirming({inquiry, path: "shareContact"})}>
                                                     {resolveLanguageKey("shareContact")}
                                                 </Button>
                                             ) : <span className="text-xs text-muted-foreground">{resolveLanguageKey("contactShared")}</span>}
-                                            <Button type="button" variant="ghost" size="sm" className="text-destructive" disabled={busy} onClick={() => act(inquiry, "withdraw")}>
+                                            <Button type="button" variant="ghost" size="sm" className="text-destructive" disabled={busy} onClick={() => setConfirming({inquiry, path: "withdraw"})}>
                                                 {resolveLanguageKey("withdraw")}
                                             </Button>
                                         </div>
@@ -188,6 +192,20 @@ function CaseDialog({requestGroup, onClose, onChanged, resolveLanguageKey}: Prop
                     </Tabs>
                 ) : null}
             </DialogContent>
+            {confirming ? (
+                <ConfirmDialog
+                    open
+                    onOpenChange={(open: boolean) => !open && setConfirming(null)}
+                    title={confirmText(confirming.path === "withdraw" ? "confirmWithdrawTitle" : "confirmShareTitle")}
+                    desc={confirmText(confirming.path === "withdraw" ? "confirmWithdrawText" : "confirmShareText")}
+                    confirmText={confirmText(confirming.path === "withdraw" ? "confirmWithdrawButton" : "confirmShareButton")}
+                    destructive={confirming.path === "withdraw"}
+                    handleConfirm={() => {
+                        act(confirming.inquiry, confirming.path);
+                        setConfirming(null);
+                    }}
+                />
+            ) : null}
         </Dialog>
     );
 }

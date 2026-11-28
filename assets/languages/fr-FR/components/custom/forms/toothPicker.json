@@ -1,0 +1,27 @@
+{
+    "permanent": "Dents définitives",
+    "primary": "Dents de lait",
+    "upperJaw": "Mâchoire supérieure",
+    "lowerJaw": "Mâchoire inférieure",
+    "right": "Droite",
+    "left": "Gauche",
+    "hint": "Cliquez sur les dents concernées par cette ligne. La bouche est montrée telle que vous voyez le patient en face.",
+    "selected": "Sélection",
+    "clear": "Effacer",
+    "quadrants": {
+        "upperRight": "en haut à droite",
+        "upperLeft": "en haut à gauche",
+        "lowerRight": "en bas à droite",
+        "lowerLeft": "en bas à gauche"
+    },
+    "types": {
+        "centralIncisor": "Incisive centrale",
+        "lateralIncisor": "Incisive latérale",
+        "canine": "Canine",
+        "firstPremolar": "Première prémolaire",
+        "secondPremolar": "Deuxième prémolaire",
+        "firstMolar": "Première molaire",
+        "secondMolar": "Deuxième molaire",
+        "thirdMolar": "Dent de sagesse"
+    }
+}

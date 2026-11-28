@@ -1,0 +1,27 @@
+{
+    "permanent": "Dhëmbë të përhershëm",
+    "primary": "Dhëmbë qumështi",
+    "upperJaw": "Nofulla e sipërme",
+    "lowerJaw": "Nofulla e poshtme",
+    "right": "Djathtas",
+    "left": "Majtas",
+    "hint": "Klikoni dhëmbët që përfshin ky rresht. Goja shfaqet ashtu siç e shihni pacientin përballë.",
+    "selected": "Të zgjedhur",
+    "clear": "Pastro",
+    "quadrants": {
+        "upperRight": "lart djathtas",
+        "upperLeft": "lart majtas",
+        "lowerRight": "poshtë djathtas",
+        "lowerLeft": "poshtë majtas"
+    },
+    "types": {
+        "centralIncisor": "Prerësi qendror",
+        "lateralIncisor": "Prerësi anësor",
+        "canine": "Kanini",
+        "firstPremolar": "Paramolari i parë",
+        "secondPremolar": "Paramolari i dytë",
+        "firstMolar": "Molari i parë",
+        "secondMolar": "Molari i dytë",
+        "thirdMolar": "Dhëmbi i pjekurisë"
+    }
+}

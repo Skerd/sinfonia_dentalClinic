@@ -28,13 +28,11 @@ const enumChecklist: CompoundFormWidgetRenderer = ({Widget, binding, resolveLang
     />
 );
 
-/** FDI chart; the adult/children toggle labels come from the form's language file. */
+/** Mouth chart; its own wording (tooth names, jaws) comes from the picker's language file. */
 const toothPicker: CompoundFormWidgetRenderer = ({Widget, binding, resolveLanguageKey, extra}) => (
     <Widget
         name={binding.name}
         label={binding.label ? String(resolveLanguageKey(binding.label)) : undefined}
-        primaryLabel={String(resolveLanguageKey("form.toothPickerPrimary"))}
-        permanentLabel={String(resolveLanguageKey("form.toothPickerPermanent"))}
         loading={extra?.loading ?? false}
     />
 );

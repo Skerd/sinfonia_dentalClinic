@@ -1,0 +1,27 @@
+{
+    "permanent": "Denti permanenti",
+    "primary": "Denti da latte",
+    "upperJaw": "Arcata superiore",
+    "lowerJaw": "Arcata inferiore",
+    "right": "Destra",
+    "left": "Sinistra",
+    "hint": "Fai clic sui denti a cui si riferisce questa riga. La bocca è mostrata come la vedi stando di fronte al paziente.",
+    "selected": "Selezionati",
+    "clear": "Azzera",
+    "quadrants": {
+        "upperRight": "in alto a destra",
+        "upperLeft": "in alto a sinistra",
+        "lowerRight": "in basso a destra",
+        "lowerLeft": "in basso a sinistra"
+    },
+    "types": {
+        "centralIncisor": "Incisivo centrale",
+        "lateralIncisor": "Incisivo laterale",
+        "canine": "Canino",
+        "firstPremolar": "Primo premolare",
+        "secondPremolar": "Secondo premolare",
+        "firstMolar": "Primo molare",
+        "secondMolar": "Secondo molare",
+        "thirdMolar": "Dente del giudizio"
+    }
+}

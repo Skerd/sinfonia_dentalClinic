@@ -1,0 +1,27 @@
+{
+    "permanent": "Adult teeth",
+    "primary": "Children's teeth",
+    "upperJaw": "Upper jaw",
+    "lowerJaw": "Lower jaw",
+    "right": "Right",
+    "left": "Left",
+    "hint": "Click the teeth this line is for. The mouth is shown as you face the patient.",
+    "selected": "Selected",
+    "clear": "Clear",
+    "quadrants": {
+        "upperRight": "upper right",
+        "upperLeft": "upper left",
+        "lowerRight": "lower right",
+        "lowerLeft": "lower left"
+    },
+    "types": {
+        "centralIncisor": "Central incisor",
+        "lateralIncisor": "Lateral incisor",
+        "canine": "Canine",
+        "firstPremolar": "First premolar",
+        "secondPremolar": "Second premolar",
+        "firstMolar": "First molar",
+        "secondMolar": "Second molar",
+        "thirdMolar": "Wisdom tooth"
+    }
+}
