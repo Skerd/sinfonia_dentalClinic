@@ -1,6 +1,6 @@
 {
   "dentalClinic": {
-    "setup": {"location": "Aggiungi lo studio e i suoi orari", "service": "Aggiungi i trattamenti che offri", "practitioner": "Aggiungi i dentisti e i loro orari"},
+    "setup": {"location": "Aggiungi lo studio e i suoi orari", "service": "Aggiungi i trattamenti che offri", "practitioner": "Aggiungi i dentisti e i loro orari", "bankAccount": "Aggiungi il conto bancario", "bankAccountHint": "I pazienti vi pagano gli acconti; le richieste di preventivo ne hanno bisogno."},
     "guide": {
       "locationNameTitle": "Il nome del tuo studio",
       "locationNameText": "Il nome che i pazienti vedono sul tuo sito e nelle conferme di prenotazione.",
@@ -15,7 +15,7 @@
       "serviceDurationTitle": "Durata",
       "serviceDurationText": "Quanto dura. La prenotazione online tiene libero questo tempo nel calendario del dentista.",
       "servicePriceTitle": "Prezzo",
-      "servicePriceText": "Mostra un prezzo fisso, un prezzo «a partire da» o «su richiesta».",
+      "servicePriceText": "I prezzi sono nella valuta dello studio (Impostazioni › Prezzi e pagamenti). Controllala prima di inserire i prezzi: non si può cambiare quando i trattamenti hanno un prezzo.",
       "servicePublicTitle": "Sul sito",
       "servicePublicText": "Lascialo attivo per mostrare il trattamento sul tuo sito e sul portale.",
       "practitionerNameTitle": "Il nome del dentista",

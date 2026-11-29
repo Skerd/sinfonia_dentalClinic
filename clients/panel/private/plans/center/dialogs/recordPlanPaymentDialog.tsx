@@ -6,7 +6,7 @@ import withDebug from "@coreModule/helpers/hocs/withDebug.tsx";
 import ConfirmDialog from "@coreModule/components/custom/confirmDialog.tsx";
 import {Input} from "@coreModule/components/ui/input.tsx";
 import {Label} from "@coreModule/components/ui/label.tsx";
-import {DEFAULT_DECIMAL_PLACES, subtractMoney} from "armonia/src/modules/core/helpers/money.ts";
+import {DEFAULT_DECIMAL_PLACES, subtractMoney, toMinor} from "armonia/src/modules/core/helpers/money.ts";
 import type {TreatmentPlan} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/treatmentPlan/treatmentPlan.dto.ts";
 import type {RecordPlanPaymentFormType} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/treatmentPlan/treatmentPlan.schema-def.ts";
 
@@ -38,7 +38,8 @@ function RecordPlanPaymentDialog({plan, onClose, onUpdated, resolveLanguageKey, 
             confirmText={resolveLanguageKey("confirm")}
             cancelBtnText={resolveLanguageKey("cancel")}
             isLoading={loading}
-            disabled={!(value > 0 && value <= due + 0.005)}
+            // Compared in the currency's minor units, not with a float tolerance (GLB-08, DT-23).
+            disabled={!(value > 0 && toMinor(value, decimals) <= toMinor(due, decimals))}
             handleConfirm={() => onFilterChange({_id: plan._id, amount: value, ...(note.trim() ? {note: note.trim()} : {})})}
         >
             <div className="flex flex-col gap-2">

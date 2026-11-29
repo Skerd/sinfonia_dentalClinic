@@ -1,4 +1,5 @@
 import {compose} from "redux";
+import {DATE_FORMATS, formatDate} from "@coreModule/helpers/general/dateTime.ts";
 import {useCallback, useEffect, useState} from "react";
 import {toast} from "sonner";
 import {IconCar, IconPlaneArrival, IconPlaneDeparture} from "@tabler/icons-react";
@@ -20,7 +21,8 @@ type Props = WithLanguageType & {requestGroup: string};
 const TRIPS_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/patientPortal/trips"};
 const TRIP_DETAILS_REQUEST: HttpRequest = {method: "POST", url: "/api/dentalClinic/patientPortal/tripDetails"};
 
-const when = (iso: string) => new Date(iso).toLocaleString(undefined, {dateStyle: "medium", timeStyle: "short"});
+/** A trip time on the clinic's clock, in the app's language (GLB-09, DT-22). */
+const when = (iso: string, timeZone: string) => formatDate(iso, {format: DATE_FORMATS.mediumDateTime, timeZone});
 
 type TripDetailsProps = Pick<WithLanguageType, "resolveLanguageKey"> & {trip: PatientTripView; onSaved: (trip: PatientTripView) => void};
 
@@ -90,8 +92,8 @@ function CaseTrips({requestGroup, resolveLanguageKey}: Props) {
                             <Badge variant="outline">{resolveLanguageKey(`status.${trip.status}`)}</Badge>
                         </div>
                         <ul className="flex flex-col gap-1 text-sm">
-                            <li className="flex items-center gap-2"><IconPlaneArrival size={16} className="text-muted-foreground" />{resolveLanguageKey("arrival")} {when(trip.arrivalAt)}</li>
-                            <li className="flex items-center gap-2"><IconPlaneDeparture size={16} className="text-muted-foreground" />{resolveLanguageKey("departure")} {when(trip.departureAt)}</li>
+                            <li className="flex items-center gap-2"><IconPlaneArrival size={16} className="text-muted-foreground" />{resolveLanguageKey("arrival")} {when(trip.arrivalAt, trip.timeZone)}</li>
+                            <li className="flex items-center gap-2"><IconPlaneDeparture size={16} className="text-muted-foreground" />{resolveLanguageKey("departure")} {when(trip.departureAt, trip.timeZone)}</li>
                             {trip.transfer ? <li className="flex items-center gap-2"><IconCar size={16} className="text-muted-foreground" />{resolveLanguageKey("transfer")}</li> : null}
                         </ul>
                         {editable ? (

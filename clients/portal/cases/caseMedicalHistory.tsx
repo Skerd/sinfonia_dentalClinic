@@ -1,4 +1,5 @@
 import {compose} from "redux";
+import {DATE_FORMATS, formatDate} from "@coreModule/helpers/general/dateTime.ts";
 import {useState} from "react";
 import {IconHeartbeat} from "@tabler/icons-react";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
@@ -39,7 +40,7 @@ function CaseMedicalHistory({patientCase, onSaved, resolveLanguageKey}: Props) {
                         <p className="text-sm font-medium">{resolveLanguageKey("title")}</p>
                         <p className="text-xs text-muted-foreground">
                             {sent
-                                ? resolveLanguageKey("sentOn").replace("{date}", new Date(sent.submittedAt).toLocaleDateString())
+                                ? resolveLanguageKey("sentOn").replace("{date}", formatDate(sent.submittedAt, {format: DATE_FORMATS.longDate}))
                                 : resolveLanguageKey("prompt")}
                         </p>
                     </div>

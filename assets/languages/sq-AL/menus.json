@@ -1,6 +1,6 @@
 {
   "dentalClinic": {
-    "setup": {"location": "Shtoni klinikën dhe orarin e saj", "service": "Shtoni trajtimet që ofroni", "practitioner": "Shtoni dentistët dhe orarin e tyre"},
+    "setup": {"location": "Shtoni klinikën dhe orarin e saj", "service": "Shtoni trajtimet që ofroni", "practitioner": "Shtoni dentistët dhe orarin e tyre", "bankAccount": "Shtoni llogarinë bankare", "bankAccountHint": "Pacientët paguajnë aty kaparin e ofertave; kërkesat për ofertë kanë nevojë për të."},
     "guide": {
       "locationNameTitle": "Emri i klinikës suaj",
       "locationNameText": "Emri që pacientët shohin në faqen tuaj dhe në konfirmimet e rezervimeve.",
@@ -15,7 +15,7 @@
       "serviceDurationTitle": "Kohëzgjatja",
       "serviceDurationText": "Sa zgjat. Rezervimi online lë kaq kohë të lirë në kalendarin e dentistit.",
       "servicePriceTitle": "Çmimi",
-      "servicePriceText": "Shfaqni një çmim fiks, një çmim fillestar, ose “me kërkesë”.",
+      "servicePriceText": "Çmimet janë në monedhën e klinikës (Cilësimet › Çmimet dhe pagesat). Kontrollojeni para se të vendosni çmime: nuk ndryshon dot kur trajtimet kanë çmime.",
       "servicePublicTitle": "Në faqen e internetit",
       "servicePublicText": "Lëreni të aktivizuar që trajtimi të shfaqet në faqen tuaj dhe në portal.",
       "practitionerNameTitle": "Emri i dentistit",

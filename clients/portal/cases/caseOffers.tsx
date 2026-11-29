@@ -1,4 +1,5 @@
 import {compose} from "redux";
+import {DATE_FORMATS, formatDate} from "@coreModule/helpers/general/dateTime.ts";
 import {useCallback, useEffect, useState} from "react";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import useHttpRequest, {type HttpRequest} from "@coreModule/helpers/hooks/useHttpRequest.ts";
@@ -141,7 +142,7 @@ function CaseOffers({requestGroup, onAccepted, resolveLanguageKey}: Props) {
                             </ul>
                         </div>
                     ))}
-                    {plan.validUntil ? <p className="text-xs text-muted-foreground">{resolveLanguageKey("validUntil")} {plan.validUntil}</p> : null}
+                    {plan.validUntil ? <p className="text-xs text-muted-foreground">{resolveLanguageKey("validUntil")} {formatDate(`${plan.validUntil}T00:00:00Z`, {format: DATE_FORMATS.longDate, timeZone: "UTC"})}</p> : null}
                     {plan.notes ? <p className="whitespace-pre-line text-sm">{plan.notes}</p> : null}
                     {plan.terms ? <p className="whitespace-pre-line text-xs text-muted-foreground">{plan.terms}</p> : null}
                     <Button type="button" variant="outline" size="sm" className="self-start" onClick={() => downloadOfferPdf(plan)}>{resolveLanguageKey("pdf")}</Button>

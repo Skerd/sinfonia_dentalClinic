@@ -1,4 +1,5 @@
 import type {HomeContribution} from "@coreModule/helpers/types/homeContribution.types.ts";
+import {companyEditPage} from "@coreModule/clients/panel/homeContribution.tsx";
 
 /**
  * What a new dental clinic company sets up before it can take customers (D178), in the order it needs them; each
@@ -8,7 +9,7 @@ import type {HomeContribution} from "@coreModule/helpers/types/homeContribution.
 const contribution: HomeContribution = {
     id: "dentalClinic",
     order: 30,
-    getSetupSteps: ({resolveLanguageKey: t}) => {
+    getSetupSteps: ({resolveLanguageKey: t, company}) => {
         const tip = (target: string, name: string) => ({
             target,
             title: t(`menus.dentalClinic.guide.${name}Title`),
@@ -52,6 +53,18 @@ const contribution: HomeContribution = {
                     tip("field.isBookable", "practitionerBookable"),
                     save,
                 ],
+            },
+            {
+                // Patients abroad pay quote deposits by bank transfer (D190): estimate requests need it (DS-42).
+                key: "dentalClinic.bankAccount",
+                title: t("menus.dentalClinic.setup.bankAccount"),
+                description: t("menus.dentalClinic.setup.bankAccountHint"),
+                to: companyEditPage(company),
+                accessModel: "companies",
+                doneWhen: {company: (record) => {
+                    const iban = (record.bankAccount as {iban?: unknown} | undefined)?.iban;
+                    return typeof iban === "string" && iban.trim() !== "";
+                }},
             },
         ];
     },

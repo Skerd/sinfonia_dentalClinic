@@ -1,4 +1,5 @@
 import {compose} from "redux";
+import {DEFAULT_DECIMAL_PLACES, subtractMoney} from "armonia/src/modules/core/helpers/money.ts";
 import {useMemo, useState} from "react";
 import {toast} from "sonner";
 import {IconCircle, IconCircleCheck, IconLock} from "@tabler/icons-react";
@@ -87,7 +88,8 @@ function PlanPayment({plan, onlinePayment, onPaid, resolveLanguageKey}: Props) {
     const publishableKey = payment?.publishableKey;
     const stripePromise = useMemo(() => (publishableKey ? loadStripe(publishableKey) : null), [publishableKey]);
     const money = (amount: number) => formatPlanAmount(plan, amount);
-    const due = Math.max(0, plan.totals.total - plan.amountPaid);
+    // Exact, at the currency's precision: no float leftovers like 0.0000001 still due (GLB-08, DT-23).
+    const due = Math.max(0, subtractMoney(plan.totals.total, plan.amountPaid, plan.currency?.decimalPlaces ?? DEFAULT_DECIMAL_PLACES));
 
     const startPayment = () => setStartCount((count) => count + 1);
 

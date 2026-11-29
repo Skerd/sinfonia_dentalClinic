@@ -1,6 +1,6 @@
 {
   "dentalClinic": {
-    "setup": {"location": "Praxis und Öffnungszeiten erfassen", "service": "Angebotene Behandlungen erfassen", "practitioner": "Zahnärzte und ihre Zeiten erfassen"},
+    "setup": {"location": "Praxis und Öffnungszeiten erfassen", "service": "Angebotene Behandlungen erfassen", "practitioner": "Zahnärzte und ihre Zeiten erfassen", "bankAccount": "Bankverbindung erfassen", "bankAccountHint": "Patienten zahlen Anzahlungen darauf; Kostenanfragen brauchen sie."},
     "guide": {
       "locationNameTitle": "Name Ihrer Praxis",
       "locationNameText": "Der Name, den Patienten auf Ihrer Website und in ihren Buchungsbestätigungen sehen.",
@@ -15,7 +15,7 @@
       "serviceDurationTitle": "Dauer",
       "serviceDurationText": "Wie lange sie dauert. Die Online-Buchung hält so viel Zeit im Kalender des Zahnarztes frei.",
       "servicePriceTitle": "Preis",
-      "servicePriceText": "Zeigen Sie einen festen Preis, einen Ab-Preis oder «auf Anfrage».",
+      "servicePriceText": "Preise gelten in der Währung der Praxis (Einstellungen › Preise und Zahlungen). Prüfen Sie sie vor dem Erfassen: Sobald Behandlungen Preise haben, lässt sie sich nicht mehr ändern.",
       "servicePublicTitle": "Auf der Website",
       "servicePublicText": "Lassen Sie dies eingeschaltet, damit die Behandlung auf Ihrer Website und im Portal erscheint.",
       "practitionerNameTitle": "Name des Zahnarztes",

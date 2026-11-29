@@ -1,6 +1,6 @@
 {
   "dentalClinic": {
-    "setup": {"location": "Ajoutez votre cabinet et ses horaires", "service": "Ajoutez les soins que vous proposez", "practitioner": "Ajoutez vos dentistes et leurs horaires"},
+    "setup": {"location": "Ajoutez votre cabinet et ses horaires", "service": "Ajoutez les soins que vous proposez", "practitioner": "Ajoutez vos dentistes et leurs horaires", "bankAccount": "Ajoutez votre compte bancaire", "bankAccountHint": "Les patients y versent les acomptes ; les demandes de devis en ont besoin."},
     "guide": {
       "locationNameTitle": "Le nom de votre cabinet",
       "locationNameText": "Le nom que les patients voient sur votre site et dans leurs confirmations de rendez-vous.",
@@ -15,7 +15,7 @@
       "serviceDurationTitle": "Durée",
       "serviceDurationText": "Le temps qu'il prend. La réservation en ligne bloque ce temps dans l'agenda du dentiste.",
       "servicePriceTitle": "Prix",
-      "servicePriceText": "Affichez un prix fixe, un prix « à partir de » ou « sur demande ».",
+      "servicePriceText": "Les prix sont dans la devise du cabinet (Paramètres › Prix et paiements). Vérifiez-la avant de saisir des prix : elle ne peut plus changer une fois des soins tarifés.",
       "servicePublicTitle": "Sur le site",
       "servicePublicText": "Laissez activé pour afficher le soin sur votre site et sur le portail.",
       "practitionerNameTitle": "Le nom du dentiste",

@@ -1,6 +1,6 @@
 {
   "dentalClinic": {
-    "setup": {"location": "Add your clinic and its opening hours", "service": "Add the treatments you offer", "practitioner": "Add your dentists and their hours"},
+    "setup": {"location": "Add your clinic and its opening hours", "service": "Add the treatments you offer", "practitioner": "Add your dentists and their hours", "bankAccount": "Add your bank account", "bankAccountHint": "Patients pay quote deposits to it; estimate requests need it."},
     "guide": {
       "locationNameTitle": "Your clinic's name",
       "locationNameText": "The name patients see on your website and in their booking confirmations.",
@@ -15,7 +15,7 @@
       "serviceDurationTitle": "Duration",
       "serviceDurationText": "How long it takes. Online booking keeps this much time free in the dentist's calendar.",
       "servicePriceTitle": "Price",
-      "servicePriceText": "Show a fixed price, a starting price, or “on request”.",
+      "servicePriceText": "Prices are in the clinic's currency (Settings › Prices and payments). Check it before pricing: it cannot be changed once treatments have prices.",
       "servicePublicTitle": "On the website",
       "servicePublicText": "Leave this on to show the treatment on your website and on the portal.",
       "practitionerNameTitle": "The dentist's name",
