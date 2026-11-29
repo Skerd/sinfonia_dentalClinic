@@ -147,8 +147,9 @@ function ClinicSlotPicker({service, location, practitioner, selected, onPick, co
                     {days.map((day) => {
                         const free = day.slots.length;
                         const active = day.date === pickedDate;
-                        // A greyed day says why: nobody works then, or every time is taken (or already past).
-                        const why = String(resolveLanguageKey(day.date > lastBookable ? "notYetOpen" : day.closed ? "closed" : "fullyBooked"));
+                        // A greyed day says why: nobody works then (the chosen dentist's day off, TD-F182), or every time is
+                        // taken (or already past).
+                        const why = String(resolveLanguageKey(day.date > lastBookable ? "notYetOpen" : day.closed ? (practitioner ? "dayOff" : "closed") : "fullyBooked"));
                         return (
                             <Button
                                 key={day.date}

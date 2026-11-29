@@ -9,6 +9,7 @@
   "pickTime": "Choisir un horaire",
   "timesCount": "{count} créneaux",
   "closed": "Fermé",
+  "dayOff": "Jour de repos",
   "period": {
     "morning": "Matin",
     "afternoon": "Après-midi",

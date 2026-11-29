@@ -9,6 +9,7 @@
   "pickTime": "Pick a time",
   "timesCount": "{count} times",
   "closed": "Closed",
+  "dayOff": "Day off",
   "period": {
     "morning": "Morning",
     "afternoon": "Afternoon",

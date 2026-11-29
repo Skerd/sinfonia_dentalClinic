@@ -9,6 +9,7 @@
   "pickTime": "Uhrzeit wählen",
   "timesCount": "{count} Zeiten",
   "closed": "Geschlossen",
+  "dayOff": "Freier Tag",
   "period": {
     "morning": "Vormittag",
     "afternoon": "Nachmittag",
