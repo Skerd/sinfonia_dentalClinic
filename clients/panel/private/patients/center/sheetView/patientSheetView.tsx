@@ -10,6 +10,7 @@ import type {DeletedData} from "armonia/src/modules/core/types/shared.types.ts";
 import SheetNameTitle from "@coreModule/components/entityPage/sheet/sheetNameTitle.tsx";
 import PatientMenu from "@dentalClinicModule/clients/panel/private/patients/center/actions/patientMenu.tsx";
 import DeskMedicalHistoryDialog from "@dentalClinicModule/clients/panel/private/patients/center/dialogs/deskMedicalHistoryDialog.tsx";
+import SendHistoryLinkAction from "@dentalClinicModule/clients/panel/private/patients/center/dialogs/sendHistoryLinkAction.tsx";
 
 type PatientSheetViewOwnProps = {
     open: boolean;
@@ -35,6 +36,7 @@ function PatientSheetView({
 }: PatientSheetViewOwnProps & WithLanguageType) {
     const [sheetData, setSheetData] = useState<Record<string, unknown>>(patientProp || {_id: fetchId});
     const [fillingHistory, setFillingHistory] = useState(false);
+    const [sendingLink, setSendingLink] = useState(false);
     const access = useAccess("patients");
     const viewConfig = useViewConfig("patients", "sheet");
 
@@ -68,7 +70,13 @@ function PatientSheetView({
                 onSheetRowPatched?.(row as Partial<Patient>);
             }}
             actionMenuAllowCustomChildren
-            actionMenuChildren={<PatientMenu patientId={String(entityId)} onFillHistory={() => setFillingHistory(true)} />}
+            actionMenuChildren={(
+                <PatientMenu
+                    patientId={String(entityId)}
+                    onFillHistory={() => setFillingHistory(true)}
+                    onSendHistoryLink={(sheetData as Patient).email ? () => setSendingLink(true) : undefined}
+                />
+            )}
         />
         {fillingHistory ? (
             <DeskMedicalHistoryDialog
@@ -80,6 +88,7 @@ function PatientSheetView({
                 }}
             />
         ) : null}
+        {sendingLink ? <SendHistoryLinkAction patient={sheetData as Patient} onClose={() => setSendingLink(false)} /> : null}
         </>
     );
 }

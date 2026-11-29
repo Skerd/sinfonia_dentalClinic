@@ -3,5 +3,6 @@
   "book": "Book a visit",
   "quote": "New quote",
   "trip": "Plan a trip",
-  "medicalHistory": "Fill in medical history"
+  "medicalHistory": "Fill in medical history",
+  "sendHistoryLink": "Send questionnaire by email"
 }

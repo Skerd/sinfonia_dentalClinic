@@ -1,0 +1,17 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/dialogs/sendHistoryLinkAction.tsx",
+  "axios": {
+    "start": {
+      "title": "Fragebogen wird gesendet…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Fragebogen gesendet: Der Patient hat einen Link per E-Mail erhalten",
+      "time": 4000
+    },
+    "error": {
+      "title": "Fragebogen konnte nicht gesendet werden",
+      "time": 5000
+    }
+  }
+}

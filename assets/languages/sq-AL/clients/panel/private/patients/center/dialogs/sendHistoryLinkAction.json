@@ -1,0 +1,17 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/dialogs/sendHistoryLinkAction.tsx",
+  "axios": {
+    "start": {
+      "title": "Po dërgohet pyetësori…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Pyetësori u dërgua: pacienti mori një lidhje me email",
+      "time": 4000
+    },
+    "error": {
+      "title": "Pyetësori nuk u dërgua",
+      "time": 5000
+    }
+  }
+}

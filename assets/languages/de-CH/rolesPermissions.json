@@ -250,7 +250,8 @@
       "medicalHistory_signedName": "Krankengeschichte: Unterschrieben von (Name)",
       "medicalHistory_submittedAt": "Krankengeschichte: Eingereicht am",
       "medicalHistory_version": "Krankengeschichte: Version",
-      "recordMedicalHistory": "Anamnese am Empfang ausfüllen"
+      "recordMedicalHistory": "Anamnese am Empfang ausfüllen",
+      "sendMedicalHistoryLink": "Patienten den Anamnesebogen per E-Mail senden"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Kostenanfragen",

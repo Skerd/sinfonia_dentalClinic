@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/clients/client/public/medicalHistory/index.tsx",
+  "title": "Vos antécédents médicaux",
+  "greeting": "Bonjour {name}, {clinic} vous demande de répondre à ces questions avant votre traitement.",
+  "intro": "Seul {clinic} voit vos réponses. Un dentiste en a besoin avant de prévoir des implants, une chirurgie ou une anesthésie.",
+  "send": "Envoyer au cabinet",
+  "saved": "Merci. {clinic} a reçu vos réponses. Vous pouvez fermer cette page.",
+  "linkInvalid": "Ce lien ne fonctionne plus : il a déjà servi, ou le cabinet en a envoyé un plus récent. Demandez au cabinet de le renvoyer."
+}

@@ -12,5 +12,8 @@
     "de-CH": "Deutsch",
     "fr-FR": "Französisch",
     "sq-AL": "Albanisch"
-  }
+  },
+  "nextVisit": "Nächster Termin {date}",
+  "openQuoteOne": "1 Angebot offen",
+  "openQuotes": "{count} Angebote offen"
 }

@@ -22,6 +22,8 @@
     "lastNameLabel": "Cognome",
     "lastNamePlaceholder": "Inserisci il cognome",
     "localTimeHint": "Inserisci l'ora locale della sede. Le prenotazioni del personale possono iniziare fuori dalla griglia oraria online, ma devono rientrare negli orari del professionista.",
+    "outsideHoursLabel": "Prenota fuori orario o nel passato",
+    "outsideHoursDescription": "Per un'urgenza o una visita registrata dopo. Rifiutata comunque se il dentista ha un'altra visita o un'assenza in quel momento. Una visita passata viene salvata senza email al paziente e resta in \"Da chiudere\".",
     "locationLabel": "Sede",
     "locationPlaceholder": "Seleziona sede",
     "noteHint": "Non inserire dati medici qui: le note restano con la prenotazione e sono visibili al personale.",

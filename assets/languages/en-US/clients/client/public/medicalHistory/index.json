@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/clients/client/public/medicalHistory/index.tsx",
+  "title": "Your medical history",
+  "greeting": "Hello {name}, {clinic} asks you to answer these questions before your treatment.",
+  "intro": "Only {clinic} sees your answers. A dentist needs them before planning implants, surgery or anaesthesia.",
+  "send": "Send to the clinic",
+  "saved": "Thank you. {clinic} has your answers. You can close this page.",
+  "linkInvalid": "This link no longer works: it was used already, or the clinic sent a newer one. Ask the clinic to send it again."
+}

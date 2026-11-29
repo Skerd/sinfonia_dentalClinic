@@ -3,5 +3,6 @@
   "book": "Termin buchen",
   "quote": "Neues Angebot",
   "trip": "Reise planen",
-  "medicalHistory": "Anamnese ausfüllen"
+  "medicalHistory": "Anamnese ausfüllen",
+  "sendHistoryLink": "Fragebogen per E-Mail senden"
 }

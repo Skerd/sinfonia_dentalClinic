@@ -12,5 +12,8 @@
     "de-CH": "Gjermanisht",
     "fr-FR": "Frëngjisht",
     "sq-AL": "Shqip"
-  }
+  },
+  "nextVisit": "Vizita e radhës {date}",
+  "openQuoteOne": "1 ofertë në pritje",
+  "openQuotes": "{count} oferta në pritje"
 }

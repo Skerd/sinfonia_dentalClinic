@@ -3,5 +3,6 @@
   "book": "Prenota una visita",
   "quote": "Nuovo preventivo",
   "trip": "Pianifica un viaggio",
-  "medicalHistory": "Compila l'anamnesi"
+  "medicalHistory": "Compila l'anamnesi",
+  "sendHistoryLink": "Invia il questionario via email"
 }

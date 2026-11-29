@@ -76,8 +76,10 @@ function PatientRequestForm({clinics, resolveLanguageKey, languageCode}: Props) 
             lastName: current.lastName || user.surname || "",
             email: current.email || user.email || "",
             phone: current.phone || user.phoneNumber || "",
+            // The country kept on the account from an earlier request (TD-F178, D211).
+            country: current.country || user.country || "",
         }));
-    }, [isAuthenticated, user.name, user.surname, user.email, user.phoneNumber]);
+    }, [isAuthenticated, user.name, user.surname, user.email, user.phoneNumber, user.country]);
     const countryList = useHttpRequest<{data: PortalCountry[]}>(COUNTRIES_REQUEST, {}, 1);
     const countries = countryList.data?.data ?? [];
     // A budget is in one of the chosen clinics' currencies (LV-15).

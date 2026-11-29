@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/clients/client/public/medicalHistory/index.tsx",
+  "title": "Ihre Anamnese",
+  "greeting": "Hallo {name}, {clinic} bittet Sie, diese Fragen vor Ihrer Behandlung zu beantworten.",
+  "intro": "Nur {clinic} sieht Ihre Antworten. Ein Zahnarzt braucht sie, bevor er Implantate, Eingriffe oder eine Narkose plant.",
+  "send": "An die Praxis senden",
+  "saved": "Vielen Dank. {clinic} hat Ihre Antworten. Sie können diese Seite schliessen.",
+  "linkInvalid": "Dieser Link funktioniert nicht mehr: Er wurde schon benutzt, oder die Praxis hat einen neueren gesendet. Bitten Sie die Praxis, ihn erneut zu senden."
+}

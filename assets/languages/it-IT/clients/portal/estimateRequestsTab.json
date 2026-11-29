@@ -1,0 +1,5 @@
+{
+  "path": "src/modules/dentalClinic/clients/portal/estimateRequestsTab.tsx",
+  "label": "Richieste di preventivo",
+  "intro": "Le tue richieste agli studi: la risposta di ciascuno, preventivi, file e messaggi."
+}

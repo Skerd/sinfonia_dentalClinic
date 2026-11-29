@@ -22,6 +22,8 @@
     "lastNameLabel": "Nom",
     "lastNamePlaceholder": "Saisir le nom",
     "localTimeHint": "Saisissez l'heure locale du site. Les réservations du personnel peuvent commencer hors de la grille horaire en ligne, mais doivent tenir dans les horaires du praticien.",
+    "outsideHoursLabel": "Réserver hors des horaires ou dans le passé",
+    "outsideHoursDescription": "Pour une urgence ou une visite saisie après coup. Toujours refusé si le dentiste a alors une autre visite ou une absence. Une visite passée est enregistrée sans e-mail au patient et attend sous « À clôturer ».",
     "locationLabel": "Site",
     "locationPlaceholder": "Choisir un site",
     "noteHint": "N'indiquez pas d'informations médicales ici : les notes restent avec la réservation et sont visibles par le personnel.",

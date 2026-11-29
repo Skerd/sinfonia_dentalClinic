@@ -3,5 +3,6 @@
   "book": "Rezervo një vizitë",
   "quote": "Ofertë e re",
   "trip": "Planifiko një udhëtim",
-  "medicalHistory": "Plotëso historinë mjekësore"
+  "medicalHistory": "Plotëso historinë mjekësore",
+  "sendHistoryLink": "Dërgo pyetësorin me email"
 }

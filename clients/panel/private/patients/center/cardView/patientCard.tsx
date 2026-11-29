@@ -1,7 +1,9 @@
 import {compose} from "redux";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import withDebug from "@coreModule/helpers/hocs/withDebug.tsx";
-import {IconLanguage, IconMail, IconPhone, IconWorld} from "@tabler/icons-react";
+import {IconCalendarEvent, IconFileInvoice, IconLanguage, IconMail, IconPhone, IconWorld} from "@tabler/icons-react";
+import {Badge} from "@coreModule/components/ui/badge.tsx";
+import {DATE_FORMATS, formatDate} from "@coreModule/helpers/general/dateTime.ts";
 import EntityCard from "@coreModule/components/entityPage/list/card/entityCard.tsx";
 import EntityCardRow from "@coreModule/components/entityPage/list/card/entityCardRow.tsx";
 import type {DeletedData} from "armonia/src/modules/core/types/shared.types.ts";
@@ -55,6 +57,23 @@ function PatientCard({patient, resolveLanguageKey, fetchId, hideActions = false,
                             path="preferredLanguage"
                             value={resolveLanguageKey(`languageValues.${row.preferredLanguage}`)}
                         />
+                        {/* At a glance: the next visit and quotes waiting for an answer, when the viewer may read them (TD-F176). */}
+                        {row.nextVisitAt || row.openQuotes ? (
+                            <div className="flex flex-wrap gap-1.5 pt-1">
+                                {row.nextVisitAt ? (
+                                    <Badge variant="secondary" className="gap-1">
+                                        <IconCalendarEvent size={12} aria-hidden />
+                                        {String(resolveLanguageKey("nextVisit")).replace("{date}", formatDate(row.nextVisitAt, {format: DATE_FORMATS.mediumDateTime}))}
+                                    </Badge>
+                                ) : null}
+                                {row.openQuotes ? (
+                                    <Badge variant="secondary" className="gap-1">
+                                        <IconFileInvoice size={12} aria-hidden />
+                                        {String(resolveLanguageKey(row.openQuotes === 1 ? "openQuoteOne" : "openQuotes")).replace("{count}", String(row.openQuotes))}
+                                    </Badge>
+                                ) : null}
+                            </div>
+                        ) : null}
                     </EntityCard.Body>
                 </>
             )}

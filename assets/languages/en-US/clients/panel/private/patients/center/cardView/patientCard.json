@@ -12,5 +12,8 @@
     "de-CH": "German",
     "fr-FR": "French",
     "sq-AL": "Albanian"
-  }
+  },
+  "nextVisit": "Next visit {date}",
+  "openQuoteOne": "1 quote waiting",
+  "openQuotes": "{count} quotes waiting"
 }

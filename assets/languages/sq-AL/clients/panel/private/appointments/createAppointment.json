@@ -22,6 +22,8 @@
     "lastNameLabel": "Mbiemri",
     "lastNamePlaceholder": "Shkruani mbiemrin",
     "localTimeHint": "Shkruani orën si orë lokale të vendndodhjes. Rezervimet e punonjësve mund të fillojnë jashtë rrjetës orare online, por duhet të përshtaten me orarin e mjekut.",
+    "outsideHoursLabel": "Rezervo jashtë orarit ose në të kaluarën",
+    "outsideHoursDescription": "Për një urgjencë ose një vizitë të regjistruar më vonë. Refuzohet sërish kur dentisti ka atëherë një vizitë tjetër ose leje. Një vizitë e kaluar ruhet pa i dërguar email pacientit dhe pret te \"Për t'u mbyllur\".",
     "locationLabel": "Vendndodhja",
     "locationPlaceholder": "Zgjidh vendndodhjen",
     "noteHint": "Mos shkruani të dhëna mjekësore këtu: shënimet ruhen me rezervimin dhe i shohin punonjësit.",

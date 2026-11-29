@@ -9,6 +9,7 @@ const TreatmentPage = lazy(() => import("@dentalClinicModule/clients/client/publ
 const BookPage = lazy(() => import("@dentalClinicModule/clients/client/public/book/index.tsx"));
 const RequestPage = lazy(() => import("@dentalClinicModule/clients/client/public/request/index.tsx"));
 const ManagePage = lazy(() => import("@dentalClinicModule/clients/client/public/manage/index.tsx"));
+const MedicalHistoryLinkPage = lazy(() => import("@dentalClinicModule/clients/client/public/medicalHistory/index.tsx"));
 const PrivacyPage = lazy(() => import("@dentalClinicModule/clients/client/public/privacy/index.tsx"));
 const NotFoundPage = lazy(() => import("@dentalClinicModule/clients/client/public/notFound/index.tsx"));
 
@@ -26,6 +27,7 @@ export default function ClinicSiteRoutes() {
                     <Route path="book" element={<ErrorBoundary><BookPage /></ErrorBoundary>} />
                     <Route path="request" element={<ErrorBoundary><RequestPage /></ErrorBoundary>} />
                     <Route path="manage" element={<ErrorBoundary><ManagePage /></ErrorBoundary>} />
+                    <Route path="medical-history" element={<ErrorBoundary><MedicalHistoryLinkPage /></ErrorBoundary>} />
                     <Route path="privacy" element={<ErrorBoundary><PrivacyPage /></ErrorBoundary>} />
                     <Route path="*" element={<ErrorBoundary><NotFoundPage /></ErrorBoundary>} />
                 </Route>

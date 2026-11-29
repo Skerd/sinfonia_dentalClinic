@@ -3,5 +3,6 @@
   "book": "Prendre un rendez-vous",
   "quote": "Nouveau devis",
   "trip": "Planifier un séjour",
-  "medicalHistory": "Remplir l'anamnèse"
+  "medicalHistory": "Remplir l'anamnèse",
+  "sendHistoryLink": "Envoyer le questionnaire par e-mail"
 }

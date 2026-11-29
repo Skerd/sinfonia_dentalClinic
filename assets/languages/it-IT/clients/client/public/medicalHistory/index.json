@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/clients/client/public/medicalHistory/index.tsx",
+  "title": "La tua anamnesi",
+  "greeting": "Ciao {name}, {clinic} ti chiede di rispondere a queste domande prima del trattamento.",
+  "intro": "Solo {clinic} vede le tue risposte. Un dentista ne ha bisogno prima di pianificare impianti, interventi o anestesia.",
+  "send": "Invia allo studio",
+  "saved": "Grazie. {clinic} ha ricevuto le tue risposte. Puoi chiudere questa pagina.",
+  "linkInvalid": "Questo link non funziona più: è già stato usato, o lo studio ne ha inviato uno più recente. Chiedi allo studio di inviarlo di nuovo."
+}

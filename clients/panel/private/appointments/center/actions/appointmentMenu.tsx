@@ -27,7 +27,8 @@ function AppointmentMenu({appointment, onAction, resolveLanguageKey}: Props) {
     const canArrive = open && now >= start - APPOINTMENT_ARRIVAL_WINDOW_MINUTES * 60_000;
     const started = now >= start;
     const item = (action: AppointmentAction, Icon: typeof IconCheck, destructive = false) => (
-        <DropdownMenuItem key={action} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAction(action); }}>
+        // The menu closes as its dialog opens; only the card behind must not take the click (TD-F179).
+        <DropdownMenuItem key={action} onClick={(e) => { e.stopPropagation(); onAction(action); }}>
             <Icon size={16} className={destructive ? "text-destructive" : undefined} />
             <p className={destructive ? "text-destructive" : undefined}>{resolveLanguageKey(action)}</p>
         </DropdownMenuItem>

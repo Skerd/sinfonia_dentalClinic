@@ -21,6 +21,8 @@ type Props = WithLanguageType & {
     plan: PatientPlan;
     /** Card payments can be taken on this platform. */
     onlinePayment: boolean;
+    /** Name the quote in the heading: more than one plan of the case was accepted. */
+    showNumber?: boolean;
     /** The payment went through: the plan should reload (the clinic's records follow shortly). */
     onPaid: () => void;
 };
@@ -78,7 +80,7 @@ function groupedIban(iban: string): string {
  * The accepted plan's money: what was paid, what is left, and the deposit by card where it is offered. Without card
  * payments (D190) the deposit is paid at the clinic, or by bank transfer when the clinic gave its account.
  */
-function PlanPayment({plan, onlinePayment, onPaid, resolveLanguageKey}: Props) {
+function PlanPayment({plan, onlinePayment, onPaid, showNumber = false, resolveLanguageKey}: Props) {
     const [payment, setPayment] = useState<PatientDepositPaymentResponse["data"] | null>(null);
     const [startCount, setStartCount] = useState(0);
     const {loading: starting} = useHttpRequest<PatientDepositPaymentResponse>(PAY_DEPOSIT_REQUEST, {plan: plan._id}, startCount, true, {
@@ -96,7 +98,11 @@ function PlanPayment({plan, onlinePayment, onPaid, resolveLanguageKey}: Props) {
     return (
         <section className="flex flex-col gap-3 rounded-lg border p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold">{resolveLanguageKey("title").replace("{clinic}", plan.clinic.name)}</h3>
+                <h3 className="text-sm font-semibold">
+                    {resolveLanguageKey("title").replace("{clinic}", plan.clinic.name)}
+                    {/* Which quote this is, when a revised plan was accepted too (TD-F175). */}
+                    {showNumber ? <span className="ml-2 text-xs font-normal text-muted-foreground">{plan.number}</span> : null}
+                </h3>
                 <Badge variant="outline">{resolveLanguageKey(`status.${plan.paymentStatus}`)}</Badge>
             </div>
             <dl className="grid grid-cols-2 gap-1 text-sm">

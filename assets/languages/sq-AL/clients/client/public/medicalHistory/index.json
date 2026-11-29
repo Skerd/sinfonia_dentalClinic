@@ -1,0 +1,9 @@
+{
+  "path": "src/modules/dentalClinic/clients/client/public/medicalHistory/index.tsx",
+  "title": "Historia juaj mjekësore",
+  "greeting": "Përshëndetje {name}, {clinic} ju kërkon t'u përgjigjeni këtyre pyetjeve para trajtimit.",
+  "intro": "Vetëm {clinic} i sheh përgjigjet tuaja. Dentisti ka nevojë për to para se të planifikojë implante, ndërhyrje ose anestezi.",
+  "send": "Dërgoja klinikës",
+  "saved": "Faleminderit. {clinic} i ka përgjigjet tuaja. Mund ta mbyllni këtë faqe.",
+  "linkInvalid": "Kjo lidhje nuk funksionon më: është përdorur, ose klinika ka dërguar një më të re. Kërkojini klinikës ta dërgojë përsëri."
+}

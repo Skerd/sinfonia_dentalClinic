@@ -250,7 +250,8 @@
       "medicalHistory_signedName": "Antécédents médicaux : signé par (nom)",
       "medicalHistory_submittedAt": "Antécédents médicaux : envoyés le",
       "medicalHistory_version": "Antécédents médicaux : version",
-      "recordMedicalHistory": "Remplir l'anamnèse à l'accueil"
+      "recordMedicalHistory": "Remplir l'anamnèse à l'accueil",
+      "sendMedicalHistoryLink": "Envoyer le questionnaire médical par e-mail"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Demandes de devis",

@@ -12,5 +12,8 @@
     "de-CH": "Allemand",
     "fr-FR": "Français",
     "sq-AL": "Albanais"
-  }
+  },
+  "nextVisit": "Prochaine visite {date}",
+  "openQuoteOne": "1 devis en attente",
+  "openQuotes": "{count} devis en attente"
 }

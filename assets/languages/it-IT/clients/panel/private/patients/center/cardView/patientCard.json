@@ -12,5 +12,8 @@
     "de-CH": "Tedesco",
     "fr-FR": "Francese",
     "sq-AL": "Albanese"
-  }
+  },
+  "nextVisit": "Prossima visita {date}",
+  "openQuoteOne": "1 preventivo in attesa",
+  "openQuotes": "{count} preventivi in attesa"
 }

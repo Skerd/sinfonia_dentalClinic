@@ -22,6 +22,8 @@
     "lastNameLabel": "Nachname",
     "lastNamePlaceholder": "Nachname eingeben",
     "localTimeHint": "Geben Sie die Zeit als Ortszeit am Standort ein. Buchungen durch das Personal dürfen ausserhalb des Online-Zeitrasters beginnen, müssen aber in die Arbeitszeiten der Fachperson passen.",
+    "outsideHoursLabel": "Ausserhalb der Öffnungszeiten oder rückwirkend buchen",
+    "outsideHoursDescription": "Für einen Notfall oder einen nachträglich erfassten Besuch. Weiterhin abgelehnt, wenn der Zahnarzt dann einen anderen Termin oder frei hat. Ein vergangener Besuch wird ohne E-Mail an den Patienten gespeichert und erscheint unter \"Abzuschliessen\".",
     "locationLabel": "Standort",
     "locationPlaceholder": "Standort auswählen",
     "noteHint": "Geben Sie hier keine medizinischen Angaben ein: Notizen bleiben bei der Buchung und sind für das Personal sichtbar.",

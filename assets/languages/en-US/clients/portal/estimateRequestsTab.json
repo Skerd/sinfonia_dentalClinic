@@ -1,0 +1,5 @@
+{
+  "path": "src/modules/dentalClinic/clients/portal/estimateRequestsTab.tsx",
+  "label": "Estimate requests",
+  "intro": "Your requests to clinics: each clinic's answer, quotes, files and messages."
+}

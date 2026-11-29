@@ -1,0 +1,17 @@
+{
+  "path": "src/modules/dentalClinic/clients/panel/private/patients/center/dialogs/sendHistoryLinkAction.tsx",
+  "axios": {
+    "start": {
+      "title": "Envoi du questionnaire…",
+      "time": 3000
+    },
+    "success": {
+      "title": "Questionnaire envoyé : le patient a reçu un lien par e-mail",
+      "time": 4000
+    },
+    "error": {
+      "title": "Impossible d'envoyer le questionnaire",
+      "time": 5000
+    }
+  }
+}

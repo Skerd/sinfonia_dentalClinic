@@ -22,6 +22,8 @@
     "lastNameLabel": "Last name",
     "lastNamePlaceholder": "Enter last name",
     "localTimeHint": "Enter the time as local time at the location. Staff bookings may start off the online time grid, but must fit the dentist's working hours.",
+    "outsideHoursLabel": "Book outside opening hours or in the past",
+    "outsideHoursDescription": "For an emergency or a visit recorded afterwards. Still refused when the dentist has another visit or time off then. A visit in the past is saved without emailing the patient and waits under \"To close\".",
     "locationLabel": "Location",
     "locationPlaceholder": "Select location",
     "noteHint": "Do not enter medical details here: notes are kept with the booking and shown to staff.",

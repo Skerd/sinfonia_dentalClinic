@@ -1,0 +1,5 @@
+{
+  "path": "src/modules/dentalClinic/clients/portal/estimateRequestsTab.tsx",
+  "label": "Demandes de devis",
+  "intro": "Vos demandes aux cabinets : la réponse de chacun, les devis, les fichiers et les messages."
+}

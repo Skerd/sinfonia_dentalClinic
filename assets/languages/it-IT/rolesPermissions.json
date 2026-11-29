@@ -250,7 +250,8 @@
       "medicalHistory_signedName": "Anamnesi: firmato da (nome)",
       "medicalHistory_submittedAt": "Anamnesi: inviata il",
       "medicalHistory_version": "Anamnesi: versione",
-      "recordMedicalHistory": "Compilare l'anamnesi in reception"
+      "recordMedicalHistory": "Compilare l'anamnesi in reception",
+      "sendMedicalHistoryLink": "Inviare al paziente il questionario anamnestico via email"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Richieste di preventivo",

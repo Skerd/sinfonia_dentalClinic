@@ -1,6 +1,6 @@
 import {compose} from "redux";
 import {useNavigate} from "react-router-dom";
-import {IconCalendarPlus, IconFilePlus, IconHeartbeat, IconPlane} from "@tabler/icons-react";
+import {IconCalendarPlus, IconFilePlus, IconHeartbeat, IconMailForward, IconPlane} from "@tabler/icons-react";
 import withLanguage, {type WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import {useAccess} from "@coreModule/helpers/hooks/useAccess.ts";
 import {DropdownMenuItem} from "@coreModule/components/ui/dropdown-menu.tsx";
@@ -10,13 +10,15 @@ type Props = WithLanguageType & {
     patientId: string;
     /** Opens the medical history questionnaire, to fill in with the patient at the desk (LV-06). */
     onFillHistory: () => void;
+    /** Emails the patient a link to fill it in from home (TD-B295); offered only when the folder has an email. */
+    onSendHistoryLink?: () => void;
 };
 
 /**
  * What the front desk does next for this patient, from their folder, with the patient already picked (DS-12): book a
  * visit, write a quote, plan a trip, fill in the medical history with them.
  */
-function PatientMenu({patientId, onFillHistory, resolveLanguageKey}: Props) {
+function PatientMenu({patientId, onFillHistory, onSendHistoryLink, resolveLanguageKey}: Props) {
     const navigate = useNavigate();
     const appointments = useAccess("appointments");
     const plans = useAccess("treatmentplans");
@@ -51,6 +53,11 @@ function PatientMenu({patientId, onFillHistory, resolveLanguageKey}: Props) {
             {canRecordHistory ? (
                 <DropdownMenuItem onClick={(event) => { event.stopPropagation(); onFillHistory(); }}>
                     <IconHeartbeat size={16} /><p>{resolveLanguageKey("medicalHistory")}</p>
+                </DropdownMenuItem>
+            ) : null}
+            {patients.write && onSendHistoryLink ? (
+                <DropdownMenuItem onClick={(event) => { event.stopPropagation(); onSendHistoryLink(); }}>
+                    <IconMailForward size={16} /><p>{resolveLanguageKey("sendHistoryLink")}</p>
                 </DropdownMenuItem>
             ) : null}
         </>

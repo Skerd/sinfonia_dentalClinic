@@ -250,7 +250,8 @@
       "medicalHistory_signedName": "Historia mjekësore: nënshkruar nga (emri)",
       "medicalHistory_submittedAt": "Historia mjekësore: dorëzuar më",
       "medicalHistory_version": "Historia mjekësore: versioni",
-      "recordMedicalHistory": "Plotëso historinë mjekësore në recepsion"
+      "recordMedicalHistory": "Plotëso historinë mjekësore në recepsion",
+      "sendMedicalHistoryLink": "Dërgo pacientit pyetësorin mjekësor me email"
     },
     "Clinicinquiries": {
       "clinicinquiries": "Kërkesat për ofertë",

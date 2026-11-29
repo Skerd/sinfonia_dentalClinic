@@ -50,7 +50,9 @@ function CaseOffers({requestGroup, onAccepted, resolveLanguageKey}: Props) {
 
     const shown = (plans ?? []).filter((plan) => plan.status === "sent" || plan.status === "accepted" || plan.status === "expired");
     if (!shown.length) return null;
-    const accepted = shown.find((plan) => plan.status === "accepted");
+    // Every accepted plan has its own money: the first quote, then the plan revised after the exam (TD-F175). Newest first.
+    const acceptedPlans = shown.filter((plan) => plan.status === "accepted").sort((a, b) => b.number.localeCompare(a.number));
+    const accepted = acceptedPlans.at(-1);
     // Once a clinic is chosen only its own later quotes (a revised plan after the exam) can still be accepted (DT-03).
     // A quote past its "valid until" day reads as expired at once, not after the night's expiry run (DT-21).
     const today = new Date().toISOString().slice(0, 10);
@@ -115,7 +117,7 @@ function CaseOffers({requestGroup, onAccepted, resolveLanguageKey}: Props) {
                 </Table>
             </div>
 
-            {accepted ? <PlanPayment plan={accepted} onlinePayment={onlinePayment} onPaid={load} /> : null}
+            {acceptedPlans.map((plan) => <PlanPayment key={plan._id} plan={plan} onlinePayment={onlinePayment} onPaid={load} showNumber={acceptedPlans.length > 1} />)}
             {accepted ? <CaseTrips requestGroup={requestGroup} /> : null}
 
             {shown.filter((plan) => plan._id === open).map((plan) => (
