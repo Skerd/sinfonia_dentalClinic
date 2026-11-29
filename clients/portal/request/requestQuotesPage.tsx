@@ -47,14 +47,18 @@ function ClinicAvatar({clinic, className}: {clinic: RequestableClinic; className
 }
 
 /** Up to three "Implant from €650 per tooth" lines; the treatment filtered on, when there is one. */
-function fromPriceLines(clinic: RequestableClinic, treatment: TreatmentCategory | "", resolveLanguageKey: ResolveLanguageKey): string[] {
+function fromPriceLines(clinic: RequestableClinic, treatment: TreatmentCategory | "", resolveLanguageKey: ResolveLanguageKey): {category: string; text: string}[] {
     if (!clinic.currency) return [];
     const code = clinic.currency.abbreviation;
     const rows = treatment ? clinic.fromPrices.filter((row) => row.category === treatment) : clinic.fromPrices.slice(0, 3);
-    return rows.map((row) => resolveLanguageKey("fromPrice")
-        .replace("{treatment}", String(resolveLanguageKey(`treatment.${row.category}`)))
-        .replace("{price}", formatCurrency(row.price, code, {minimumFractionDigits: 0, maximumFractionDigits: 2}))
-        + (row.perTooth ? ` ${resolveLanguageKey("perTooth")}` : ""));
+    // Keyed by category: until the dictionary arrives every line reads "", and keys by text left blank rows behind.
+    return rows.map((row) => ({
+        category: row.category,
+        text: resolveLanguageKey("fromPrice")
+            .replace("{treatment}", String(resolveLanguageKey(`treatment.${row.category}`)))
+            .replace("{price}", formatCurrency(row.price, code, {minimumFractionDigits: 0, maximumFractionDigits: 2}))
+            + (row.perTooth ? ` ${resolveLanguageKey("perTooth")}` : ""),
+    }));
 }
 
 /** One clinic in the list; the whole card ticks it. Rating, languages, answer time and prices to choose by (LV-19). */
@@ -102,7 +106,7 @@ function ClinicCard({clinic, checked, full, treatment, onToggle, resolveLanguage
                             {resolveLanguageKey(clinic.rating.count === 1 ? "reviewsOne" : "reviews").replace("{count}", String(clinic.rating.count))}
                         </p>
                     ) : null}
-                    {prices.map((line) => <p key={line} className="flex items-center gap-1.5"><IconTag size={14} aria-hidden />{line}</p>)}
+                    {prices.map((line) => <p key={line.category} className="flex items-center gap-1.5"><IconTag size={14} aria-hidden />{line.text}</p>)}
                     {clinic.languagesSpoken.length ? (
                         <p className="flex items-center gap-1.5"><IconLanguage size={14} aria-hidden />{clinic.languagesSpoken.join(" · ")}</p>
                     ) : null}
