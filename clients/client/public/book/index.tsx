@@ -293,7 +293,7 @@ function BookPage({resolveLanguageKey, languageCode}: WithLanguageType) {
                     {summaryRow(String(resolveLanguageKey("service")), service ? `${service.name} · ${service.durationMinutes} ${resolveLanguageKey("minutes")}` : undefined, "service")}
                     {locations.length > 1 ? summaryRow(String(resolveLanguageKey("location")), location?.name, "location") : null}
                     {summaryRow(String(resolveLanguageKey("practitioner")), anyone ? String(resolveLanguageKey("anyone")) : practitioner?.displayName, "practitioner")}
-                    {summaryRow(String(resolveLanguageKey("when")), date && time ? `${formatDay(date, languageCode)}, ${time}` : undefined, "date")}
+                    {summaryRow(String(resolveLanguageKey("when")), date && time ? `${formatDay(date)}, ${time}` : undefined, "date")}
                 </dl>
                 {service ? <p className="text-sm text-muted-foreground">{resolveLanguageKey("price")}: {priceLabel(service, formatMoney, resolveLanguageKey)}</p> : null}
                 {config.cancellationDeadlineHours > 0 ? (

@@ -1,3 +1,4 @@
+import {formatDate} from "@coreModule/helpers/general/dateTime.ts";
 import type {ResolveLanguageKey} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import type {ClinicServicePriceType} from "armonia/src/modules/dentalClinic/api/dentalClinic/private/clinicService/clinicService.schema-def.ts";
 
@@ -16,24 +17,23 @@ export function priceLabel(
     }
 }
 
-function utcDate(date: string): Date {
-    const [year, month, day] = date.split("-").map(Number);
-    return new Date(Date.UTC(year, month - 1, day));
-}
+// A calendar day (no time zone involved) is formatted at noon UTC in UTC, so it is that day everywhere.
+const atNoonUtc = (date: string) => `${date}T12:00:00Z`;
 
-/** "Wed 9 Jun" for a local date (no time zone involved). */
-export function formatDay(date: string, locale?: string): string {
-    return new Intl.DateTimeFormat(locale, {timeZone: "UTC", weekday: "short", day: "numeric", month: "short"}).format(utcDate(date));
+/** "Wed 9 Jun" for a local date, in the app's language (GLB-09: through core formatDate, which names days and months
+ * from dayjs when the browser has no date data for the language, e.g. Albanian in Chrome). */
+export function formatDay(date: string): string {
+    return formatDate(atNoonUtc(date), {timeZone: "UTC", format: {weekday: "short", day: "numeric", month: "short"}});
 }
 
 /** "Tuesday, 27 October" for the hours heading under the day strip. */
-export function formatLongDay(date: string, locale?: string): string {
-    return new Intl.DateTimeFormat(locale, {timeZone: "UTC", weekday: "long", day: "numeric", month: "long"}).format(utcDate(date));
+export function formatLongDay(date: string): string {
+    return formatDate(atNoonUtc(date), {timeZone: "UTC", format: {weekday: "long", day: "numeric", month: "long"}});
 }
 
 /** "Tue" for a day card. */
-export function weekdayShort(date: string, locale?: string): string {
-    return new Intl.DateTimeFormat(locale, {timeZone: "UTC", weekday: "short"}).format(utcDate(date));
+export function weekdayShort(date: string): string {
+    return formatDate(atNoonUtc(date), {timeZone: "UTC", format: {weekday: "short"}});
 }
 
 /** "27" for a day card. */
@@ -42,8 +42,8 @@ export function dayNumber(date: string): string {
 }
 
 /** An instant as the full local date and time at the clinic. */
-export function formatAtClinic(iso: string, timeZone: string, locale?: string): string {
-    return new Intl.DateTimeFormat(locale, {timeZone, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"}).format(new Date(iso));
+export function formatAtClinic(iso: string, timeZone: string): string {
+    return formatDate(iso, {timeZone, format: {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"}});
 }
 
 /** Language codes ("sq", "en", "it") as names in the visitor's language ("Albanian · English · Italian"); an unknown code stays as typed. */

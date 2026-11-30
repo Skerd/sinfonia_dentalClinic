@@ -38,7 +38,7 @@ function periodOf(time: string): (typeof PERIODS)[number] {
 }
 
 /** A week of free days; pick a day, then an hour. Times are local to the clinic. */
-function ClinicSlotPicker({service, location, practitioner, selected, onPick, compact, manageToken, resolveLanguageKey, languageCode}: Props) {
+function ClinicSlotPicker({service, location, practitioner, selected, onPick, compact, manageToken, resolveLanguageKey}: Props) {
     // "Today" is the clinic location's calendar day, as the server counts free days, not the patient's browser day (GLB-09).
     const {config} = useClinicConfig();
     const locationTimeZone = config?.locations.find((candidate) => candidate._id === location)?.timezone ?? "UTC";
@@ -83,7 +83,7 @@ function ClinicSlotPicker({service, location, practitioner, selected, onPick, co
     const hours = days && picked && picked.slots.length ? (
         <div className={cn("flex flex-col gap-4", compact ? "p-1" : undefined)} aria-live="polite">
             <div className="flex flex-col gap-0.5">
-                <p className="text-sm font-semibold">{formatLongDay(picked.date, languageCode)}</p>
+                <p className="text-sm font-semibold">{formatLongDay(picked.date)}</p>
                 <p className="text-xs text-muted-foreground">{resolveLanguageKey("pickTime")}</p>
             </div>
             {grouped.map((group) => (
@@ -124,7 +124,7 @@ function ClinicSlotPicker({service, location, practitioner, selected, onPick, co
                     <IconChevronLeft size={18} />
                 </Button>
                 <p className="min-w-0 text-center text-xs font-medium tracking-wide text-muted-foreground">
-                    {formatDay(fromDate, languageCode)} – {formatDay(addCalendarDays(fromDate, DAYS_SHOWN - 1), languageCode)}
+                    {formatDay(fromDate)} – {formatDay(addCalendarDays(fromDate, DAYS_SHOWN - 1))}
                     {timezone ? ` · ${resolveLanguageKey("localTime")}` : ""}
                 </p>
                 <Button variant="ghost" size="icon" type="button" disabled={addCalendarDays(fromDate, DAYS_SHOWN) > lastBookable} onClick={() => setFromDate((d) => addCalendarDays(d, DAYS_SHOWN))} aria-label={String(resolveLanguageKey("later"))}>
@@ -158,7 +158,7 @@ function ClinicSlotPicker({service, location, practitioner, selected, onPick, co
                                 role="option"
                                 disabled={!free}
                                 aria-selected={active}
-                                aria-label={`${formatDay(day.date, languageCode)} · ${free ? resolveLanguageKey("timesCount").replace("{count}", String(free)) : why}`}
+                                aria-label={`${formatDay(day.date)} · ${free ? resolveLanguageKey("timesCount").replace("{count}", String(free)) : why}`}
                                 title={free ? undefined : why}
                                 onClick={() => pickDay(day.date)}
                                 className={cn(
@@ -170,7 +170,7 @@ function ClinicSlotPicker({service, location, practitioner, selected, onPick, co
                                 )}
                             >
                                 <span className={cn("text-[10px] font-semibold tracking-[0.14em] uppercase", active ? "text-primary-foreground/80" : "text-muted-foreground")}>
-                                    {weekdayShort(day.date, languageCode)}
+                                    {weekdayShort(day.date)}
                                 </span>
                                 <span className={cn("font-display font-semibold tabular-nums", compact ? "text-base leading-none" : "text-lg leading-none")}>{dayNumber(day.date)}</span>
                                 {compact ? null : (

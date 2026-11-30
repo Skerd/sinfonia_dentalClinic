@@ -41,7 +41,7 @@ const STATUS_TONE: Record<PublicAppointment["status"], string> = {
 };
 
 /** The guest link from the email: see the appointment, move it or cancel it before the deadlines, review it once it took place. */
-function ManagePage({resolveLanguageKey, languageCode}: WithLanguageType) {
+function ManagePage({resolveLanguageKey}: WithLanguageType) {
     const base = useSectionBase();
     const [params] = useSearchParams();
     const navigate = useNavigate();
@@ -133,7 +133,7 @@ function ManagePage({resolveLanguageKey, languageCode}: WithLanguageType) {
     }
     if (!appointment) return <Loader />;
 
-    const at = (iso: string) => formatAtClinic(iso, appointment.timezone, languageCode);
+    const at = (iso: string) => formatAtClinic(iso, appointment.timezone);
 
     return (
         <div className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -264,7 +264,7 @@ function ManagePage({resolveLanguageKey, languageCode}: WithLanguageType) {
                     />
                     <div className="flex flex-wrap items-center gap-3">
                         <Button size="lg" type="button"  disabled={busy || !newSlot} onClick={reschedule}>
-                            {busy ? resolveLanguageKey("working") : newSlot ? `${resolveLanguageKey("moveTo")} ${formatDay(newSlot.date, languageCode)}, ${newSlot.time}` : resolveLanguageKey("pickTime")}
+                            {busy ? resolveLanguageKey("working") : newSlot ? `${resolveLanguageKey("moveTo")} ${formatDay(newSlot.date)}, ${newSlot.time}` : resolveLanguageKey("pickTime")}
                         </Button>
                         <Button variant="outline" size="lg" type="button"  disabled={busy} onClick={() => { setMode("view"); setNewSlot(null); }}>{resolveLanguageKey("keep")}</Button>
                     </div>

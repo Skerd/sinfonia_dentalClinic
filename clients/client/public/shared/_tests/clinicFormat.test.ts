@@ -23,9 +23,27 @@ describe("priceLabel", () => {
 
 describe("calendar days", () => {
     it("formats a local date as that calendar day, not the UTC instant before it", () => {
-        expect(formatDay("2026-11-01", "en-GB")).toBe("Sun 1 Nov");
-        expect(weekdayShort("2026-11-01", "en-GB")).toBe("Sun");
+        const before = document.documentElement.lang;
+        document.documentElement.lang = "en-GB";
+        try {
+            expect(formatDay("2026-11-01")).toBe("Sun 1 Nov");
+            expect(weekdayShort("2026-11-01")).toBe("Sun");
+        } finally {
+            document.documentElement.lang = before;
+        }
         expect(dayNumber("2026-11-09")).toBe("9");
+    });
+
+    it("names the booking days in the app's language, not the browser's (GLB-09)", () => {
+        const before = document.documentElement.lang;
+        document.documentElement.lang = "sq-AL";
+        try {
+            const text = formatDay("2026-11-30");
+            expect(text).toMatch(/30/);
+            expect(text).not.toMatch(/Mon|Nov/);
+        } finally {
+            document.documentElement.lang = before;
+        }
     });
 });
 
