@@ -55,6 +55,7 @@
       "accreditations_title": "Accreditation: title",
       "accreditations_year": "Accreditation: year",
       "gallery": "Photos of the clinic",
+      "galleryVideos": "Videos of the clinic",
       "quoteValidityDays": "Quotes valid for (days)",
       "quoteTerms": "Standard quote terms",
       "ensure": "Create settings if missing"

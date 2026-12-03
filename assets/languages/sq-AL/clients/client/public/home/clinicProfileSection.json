@@ -1,5 +1,6 @@
 {
   "path": "src/modules/dentalClinic/clients/client/public/home/clinicProfileSection.tsx",
+  "clinicVideo": "Video e klinikës {number}",
   "aboutTitle": "Rreth klinikës",
   "languages": "Gjuhët",
   "implantBrands": "Markat e implanteve",

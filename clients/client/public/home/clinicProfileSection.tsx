@@ -10,7 +10,7 @@ type Props = WithLanguageType & {profile: ClinicStorefrontProfile};
 /** What a patient travelling from abroad wants to know: languages, brands, warranty, how to get here. */
 function ClinicProfileSection({profile, resolveLanguageKey}: Props) {
     const hasFacts = profile.languagesSpoken.length || profile.implantBrands.length || profile.nearestAirport || profile.accreditations.length;
-    if (!profile.description && !hasFacts && !profile.gallery.length && !profile.warrantyPolicy && !profile.travelInfo) return null;
+    if (!profile.description && !hasFacts && !profile.gallery.length && !profile.galleryVideos.length && !profile.warrantyPolicy && !profile.travelInfo) return null;
 
     return (
         <section className="flex flex-col gap-8">
@@ -25,6 +25,23 @@ function ClinicProfileSection({profile, resolveLanguageKey}: Props) {
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {profile.gallery.map((src) => (
                         <li key={src}><img src={src} alt="" className="aspect-[4/3] w-full rounded-2xl object-cover" loading="lazy" /></li>
+                    ))}
+                </ul>
+            ) : null}
+
+            {profile.galleryVideos.length ? (
+                <ul className="grid gap-3 sm:grid-cols-2">
+                    {profile.galleryVideos.map((src, index) => (
+                        <li key={src}>
+                            <video
+                                src={src}
+                                className="aspect-video w-full rounded-2xl bg-black object-contain"
+                                controls
+                                playsInline
+                                preload="metadata"
+                                aria-label={String(resolveLanguageKey("clinicVideo")).replace("{number}", String(index + 1))}
+                            />
+                        </li>
                     ))}
                 </ul>
             ) : null}

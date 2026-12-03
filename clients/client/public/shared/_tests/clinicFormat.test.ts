@@ -66,7 +66,7 @@ const baseConfig: ClinicConfig = {
     currency: {_id: "chf", name: "Swiss franc", symbol: "CHF", abbreviation: "CHF"},
     publicBookingEnabled: true,
     inquiriesEnabled: false,
-    profile: {languagesSpoken: [], implantBrands: [], accreditations: [], gallery: []},
+    profile: {languagesSpoken: [], implantBrands: [], accreditations: [], gallery: [], galleryVideos: []},
     guestBookingAllowed: true,
     requireStaffConfirmation: false,
     patientNoteEnabled: false,

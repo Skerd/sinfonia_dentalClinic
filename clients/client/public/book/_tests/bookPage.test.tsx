@@ -37,7 +37,7 @@ const baseConfig: Config = {
     currency: {_id: "chf", name: "Swiss franc", symbol: "CHF", abbreviation: "CHF"},
     publicBookingEnabled: true,
     inquiriesEnabled: false,
-    profile: {languagesSpoken: [], implantBrands: [], accreditations: [], gallery: []},
+    profile: {languagesSpoken: [], implantBrands: [], accreditations: [], gallery: [], galleryVideos: []},
     guestBookingAllowed: true,
     privacyNoticeText: "We keep your details to run your appointment.",
     requireStaffConfirmation: false,

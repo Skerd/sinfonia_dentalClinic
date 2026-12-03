@@ -59,6 +59,7 @@
     "nearestAirportLabel": "Nearest airport",
     "nearestAirportPlaceholder": "e.g. Tirana (TIA), 25 min",
     "galleryLabel": "Photos of the clinic",
+    "galleryVideosLabel": "Videos of the clinic",
     "profileTextsSectionTitle": "Texts per language",
     "profileTextsAddRow": "Add language",
     "profileTextsRemoveRow": "Remove",

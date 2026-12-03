@@ -1,5 +1,6 @@
 {
   "path": "src/modules/dentalClinic/clients/client/public/home/clinicProfileSection.tsx",
+  "clinicVideo": "Video della clinica {number}",
   "aboutTitle": "La clinica",
   "languages": "Lingue parlate",
   "implantBrands": "Marche di impianti",

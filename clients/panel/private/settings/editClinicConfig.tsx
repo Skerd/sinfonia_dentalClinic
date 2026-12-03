@@ -46,6 +46,7 @@ export default createGenericEditPage<ClinicConfig, EditClinicConfigFormType>({
         currency: data.currency?._id,
         notifyUsers: data.notifyUsers?.map((user) => user._id) ?? [],
         inquiryNotifyUsers: data.inquiryNotifyUsers?.map((user) => user._id) ?? [],
+        galleryVideos: data.galleryVideos?.map((video) => video._id),
     }),
     buildFormExtras: (_entityId, _params, entity) => {
         if (entity && chipLabelState.loadedId !== entity._id) {
